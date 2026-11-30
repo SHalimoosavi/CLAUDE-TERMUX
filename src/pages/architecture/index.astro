@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {sitePath} from '../../config/site.mjs';
+const verifiedCommit='9fcec4c4e3f7befb7d5133b81994aa266bf7f869';
+const verifiedDate='30 November 2026';
+---
+<BaseLayout pageKey="architecture">
+  <p class="direct-answer">The documented workflow starts on an Android device with Termux as its primary shell. Kali NetHunter Rootless is an optional proot userspace with separate homes and packages, but it shares the Android host kernel. Claude Code is a CLI client; FreeLLMAPI is a separately installed local gateway that can forward requests to external providers.</p>
+  <p class="eyebrow">Technical guide · Architecture</p>
+  <h1>Understand the workflow boundaries</h1>
+  <p class="lede">This is a conceptual view of the owner's documented setup, not a claim that every layer is installed or running on every device.</p>
+
+  <section class="panel architecture-panel">
+    <h2>System diagram</h2>
+    <svg class="architecture-diagram" viewBox="0 0 900 760" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="arch-title">CLAUDE CODE TERMUX workflow architecture</title>
+      <desc id="arch-desc">Android hosts the Termux app and shell. An optional Kali NetHunter Rootless proot userspace is entered from Termux and shares the Android host kernel. Claude Code CLI communicates with a separately installed local FreeLLMAPI gateway, which forwards requests to external provider services. Termux and Kali have separate userspaces, homes and packages.</desc>
+      <defs>
+        <marker id="arch-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="currentColor"/></marker>
+      </defs>
+      <rect x="250" y="24" width="400" height="82" rx="14" fill="#15351f" stroke="#55C96B" stroke-width="2"/>
+      <text x="450" y="57" text-anchor="middle" fill="#F2F2F2" font-size="23" font-weight="700">Android device</text>
+      <text x="450" y="82" text-anchor="middle" fill="#C0C0C0" font-size="15">Host OS · kernel · app sandbox</text>
+      <path d="M450 106 V145" stroke="currentColor" stroke-width="2.5" marker-end="url(#arch-arrow)" fill="none"/>
+      <rect x="250" y="150" width="400" height="92" rx="14" fill="#15351f" stroke="#55C96B" stroke-width="2"/>
+      <text x="450" y="184" text-anchor="middle" fill="#F2F2F2" font-size="22" font-weight="700">Termux app + shell</text>
+      <text x="450" y="211" text-anchor="middle" fill="#C0C0C0" font-size="15">Primary Android userspace · HOME A</text>
+      <path d="M450 242 V280" stroke="currentColor" stroke-width="2.5" marker-end="url(#arch-arrow)" fill="none"/>
+      <rect x="250" y="285" width="400" height="92" rx="14" fill="#252525" stroke="#C0C0C0" stroke-width="2" stroke-dasharray="8 5"/>
+      <text x="450" y="319" text-anchor="middle" fill="#F2F2F2" font-size="22" font-weight="700">Optional Kali NetHunter proot</text>
+      <text x="450" y="346" text-anchor="middle" fill="#C0C0C0" font-size="15">Separate userspace · HOME B · own packages</text>
+      <text x="670" y="333" fill="#C0C0C0" font-size="14">Optional</text>
+      <path d="M450 377 V415" stroke="currentColor" stroke-width="2.5" marker-end="url(#arch-arrow)" fill="none"/>
+      <rect x="250" y="420" width="400" height="80" rx="14" fill="#15351f" stroke="#55C96B" stroke-width="2"/>
+      <text x="450" y="453" text-anchor="middle" fill="#F2F2F2" font-size="22" font-weight="700">Claude Code CLI</text>
+      <text x="450" y="478" text-anchor="middle" fill="#C0C0C0" font-size="15">Client · prompts and tool workflow</text>
+      <path d="M450 500 V538" stroke="currentColor" stroke-width="2.5" marker-end="url(#arch-arrow)" fill="none"/>
+      <rect x="250" y="543" width="400" height="82" rx="14" fill="#332719" stroke="#D5A45D" stroke-width="2"/>
+      <text x="450" y="576" text-anchor="middle" fill="#F2F2F2" font-size="22" font-weight="700">FreeLLMAPI gateway</text>
+      <text x="450" y="601" text-anchor="middle" fill="#E6D4B8" font-size="15">Separate upstream install · local service</text>
+      <path d="M450 625 V660" stroke="currentColor" stroke-width="2.5" marker-end="url(#arch-arrow)" fill="none"/>
+      <rect x="250" y="665" width="400" height="70" rx="14" fill="#252525" stroke="#C0C0C0" stroke-width="2"/>
+      <text x="450" y="695" text-anchor="middle" fill="#F2F2F2" font-size="21" font-weight="700">External provider services</text>
+      <text x="450" y="717" text-anchor="middle" fill="#C0C0C0" font-size="14">Third-party routing, policies and capacity</text>
+    </svg>
+    <p class="muted">Conceptual request path. The diagram does not assert the effective gateway listener address or that all components run in one userspace.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Text version and boundaries</h2>
+    <ol>
+      <li><strong>Android device:</strong> hosts the Termux app and its Android application sandbox.</li>
+      <li><strong>Termux:</strong> primary shell and package environment for the repository, scripts and Android-side tools. It has its own home directory and installed packages.</li>
+      <li><strong>Optional Kali NetHunter Rootless:</strong> a separate Linux userspace entered from Termux through a proot launcher. Kali has a separate home and package database, but <code>uname</code> inside proot reports the Android host kernel; Kali does not boot a separate kernel.</li>
+      <li><strong>Claude Code CLI:</strong> the client that reads project files and sends requests to its configured API endpoint. The owner's reported working CLI environment is Kali proot; native Termux installation remains UNVERIFIED and is not recommended.</li>
+      <li><strong>FreeLLMAPI gateway:</strong> a separate upstream project installed and configured by the user. It is not vendored or bundled in this repository. The gateway accepts client requests and routes them according to the user's own dashboard configuration.</li>
+      <li><strong>External provider services:</strong> the gateway may forward prompts and request data to third parties. Provider availability, quotas, privacy, retention and compatibility depend on each provider's terms and behavior.</li>
+    </ol>
+    <p><strong>Userspace separation:</strong> Termux and Kali do not automatically share processes, environment variables, credentials, home directories or package installations. A tool installed in one is not thereby installed in the other.</p>
+    <p><strong>Kernel boundary:</strong> Kali proot shares the Android host kernel. The userspace is separate; the kernel is not.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Credential and network trust boundaries</h2>
+    <ul>
+      <li><strong>GitHub CLI credential:</strong> authenticates GitHub CLI and, when configured, HTTPS Git operations. It is separate from gateway credentials.</li>
+      <li><strong>Unified gateway key:</strong> authenticates Claude Code or another compatible client to the local gateway.</li>
+      <li><strong>Provider credentials:</strong> stored and used by the gateway to authenticate to upstream providers. They are not the unified client key.</li>
+      <li><strong>Gateway encryption key:</strong> protects stored provider credentials in the gateway. Database backups and their matching key must be preserved together.</li>
+    </ul>
+    <p>Effective gateway listener/bind address on the owner's device remains <strong>UNVERIFIED</strong>. The observed client URL <code>127.0.0.1:3001</code> is not proof of the actual listener. Do not expose a local gateway to a network or the internet based only on this diagram.</p>
+    <p>Review provider privacy, retention, policy and regional terms before sending prompts or source code through an external service.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Architecture questions</h2>
+    <h3>Does Kali run its own kernel?</h3>
+    <p>No. Kali NetHunter Rootless runs as a proot userspace and shares the Android host kernel. Its userspace, home directory and packages remain separate from Termux.</p>
+    <h3>Is FreeLLMAPI included in this repository?</h3>
+    <p>No. It is a separate upstream project that users install and configure independently. The toolkit documents the integration; it does not bundle or operate the gateway.</p>
+    <h3>Is the gateway definitely listening on 127.0.0.1?</h3>
+    <p>That has not been established on the owner's device. The client URL is an observed configuration value; the effective listener/bind address remains UNVERIFIED pending the device test.</p>
+    <h3>Do Termux and Kali share installed tools or credentials?</h3>
+    <p>No. They use separate userspaces, homes, package installations and credential state. Installing or configuring a tool in one does not automatically make it available in the other.</p>
+  </section>
+
+  <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+  <nav class="page-links" aria-label="Related technical pages">
+    <a href={sitePath('/install/')}>Installation</a>
+    <a href={sitePath('/verify/')}>Verification</a>
+    <a href={sitePath('/validation/')}>Validation evidence</a>
+    <a href={sitePath('/')}>Project home</a>
+    <a href={sitePath('/developer/')}>Developer profile</a>
+  </nav>
+</BaseLayout>

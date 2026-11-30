@@ -32,7 +32,7 @@ try{
       const expected=await page.$eval('#'+targetId,el=>el.textContent??'');
       await button.click();
       try{
-        await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,{},expected);
+        await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,{timeout:5000},expected);
       }catch{
         errors.push(route+': copy button '+(i+1)+' did not copy its target text');
       }

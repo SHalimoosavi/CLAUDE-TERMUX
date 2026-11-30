@@ -1,1 +1,1 @@
-{"extends":["html-validate:recommended"],"rules":{"no-trailing-whitespace":"off","void-style":["error",{"style":"selfclosing"}]}}
+{"extends":["html-validate:recommended"],"rules":{"no-trailing-whitespace":"off","void-style":["error",{"style":"omit"}]}}

@@ -29,7 +29,7 @@ try{
     for(let i=0;i<count;i++){
       const button=page.locator('[data-copy-button]').nth(i);
       const targetId=await button.evaluate(el=>el.getAttribute('data-copy-target'));
-      const expected=await page.$eval('#'+CSS.escape(targetId),el=>el.textContent??'');
+      const expected=await page.$eval('#'+targetId,el=>el.textContent??'');
       await button.click();
       try{
         await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,{},expected);

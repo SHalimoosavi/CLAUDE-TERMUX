@@ -33,3 +33,5 @@
 .status-badge.owner-reported{border-color:#8b6b40;color:#d9ad72}
 .validation-notice,.unresolved{border-left:4px solid var(--gold)}
 @media(prefers-color-scheme:light){.status-badge.pass{color:#006B20}.status-badge.warn{color:#765500}.status-badge.fail{color:#9a2020}.status-badge.owner-reported{color:#75420d}}
+
+.panel code{overflow-wrap:anywhere}

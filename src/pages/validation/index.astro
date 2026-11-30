@@ -39,8 +39,8 @@ const verifiedDate='30 November 2026';
         <tr><th scope="row">FreeLLMAPI revision</th><td><span class="status-badge owner-reported">OWNER-REPORTED</span></td><td>Pinned revision 6e48fe98.</td></tr>
         <tr><th scope="row">Local gateway and model catalogue</th><td><span class="status-badge pass">PASS</span></td><td>Owner observed a local loopback gateway on port 3001. Authenticated GET /v1/models returned HTTP 200 with 338 catalogue entries: 104 marked available and 234 unavailable. Catalogue counts drift between runs.</td></tr>
         <tr><th scope="row">scripts/test-gateway.sh</th><td><span class="status-badge pass">PASS</span></td><td>51 PASS, 0 FAIL.</td></tr>
-        <tr><th scope="row">verify-installation.sh</th><td><span class="status-badge warn">WARN</span></td><td>12 PASS, 1 WARN, 0 FAIL.</td></tr>
-        <tr><th scope="row">diagnose.sh</th><td><span class="status-badge warn">WARN</span></td><td>1 PASS, 1 WARN, 0 FAIL. The recorded warning was the expected route-only HTTP 400 because ANTHROPIC_MODEL was unset.</td></tr>
+        <tr><th scope="row">verify-installation.sh</th><td><span class="status-badge pass">PASS</span> <span class="status-badge warn">WARN</span></td><td>12 PASS, 1 WARN, 0 FAIL (overall PASS with a warning).</td></tr>
+        <tr><th scope="row">diagnose.sh</th><td><span class="status-badge pass">PASS</span> <span class="status-badge warn">WARN</span></td><td>1 PASS, 1 WARN, 0 FAIL (overall PASS with a warning). The recorded warning was the expected route-only HTTP 400 because ANTHROPIC_MODEL was unset.</td></tr>
         <tr><th scope="row">Python compilation</th><td><span class="status-badge pass">PASS</span></td><td>3/3 PASS.</td></tr>
         <tr><th scope="row">Bash syntax</th><td><span class="status-badge pass">PASS</span></td><td>Passed.</td></tr>
         <tr><th scope="row">GitHub CLI authentication</th><td><span class="status-badge pass">PASS</span></td><td>gh authentication active.</td></tr>

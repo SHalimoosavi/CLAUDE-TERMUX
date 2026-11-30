@@ -1,0 +1,33 @@
+---
+const {id,label,code,environment}=Astro.props as {id:string;label:string;code:string;environment:string};
+---
+<section class="command-sample" aria-label={label}>
+  <div class="command-heading"><strong>{label}</strong><span>{environment}</span><button type="button" data-copy-button data-copy-target={id} hidden>Copy</button></div>
+  <pre tabindex="0"><code id={id}>{code}</code></pre>
+  <p class="copy-status" data-copy-status aria-live="polite">Commands remain selectable if copying is unavailable.</p>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-button]').forEach((button) => {
+    if (button.dataset.ready === 'true') return;
+    button.dataset.ready = 'true';
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const targetId = button.dataset.copyTarget;
+      const target = targetId ? document.getElementById(targetId) : null;
+      const status = button.closest('.command-sample')?.querySelector<HTMLElement>('[data-copy-status]');
+      if (!target || !status) return;
+      const text = target.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied to clipboard.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = 'Copy was blocked. The command is selected; use your device copy action.';
+      }
+    });
+  });
+</script>

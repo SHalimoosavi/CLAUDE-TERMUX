@@ -1,0 +1,8 @@
+---
+import {basePath,siteName,siteUrl} from '../config/site.mjs';import {seoPages,type PageKey} from '../lib/seo';import {schemasForPage} from '../lib/schema';const {pageKey}=Astro.props as {pageKey:PageKey};const p=seoPages[pageKey];const canonical=new URL(basePath+(p.canonicalPath==='/'?'/':p.canonicalPath),siteUrl).toString();const image=new URL(basePath+p.ogImage,siteUrl).toString();
+---
+<title>{p.title}</title><meta name="description" content={p.description}/><meta name="keywords" content={p.keywords.join(', ')}/><meta name="author" content="Syed Ali Hasan Moosavi"/><meta name="robots" content={p.robots}/><link rel="canonical" href={canonical}/>
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)"/><meta name="theme-color" content="#F2F2F2" media="(prefers-color-scheme: light)"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content={siteName}/><meta property="og:title" content={p.title}/><meta property="og:description" content={p.description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={p.ogImageAlt}/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={p.title}/><meta name="twitter:description" content={p.description}/><meta name="twitter:image" content={image}/><meta name="twitter:image:alt" content={p.ogImageAlt}/>
+{schemasForPage(pageKey).map(s=><script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g,'\\u003c')}/>)}

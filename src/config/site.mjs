@@ -1,7 +1,1 @@
-export const siteName = 'CLAUDE CODE TERMUX';
-export const siteUrl = 'https://shalimoosavi.github.io';
-export const basePath = '/CLAUDE-TERMUX';
-export function sitePath(path = '/') {
- const clean = String(path).replace(basePath, '').replace(/^\/+|\/+$/g, '');
- return clean ? basePath + '/' + clean + '/' : basePath + '/';
-}
+export const siteName='CLAUDE CODE TERMUX';export const siteUrl='https://shalimoosavi.github.io';export const basePath='/CLAUDE-TERMUX';export function sitePath(path='/'){const clean=String(path).replace(basePath,'').replace(/^\/+|\/+$/g,'');if(!clean)return basePath+'/';return basePath+'/'+clean+(/\.[a-z0-9]+$/i.test(clean)?'':'/');}

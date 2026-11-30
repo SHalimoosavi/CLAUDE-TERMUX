@@ -16,7 +16,7 @@ createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     if (!pathname.startsWith(basePath)) throw new Error('outside base path');
-    const relative = decodeURIComponent(pathname.slice(basePath.length)).replace(/^\\//, '');
+    const relative = decodeURIComponent(pathname.slice(basePath.length)).replace(/^\//, '');
     let target = resolve(root, relative);
     if (!target.startsWith(root)) throw new Error('invalid path');
     let info;
@@ -26,7 +26,7 @@ createServer(async (req, res) => {
 
     let body = await readFile(target);
     const contentType = types[extname(target)] || 'application/octet-stream';
-    const compressible = /^(text\\/|application\\/(javascript|xml|json|manifest\\+json))/.test(contentType);
+    const compressible = /^(text\/|application\/(javascript|xml|json|manifest\+json))/.test(contentType);
     const acceptsGzip = String(req.headers['accept-encoding'] || '').includes('gzip');
     const headers = { 'content-type': contentType, 'vary': 'Accept-Encoding' };
     if (compressible && acceptsGzip) {

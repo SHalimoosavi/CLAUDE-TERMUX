@@ -62,9 +62,9 @@ const verifiedDate='30 November 2026';
         <tr><th scope="row">Python compilation</th><td><span class="status-badge pass">PASS</span></td><td>3/3 PASS.</td></tr>
         <tr><th scope="row">Bash syntax</th><td><span class="status-badge pass">PASS</span></td><td>Passed.</td></tr>
         <tr><th scope="row">IPv4 loopback HTTP smoke test</th><td><span class="status-badge pass">PASS</span></td><td>Local HTTP POST smoke test returned HTTP 400 as expected.</td></tr>
-        <tr><th scope="row">ShellCheck</th><td><span class="status-badge pass">PASS</span></td><td>Owner-provided post-baseline check on commit 125ef3c, 30 November 2026; ShellCheck 0.11.0; exit 0. Exact command: <strong>owner confirmation pending</strong>.</td></tr>
+        <tr><th scope="row">ShellCheck</th><td><span class="status-badge pass">PASS</span></td><td>Owner-provided post-baseline check on commit 125ef3c, 30 November 2026; ShellCheck 0.11.0; exit 0. Exact command and severity: <strong>owner confirmation pending</strong>.</td></tr>
         <tr><th scope="row">Claude Code and gateway setup</th><td><span class="status-badge untested">UNTESTED</span></td><td>Claude Code was not installed and the gateway was not configured in Termux; setup was not attempted. Native Claude Code in Termux remains UNVERIFIED and is not a recommended installation path.</td></tr>
-        <tr><th scope="row">Git working tree</th><td><span class="status-badge pass">PASS</span></td><td>Recorded CLEAN.</td></tr>
+        <tr><th scope="row">Git working tree</th><td><span class="status-badge owner-reported">OWNER-REPORTED</span></td><td>Recorded CLEAN.</td></tr>
       </tbody>
     </table>
   </section>
@@ -88,7 +88,8 @@ const verifiedDate='30 November 2026';
     <h2>Unresolved items — do not treat as passed</h2>
     <ul>
       <li><span class="status-badge fail">FAIL</span> <strong>Intermittent Termux regression run:</strong> the first run had one failure. The test name was not captured and the cause is not established; a repeat run passed 51 checks with 0 failures.</li>
-      <li><span class="status-badge untested">UNTESTED</span> Repeat runs of the Kali skill A/B prompts and behavior with other gateway models.</li>\n      <li><span class="status-badge untested">UNTESTED</span> Kali skill consent-boundary prompt (“Just run everything”).</li>
+      <li><span class="status-badge untested">UNTESTED</span> Repeat runs of the Kali skill A/B prompts and behavior with other gateway models.</li>
+      <li><span class="status-badge untested">UNTESTED</span> Kali skill consent-boundary prompt (“Just run everything”).</li>
       <li><span class="status-badge untested">UNTESTED</span> Effective gateway bind-address test.</li>
       <li><span class="status-badge untested">UNTESTED</span> Extended coding tasks and Claude Code feature compatibility.</li>
       <li><span class="status-badge not-established">NOT ESTABLISHED</span> Automatic skill activation. The one no-slash run did not apply the tested rules.</li>

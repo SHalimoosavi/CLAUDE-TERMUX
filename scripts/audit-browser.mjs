@@ -23,13 +23,12 @@ try{
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
     await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});
     await page.goto(origin+base+route,{waitUntil:'load',timeout:15000});
-    const buttons=await page.$('[data-copy-button]');
+    const buttons=await page.evaluate(()=>Array.from(document.querySelectorAll('[data-copy-button]')).map(button=>({targetId:button.getAttribute('data-copy-target')})));
     if(buttons.length===0)errors.push(route+': no copy buttons found');
     for(let i=0;i<buttons.length;i++){
-      const button=buttons[i];
-      const targetId=await button.evaluate(el=>el.getAttribute('data-copy-target'));
+      const targetId=buttons[i].targetId;
       const expected=await page.$eval('#'+targetId,el=>el.textContent??'');
-      await button.click();
+      await page.evaluate(index=>document.querySelectorAll('[data-copy-button]')[index].click(),i);
       try{
         await page.waitForFunction(value=>window.__copiedText===value,{timeout:5000},expected);
       }catch{

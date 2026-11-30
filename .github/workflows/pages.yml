@@ -1,7 +1,7 @@
 name: Build and deploy GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [main, phase-2-seo-foundation]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -10,18 +10,64 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  quality:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: browser-actions/setup-chrome@v1
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build static site
+        run: npm run build
+      - name: Metadata audit
+        run: npm run audit:meta
+      - name: Base-path internal link audit
+        run: npm run audit:links
+      - name: JSON-LD syntax audit
+        run: npm run audit:jsonld
+      - name: HTML validation
+        run: npm run audit:html
+      - name: Start built site
+        run: |
+          npm run serve:dist > /tmp/site.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/CLAUDE-TERMUX/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/site.log
+          exit 1
+      - name: Pa11y WCAG 2 AA
+        run: npm run audit:a11y
+      - name: Lighthouse CI (mobile)
+        run: npm run audit:lighthouse
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lhci-reports
+          if-no-files-found: warn
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: quality
+    runs-on: ubuntu-latest
+    permissions:
       pages: write
       id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,17 +78,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

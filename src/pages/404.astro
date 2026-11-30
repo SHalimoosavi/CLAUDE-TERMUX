@@ -1,0 +1,4 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';import {sitePath} from '../config/site.mjs';
+---
+<BaseLayout pageKey="notFound"><p class="eyebrow">404 · Not found</p><h1>This page is not here.</h1><p class="lede">This address does not resolve to a published page in the CLAUDE CODE TERMUX knowledge hub. It may be outdated, mistyped or planned for a later documentation phase. Use the links below to return to the published home page, builder profile or project showcase.</p><div class="actions"><a class="button primary" href={sitePath('/')}>Home</a><a class="button" href={sitePath('/developer/')}>Developer</a><a class="button" href={sitePath('/showcase/')}>Showcase</a></div></BaseLayout>

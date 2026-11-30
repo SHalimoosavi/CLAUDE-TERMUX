@@ -21,6 +21,7 @@ try{
   }
   for(const route of ['/install/','/verify/']){
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
+    await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});
     await page.goto(origin+base+route,{waitUntil:'networkidle0'});
     const buttons=await page.$('[data-copy-button]');
     if(buttons.length===0)errors.push(route+': no copy buttons found');

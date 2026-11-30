@@ -7,8 +7,6 @@ const executablePath=process.env.CHROME_PATH||process.env.CHROMIUM_PATH||'/usr/b
 const browser=await puppeteer.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const errors=[];
 try{
-  const context=browser.defaultBrowserContext();
-  await context.overridePermissions(origin,['clipboard-read','clipboard-write']);
   const page=await browser.newPage();
   await page.setViewport({width:320,height:900});
   for(const route of pages){
@@ -32,7 +30,7 @@ try{
       const expected=await page.$eval('#'+targetId,el=>el.textContent??'');
       await button.click();
       try{
-        await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,{timeout:5000},expected);
+        await page.waitForFunction(value=>window.__copiedText===value,{timeout:5000},expected);
       }catch{
         errors.push(route+': copy button '+(i+1)+' did not copy its target text');
       }

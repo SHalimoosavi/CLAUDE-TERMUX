@@ -26,7 +26,7 @@ const verifiedDate='30 November 2026';
     <CopyCode id="termux-base-install" label="Install Git and missing Node.js/npm" environment="TERMUX" code={'pkg update\npkg install git\n# Only if neither nodejs nor nodejs-lts is installed:\npkg install nodejs-lts\n# Only if npm is not already installed:\npkg install npm'} />
     <p>Review the package manager's proposed changes before confirming. Cancel if it proposes replacing a runtime you intend to keep. Node.js versions are observations, not fixed requirements for every tool.</p>
     <p>Verify the environment from Termux:</p>
-    <CopyCode id="termux-verify" label="Verify Termux paths and versions" environment="TERMUX" code={'printf \'HOME=%s\\nPREFIX=%s\\nTMPDIR=%s\\n\' "$HOME" "$PREFIX" "$TMPDIR"\nnode --version\nnpm --version\ngit --version\ncommand -v node\ncommand -v npm\ncommand -v git'} />
+    <CopyCode id="termux-verify" label="Verify Termux paths and versions" environment="TERMUX" code={'printf \'HOME=%s\\n\' "$HOME"\nprintf \'PREFIX=%s\\n\' "$PREFIX"\nprintf \'TMPDIR=%s\\n\' "$TMPDIR"\nnode --version\nnpm --version\ngit --version\ncommand -v node\ncommand -v npm\ncommand -v git'} />
     <p>Termux does not use a conventional Linux filesystem layout. Use <code>$TMPDIR</code> or <code>$PREFIX/tmp</code> for temporary files; the owner observed permission denied when writing to <code>/tmp</code>.</p>
   </section>
 
@@ -38,7 +38,7 @@ const verifiedDate='30 November 2026';
     <CopyCode id="kali-launch-nethunter" label="Enter Kali with nethunter" environment="TERMUX · only if nethunter exists" code={'nethunter'} />
     <CopyCode id="kali-launch-nh" label="Enter Kali with nh" environment="TERMUX · only if nh exists" code={'nh'} />
     <p>After entering Kali, verify the shell and tool paths:</p>
-    <CopyCode id="kali-verify" label="Verify Kali userspace" environment="KALI LINUX" code={'printf \'HOME=%s\\n\' "$HOME"\nid\nuname -a\ncommand -v git\ncommand -v node\ncommand -v npm'} />
+    <CopyCode id="kali-verify" label="Verify Kali userspace" environment="KALI LINUX" code={'printf \'HOME=%s\\n\' "$HOME"\nuname -m\ncommand -v node\ncommand -v npm\ncommand -v git\nnode --version\nnpm --version\ngit --version'} />
     <p>Use the current <a href="https://www.kali.org/docs/nethunter/nethunter-rootless/">official Kali NetHunter Rootless guide</a> if Kali is not installed. Review its current installer source and instructions before proceeding; this project does not provide an unreviewed remote installer command.</p>
   </section>
 

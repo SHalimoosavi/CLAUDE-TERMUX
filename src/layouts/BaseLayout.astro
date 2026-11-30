@@ -1,4 +1,60 @@
 ---
-import '../styles/global.css';import {siteName,sitePath} from '../config/site.mjs';import SEO from '../components/SEO.astro';import {seoPages,type PageKey} from '../lib/seo';const {pageKey}=Astro.props as {pageKey:PageKey};const p=seoPages[pageKey];
+import '../styles/global.css';
+import { siteName, sitePath } from '../config/site.mjs';
+import SEO from '../components/SEO.astro';
+import { seoPages, type PageKey } from '../lib/seo';
+
+const { pageKey } = Astro.props as { pageKey: PageKey };
+const page = seoPages[pageKey];
+const breadcrumbs = page.breadcrumbs.map((item, index) => ({
+  ...item,
+  current: index === page.breadcrumbs.length - 1
+}));
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="generator" content={Astro.generator}/><SEO pageKey={pageKey}/><link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')}/><link rel="icon" type="image/png" sizes="32x32" href={sitePath('/assets/favicon-32x32.png')}/><link rel="apple-touch-icon" href={sitePath('/assets/apple-touch-icon.png')}/><link rel="manifest" href={sitePath('/site.webmanifest')}/></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href={sitePath('/')}>{siteName}</a><nav aria-label="Main navigation"><a href={sitePath('/developer/')}>Developer</a><a href={sitePath('/showcase/')}>Showcase</a><a href="https://github.com/SHalimoosavi/Claude-Code-Termux">Source</a></nav></header><main id="main">{p.breadcrumbs.length>0&&<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{p.breadcrumbs.map((x,i)=><li>{i<p.breadcrumbs.length-1?<a href={sitePath(x.path)}>{x.label}</a>:<span aria-current="page">{x.label}</span>}</li>)}</ol></nav>}<slot/></main><footer class="site-footer"><p><strong>Built and maintained by Syed Ali Hasan Moosavi, SAYANJALI NEXUS PRIVATE LIMITED.</strong></p><p>CLAUDE CODE TERMUX is an independent community project. It is not affiliated with, endorsed by, or supported by Anthropic.</p><p><a href="https://github.com/SHalimoosavi/CLAUDE-TERMUX">Website source</a></p></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="generator" content={Astro.generator} />
+  <SEO pageKey={pageKey} />
+  <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
+  <link rel="icon" type="image/png" sizes="32x32" href={sitePath('/assets/favicon-32x32.png')} />
+  <link rel="apple-touch-icon" href={sitePath('/assets/apple-touch-icon.png')} />
+  <link rel="manifest" href={sitePath('/site.webmanifest')} />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href={sitePath('/')}>{siteName}</a>
+    <nav aria-label="Main navigation">
+      <a href={sitePath('/developer/')}>Developer</a>
+      <a href={sitePath('/showcase/')}>Showcase</a>
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux">Source</a>
+    </nav>
+  </header>
+  <main id="main">
+    {breadcrumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbs.map((item) => (
+            <li>
+              {item.current ? (
+                <span aria-current="page">{item.label}</span>
+              ) : (
+                <a href={sitePath(item.path)}>{item.label}</a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <p><strong>Built and maintained by Syed Ali Hasan Moosavi, SAYANJALI NEXUS PRIVATE LIMITED.</strong></p>
+    <p>CLAUDE CODE TERMUX is an independent community project. It is not affiliated with, endorsed by, or supported by Anthropic.</p>
+    <p><a href="https://github.com/SHalimoosavi/CLAUDE-TERMUX">Website source</a></p>
+  </footer>
+</body>
+</html>

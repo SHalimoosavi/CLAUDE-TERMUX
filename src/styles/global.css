@@ -18,3 +18,18 @@
 .architecture-diagram{display:block;width:100%;height:auto;max-width:56rem;margin:1.5rem auto;color:var(--text)}
 .architecture-panel{overflow:hidden}
 @media(max-width:480px){.architecture-diagram{min-width:0}.architecture-panel{padding:.75rem}}
+
+.evidence-table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;margin-block:1rem;white-space:normal}
+.evidence-table caption{padding:.7rem;text-align:left;font-weight:700;color:var(--text)}
+.evidence-table th,.evidence-table td{padding:.75rem;vertical-align:top;text-align:left;border:1px solid var(--border);min-width:10rem}
+.evidence-table th[scope="row"]{min-width:13rem}
+.evidence-table thead th{background:var(--surface)}
+.status-key{display:flex;flex-wrap:wrap;gap:.5rem}
+.status-badge{display:inline-block;padding:.15rem .45rem;border:1px solid var(--border);border-radius:.35rem;font-size:.72rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.status-badge.pass{border-color:#26834a;color:#55C96B}
+.status-badge.warn{border-color:#9a7720;color:#d7b64d}
+.status-badge.fail{border-color:#a13b3b;color:#f07b7b}
+.status-badge.untested,.status-badge.unverified,.status-badge.not-established{border-color:var(--muted);color:var(--muted)}
+.status-badge.owner-reported{border-color:#8b6b40;color:#d9ad72}
+.validation-notice,.unresolved{border-left:4px solid var(--gold)}
+@media(prefers-color-scheme:light){.status-badge.pass{color:#006B20}.status-badge.warn{color:#765500}.status-badge.fail{color:#9a2020}.status-badge.owner-reported{color:#75420d}}

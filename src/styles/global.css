@@ -14,3 +14,7 @@
 
 .status-list{display:grid;gap:.8rem;padding-left:1.25rem}
 .status-list strong{display:inline-block;min-width:4.5rem}
+
+.architecture-diagram{display:block;width:100%;height:auto;max-width:56rem;margin:1.5rem auto;color:var(--text)}
+.architecture-panel{overflow:hidden}
+@media(max-width:480px){.architecture-diagram{min-width:0}.architecture-panel{padding:.75rem}}

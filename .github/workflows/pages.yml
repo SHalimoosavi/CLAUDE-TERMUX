@@ -45,6 +45,8 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
+      - name: Browser layout, theme and clipboard audit
+        run: npm run audit:browser
       - name: Pa11y WCAG 2 AA
         run: npm run audit:a11y
       - name: Lighthouse CI (mobile)

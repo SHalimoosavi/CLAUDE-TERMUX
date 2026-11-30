@@ -1,7 +1,7 @@
 name: Build and deploy GitHub Pages
 on:
   push:
-    branches: [main, phase-2-seo-foundation]
+    branches: [main, phase-2-seo-foundation, seo-search-console]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -32,6 +32,8 @@ jobs:
         run: npm run audit:links
       - name: JSON-LD syntax audit
         run: npm run audit:jsonld
+      - name: Sitemap and robots audit
+        run: npm run audit:sitemap
       - name: HTML validation
         run: npm run audit:html
       - name: Start built site

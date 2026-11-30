@@ -42,6 +42,6 @@ try{
   const fallback=await noJs.evaluate(()=>({blocks:document.querySelectorAll('.command-sample pre code').length,visibleButtons:[...document.querySelectorAll('[data-copy-button]')].filter(x=>!x.hidden).length}));
   if(fallback.blocks===0)errors.push('no-JS fallback: command text missing');
   if(fallback.visibleButtons!==0)errors.push('no-JS fallback: copy button shown without JavaScript');
-  if(errors.length){console.error(errors.join('\\n'));process.exitCode=1;}
+  if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
   else console.log('Browser audit passed: '+pages.length+' pages × dark/light at 320px; copy buttons verified; no-JS command text selectable.');
 }finally{await browser.close();}

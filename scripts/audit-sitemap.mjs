@@ -1,0 +1,21 @@
+import {readFile} from 'node:fs/promises';
+import {publishedPages,canonicalUrl} from '../src/lib/seo.ts';
+import {basePath,siteUrl} from '../src/config/site.mjs';
+
+const xml=await readFile('dist/sitemap.xml','utf8');
+const robots=await readFile('dist/robots.txt','utf8');
+const errors=[];
+const trimmed=xml.trim();
+if(!trimmed.startsWith('<?xml version="1.0" encoding="UTF-8"?>'))errors.push('missing XML declaration');
+if(!trimmed.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')||!trimmed.endsWith('</urlset>'))errors.push('invalid sitemap urlset wrapper');
+const locs=trimmed.split('<loc>').slice(1).map(part=>part.split('</loc>')[0]).filter(Boolean);
+const expected=publishedPages.filter(([key])=>key!=='notFound').map(([,page])=>canonicalUrl(page.canonicalPath));
+if(locs.length!==expected.length)errors.push('expected '+expected.length+' URLs, found '+locs.length);
+if(new Set(locs).size!==locs.length)errors.push('duplicate sitemap URLs');
+if((trimmed.match(/<url>/g)||[]).length!==locs.length||(trimmed.match(/<\/url>/g)||[]).length!==locs.length)errors.push('malformed url entries');
+for(const url of locs){try{const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))errors.push('non-HTTP URL: '+url);if(parsed.origin!==siteUrl)errors.push('unexpected origin: '+url);if(!parsed.pathname.startsWith(basePath+'/'))errors.push('URL outside base path: '+url);if(parsed.search||parsed.hash)errors.push('query or fragment in URL: '+url);if(parsed.pathname.includes('404')||parsed.pathname.includes('not-found'))errors.push('non-indexable URL included: '+url);}catch{errors.push('invalid absolute URL: '+url);}}
+for(const url of expected)if(!locs.includes(url))errors.push('missing published canonical: '+url);
+const sitemapLine='Sitemap: '+siteUrl+basePath+'/sitemap.xml';
+if(!robots.split('\n').includes(sitemapLine))errors.push('robots.txt does not reference the absolute sitemap URL');
+if(errors.length){console.error(errors.join('\n'));process.exit(1);}
+console.log('Sitemap audit passed: '+locs.length+' unique published canonical URLs; absolute '+siteUrl+basePath+' URLs; robots.txt reference present.');

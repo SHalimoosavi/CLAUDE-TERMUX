@@ -74,5 +74,23 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-LLM",
     "role": "My role: GitHub history attributes the Phase 5 external fine-tuning pipeline commit to Syed Ali Hasan Moosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-LLM/commit/c6614737f075e8fc3faaf43995d742e131bc81e4"
+  },
+  {
+    "slug": "syj-mine",
+    "name": "SYJ-MINE",
+    "category": "Business software",
+    "problem": "An operator-facing RandomX mining platform combines a fail-closed execution gate, subsystem telemetry, lease/fencing failover, authenticated remote control and a web control plane.",
+    "audience": "Mining operators who need to observe what a miner is doing and control it safely.",
+    "stack": [
+      "Python 3.10–3.14",
+      "RandomX",
+      "Stratum v1",
+      "HMAC-SHA256",
+      "Static HTML/CSS/JavaScript dashboard"
+    ],
+    "status": "v0.11.0-RC2 frozen baseline; the README states execution authorization is false by default.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-MINE",
+    "role": "My role: GitHub history attributes the operational-guidelines README update to SHalimoosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-MINE/commit/7a8b1ffaded0d261a1a7f1070fb9eea5e37edde6"
   }
 ];

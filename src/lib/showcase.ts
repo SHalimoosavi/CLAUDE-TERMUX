@@ -55,5 +55,24 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-EdgeMind",
     "role": "My role: GitHub history attributes the Phase 7 local operations dashboard merge to SHalimoosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-EdgeMind/commit/e87a1c3f67e9675be4d05af584459c6496759f8c"
+  },
+  {
+    "slug": "syj-llm",
+    "name": "SYJ LLM",
+    "category": "Edge and offline AI",
+    "problem": "An offline-first, low-RAM LLM runtime with a local GGUF registry, localhost API foundation and external fine-tuning pipeline.",
+    "audience": "Developers building local GGUF model workflows, native inference tools and localhost integrations.",
+    "stack": [
+      "C++17",
+      "Pinned llama.cpp",
+      "CMake",
+      "cpp-httplib",
+      "nlohmann JSON",
+      "CTest"
+    ],
+    "status": "In development — the README identifies Phase 5 as the current fine-tuning pipeline phase; release-candidate/open-source publication is not yet complete.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-LLM",
+    "role": "My role: GitHub history attributes the Phase 5 external fine-tuning pipeline commit to Syed Ali Hasan Moosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-LLM/commit/c6614737f075e8fc3faaf43995d742e131bc81e4"
   }
 ];

@@ -267,7 +267,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   {
     "slug": "syj-voice",
     "name": "SYJ Voice",
-    "category": "Developer tools and learning",
+    "category": "Business software",
     "problem": "The README describes an open-source global communication platform but does not specify a more detailed problem statement.",
     "audience": "Not specified in the README.",
     "stack": [],

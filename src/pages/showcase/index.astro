@@ -66,9 +66,10 @@ import { showcaseCategories, showcaseProjects } from '../../lib/showcase';
   .project-card p { margin: .25rem 0; overflow-wrap: anywhere; }
   .project-category { color: var(--link-dark); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
   .status-badge { display: inline-flex; align-self: flex-start; border: 1px solid currentColor; border-radius: 999px; padding: .2rem .65rem; font-size: .78rem; font-weight: 700; }
-  .status-badge.active-development { color: #18794e; }
-  .status-badge.research { color: #8a5a00; }
-  .status-badge.stable-release { color: #1769aa; }
+  .status-badge.active-development { color: var(--link-dark); }
+  .status-badge.research { color: var(--gold); }
+  .status-badge.stable-release { color: #7cb8f8; }
+  @media (prefers-color-scheme: light) { .status-badge.research { color: #765500; } .status-badge.stable-release { color: #155a91; } }
   .project-links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; margin-top: .5rem !important; }
   .project-links a { overflow-wrap: anywhere; }
   .showcase-faq { margin-block: 3.5rem; }

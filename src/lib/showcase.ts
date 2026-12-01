@@ -110,5 +110,26 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync",
     "role": "My role: GitHub history attributes the v2.0.0 feature and release commit to Syed Ali Hasan Moosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync/commit/55fb617516624c179fb7c8972216fdd79786d187"
+  },
+  {
+    "slug": "nexusintel-ai",
+    "name": "SYJ NexusIntel AI",
+    "category": "Business software",
+    "problem": "A multi-tenant SaaS foundation combines CRM, executive intelligence, organization management, subscriptions and role-based enterprise infrastructure.",
+    "audience": "Revenue teams and organizations that need CRM and executive intelligence on a multi-tenant foundation.",
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI",
+      "SQLAlchemy",
+      "JWT",
+      "PostgreSQL"
+    ],
+    "status": "Production stabilisation; public launch is the stated goal in the README.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI",
+    "role": "My role: GitHub history attributes the latest repository-maintenance change to SHalimoosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI/commit/e51373d276b443581367f2c19aa291ebf2a042d3"
   }
 ];

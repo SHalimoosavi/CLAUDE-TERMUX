@@ -1,9 +1,10 @@
 export type ShowcaseCategory =
-  | 'Blockchain'
-  | 'Edge and offline AI'
+  | 'AI and LLM infrastructure'
+  | 'Edge and offline software'
+  | 'Blockchain and protocol research'
   | 'Business software'
-  | 'Web platforms'
-  | 'Developer tools';
+  | 'Developer tools and learning'
+  | 'Operations and research tools';
 
 export interface ShowcaseProject {
   slug: string;
@@ -13,54 +14,46 @@ export interface ShowcaseProject {
   audience: string;
   stack: string[];
   status: string;
+  statusBadge?: 'Active development' | 'Research' | 'Stable release';
   repository: string;
+  sourceLinks?: { label: string; url: string }[];
   liveSite?: string;
-  role: string;
-  roleCommit: string;
+  role?: string;
+  roleCommit?: string;
+  programmingLanguages?: string[];
+  notice?: string;
 }
 
 export const showcaseCategories: ShowcaseCategory[] = [
-  'Blockchain',
-  'Edge and offline AI',
+  'AI and LLM infrastructure',
+  'Edge and offline software',
+  'Blockchain and protocol research',
   'Business software',
-  'Web platforms',
-  'Developer tools'
+  'Developer tools and learning',
+  'Operations and research tools'
 ];
 
 export const showcaseProjects: ShowcaseProject[] = [
   {
-    slug: 'sayanjali-blockchain',
-    name: 'SAYANJALI BLOCKCHAIN',
-    category: 'Blockchain',
-    problem: 'An independent Layer-1 blockchain project built around its own block format, consensus engine, wallet system, node software and peer-to-peer networking.',
-    audience: 'Developers and node operators reviewing an independent blockchain protocol and its implementation tracks.',
-    stack: ['Go node implementation', 'Python reference/oracle implementation', 'FastAPI', 'SQLAlchemy Core', 'SQLite / PostgreSQL-compatible storage', 'Typer CLI'],
-    status: 'Phase 10.1 protocol and production-gate validation; explicitly NOT production-ready and NOT mainnet-ready.',
-    repository: 'https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN',
-    role: 'My role: GitHub history attributes the data-directory exclusive-lock change to SHalimoosavi.',
-    roleCommit: 'https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN/commit/4caabab649a9e2740a8c16ccc5290d20fce2752f'
-  },
-  {
-    "slug": "syj-edgemind",
-    "name": "SYJ EdgeMind",
-    "category": "Edge and offline AI",
-    "problem": "Most local-AI tooling assumes generous RAM, a GPU or a heavyweight runtime; SYJ EdgeMind targets CPU-only machines with roughly 4 GB of system RAM.",
-    "audience": "People using CPU-only, low-memory devices who want private local inference.",
+    "slug": "syj-ai",
+    "name": "SYJ AI",
+    "category": "AI and LLM infrastructure",
+    "problem": "SYJ AI is an open-source, local-first autonomous software-engineering agent designed to plan, code and review projects on the user's own hardware.",
+    "audience": "Developers who want an AI-assisted software workflow running against local models.",
     "stack": [
-      "C++17",
-      "CMake",
-      "llama.cpp",
-      "CTest"
+      "Python",
+      "Ollama"
     ],
-    "status": "Active development; the README distinguishes real-hardware-confirmed work from sandbox-validated work and identifies the real-GGUF load/unload/reload lifecycle as not yet hardware-tested.",
-    "repository": "https://github.com/SHalimoosavi/SYJ-EdgeMind",
-    "role": "My role: GitHub history attributes the Phase 7 local operations dashboard merge to SHalimoosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-EdgeMind/commit/e87a1c3f67e9675be4d05af584459c6496759f8c"
+    "status": "The README does not state a release or maturity label.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-AI",
+    "programmingLanguages": [
+      "Python"
+    ]
   },
   {
     "slug": "syj-llm",
     "name": "SYJ LLM",
-    "category": "Edge and offline AI",
+    "category": "AI and LLM infrastructure",
     "problem": "An offline-first, low-RAM LLM runtime with a local GGUF registry, localhost API foundation and external fine-tuning pipeline.",
     "audience": "Developers building local GGUF model workflows, native inference tools and localhost integrations.",
     "stack": [
@@ -68,60 +61,106 @@ export const showcaseProjects: ShowcaseProject[] = [
       "Pinned llama.cpp",
       "CMake",
       "cpp-httplib",
-      "nlohmann JSON",
-      "CTest"
+      "nlohmann JSON"
     ],
-    "status": "In development — the README identifies Phase 5 as the current fine-tuning pipeline phase; release-candidate/open-source publication is not yet complete.",
+    "status": "Current phase: Phase 5 — Fine-Tuning Pipeline.",
     "repository": "https://github.com/SHalimoosavi/SYJ-LLM",
-    "role": "My role: GitHub history attributes the Phase 5 external fine-tuning pipeline commit to Syed Ali Hasan Moosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-LLM/commit/c6614737f075e8fc3faaf43995d742e131bc81e4"
+    "role": "My role: The Phase 5 fine-tuning pipeline commit is authored under my name in the public Git history.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-LLM/commit/c6614737f075e8fc3faaf43995d742e131bc81e4",
+    "programmingLanguages": [
+      "C++"
+    ]
   },
   {
-    "slug": "syj-mine",
-    "name": "SYJ-MINE",
-    "category": "Business software",
-    "problem": "An operator-facing RandomX mining platform combines a fail-closed execution gate, subsystem telemetry, lease/fencing failover, authenticated remote control and a web control plane.",
-    "audience": "Mining operators who need to observe what a miner is doing and control it safely.",
+    "slug": "sayanjali-blockchain",
+    "name": "SAYANJALI BLOCKCHAIN",
+    "category": "Blockchain and protocol research",
+    "problem": "SAYANJALI BLOCKCHAIN is an independent Layer-1 protocol research and engineering project with historical and current implementation tracks.",
+    "audience": "Developers and protocol reviewers examining an independent Layer-1 implementation and its consensus and runtime research.",
     "stack": [
-      "Python 3.10–3.14",
-      "RandomX",
-      "Stratum v1",
-      "HMAC-SHA256",
-      "Static HTML/CSS/JavaScript dashboard"
+      "Go",
+      "Python"
     ],
-    "status": "v0.11.0-RC2 frozen baseline; the README states execution authorization is false by default.",
-    "repository": "https://github.com/SHalimoosavi/SYJ-MINE",
-    "liveSite": "https://shalimoosavi.github.io/SYJ-Mining/",
-    "role": "My role: GitHub history attributes the operational-guidelines README update to SHalimoosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-MINE/commit/7a8b1ffaded0d261a1a7f1070fb9eea5e37edde6"
+    "status": "Protocol research — not production-ready or mainnet-ready.",
+    "statusBadge": "Research",
+    "repository": "https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN",
+    "role": "My role: Public Git history records my work on exclusive data-directory ownership for the node.",
+    "roleCommit": "https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN/commit/4caabab649a9e2740a8c16ccc5290d20fce2752f",
+    "programmingLanguages": [
+      "Go",
+      "Python"
+    ]
+  },
+  {
+    "slug": "syj-edgemind",
+    "name": "SYJ EdgeMind",
+    "category": "Edge and offline software",
+    "problem": "SYJ EdgeMind targets CPU-only, low-memory devices for private local inference without relying on cloud execution.",
+    "audience": "People developing or using private local inference on constrained devices.",
+    "stack": [
+      "C++17",
+      "CMake",
+      "llama.cpp",
+      "CTest"
+    ],
+    "status": "Active development.",
+    "statusBadge": "Active development",
+    "repository": "https://github.com/SHalimoosavi/SYJ-EdgeMind",
+    "role": "My role: Public Git history records my Phase 7 local operations dashboard contribution.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-EdgeMind/commit/e87a1c3f67e9675be4d05af584459c6496759f8c",
+    "programmingLanguages": [
+      "C++"
+    ]
+  },
+  {
+    "slug": "syj-open-trade-logic",
+    "name": "SYJ OpenTrade Logic",
+    "category": "Business software",
+    "problem": "An explainable HTS classification engine and REST API uses deterministic, auditable trade rules instead of black-box AI classification.",
+    "audience": "Customs brokers, trade-compliance teams and developers who need explainable tariff classification workflows.",
+    "stack": [
+      "Python",
+      "REST API",
+      "FastAPI"
+    ],
+    "status": "Active development.",
+    "statusBadge": "Active development",
+    "repository": "https://github.com/SHalimoosavi/SYJ-OpenTrade-Logic",
+    "programmingLanguages": [
+      "Python"
+    ]
   },
   {
     "slug": "quickstock-sync",
     "name": "SYJ QuickStock Sync",
     "category": "Business software",
-    "problem": "A lightweight offline inventory application gives micro businesses and small vendors a local dashboard backed by safe, atomic JSON storage on disk.",
-    "audience": "Micro businesses and small vendors managing products, stock movements and inventory records.",
+    "problem": "QuickStock Sync provides offline inventory management for small vendors, including stock records and day-to-day inventory operations.",
+    "audience": "Small vendors and businesses managing products, stock movements and inventory records.",
     "stack": [
       "Node.js 18+",
       "Express",
-      "Vanilla JavaScript",
+      "JavaScript",
       "Atomic JSON file storage",
       "Offline PWA"
     ],
-    "status": "Open source (MIT); the README identifies version 2.0.0.",
+    "status": "README identifies version 2.0.0.",
     "repository": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync",
-    "role": "My role: GitHub history attributes the v2.0.0 feature and release commit to Syed Ali Hasan Moosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync/commit/55fb617516624c179fb7c8972216fdd79786d187"
+    "liveSite": "https://shalimoosavi.github.io/QuickStock/",
+    "role": "My role: Public Git history records my v2.0.0 feature and release contribution.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync/commit/55fb617516624c179fb7c8972216fdd79786d187",
+    "programmingLanguages": [
+      "JavaScript"
+    ]
   },
   {
     "slug": "nexusintel-ai",
     "name": "SYJ NexusIntel AI",
     "category": "Business software",
-    "problem": "A multi-tenant SaaS foundation combines CRM, executive intelligence, organization management, subscriptions and role-based enterprise infrastructure.",
-    "audience": "Revenue teams and organizations that need CRM and executive intelligence on a multi-tenant foundation.",
+    "problem": "A multi-tenant platform combines CRM, executive intelligence and role-based enterprise infrastructure for revenue teams.",
+    "audience": "Revenue teams and organizations evaluating a CRM and executive-intelligence foundation.",
     "stack": [
-      "Next.js 16",
-      "React 19",
+      "Next.js",
+      "React",
       "TypeScript",
       "Tailwind CSS",
       "FastAPI",
@@ -129,52 +168,60 @@ export const showcaseProjects: ShowcaseProject[] = [
       "JWT",
       "PostgreSQL"
     ],
-    "status": "Production stabilisation; public launch is the stated goal in the README.",
+    "status": "Source code available; no public application link.",
     "repository": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI",
-    "role": "My role: GitHub history attributes the latest repository-maintenance change to SHalimoosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI/commit/e51373d276b443581367f2c19aa291ebf2a042d3"
+    "sourceLinks": [
+      {
+        "label": "Backend source",
+        "url": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI"
+      },
+      {
+        "label": "Web application source",
+        "url": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI-web"
+      }
+    ],
+    "programmingLanguages": [
+      "TypeScript",
+      "Python"
+    ]
   },
   {
-    "slug": "logistics-fabric",
-    "name": "SYJ Logistics Fabric",
+    "slug": "gst-reconciliation",
+    "name": "SYJ GST Invoice Reconciliation",
     "category": "Business software",
-    "problem": "A self-hostable reference node lets independently owned logistics systems exchange signed shipment events without surrendering ownership of their data.",
-    "audience": "Manufacturers, freight forwarders, carriers and warehouses connecting independently owned logistics systems.",
+    "problem": "An automated GST invoice reconciliation tool helps finance teams find invoice mismatches, duplicates and validation errors.",
+    "audience": "Accountants, tax professionals, auditors and businesses handling GST invoice reconciliation.",
     "stack": [
-      "Go 1.22+",
-      "CGO-disabled Go build",
-      "SQLite",
-      "GraphQL"
+      "Python 3.10+",
+      "FastAPI"
     ],
-    "status": "In development; the README points to a phase-by-phase roadmap and records Phase 5.2 work.",
-    "repository": "https://github.com/SHalimoosavi/SYJ-Logistics-Fabric",
-    "role": "My role: GitHub history attributes the Phase 5.2 CORS restrictions change to Syed Ali Hasan Moosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-Logistics-Fabric/commit/d7906aa54f305d044fa796925531891bde25c96f"
+    "status": "No status claim displayed.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-GST-Reconciliation",
+    "programmingLanguages": [
+      "Python"
+    ]
   },
   {
-    "slug": "gridsync-os",
-    "name": "SYJ GridSync-OS",
-    "category": "Business software",
-    "problem": "It normalizes fragmented DER telemetry, validates it against a deterministic grid-safety state machine and delivers commands through a crash-safe write-ahead queue.",
-    "audience": "Operators and developers working with distributed energy resource telemetry and device-command workflows.",
+    "slug": "syj-scholar-ai",
+    "name": "SYJ Scholar AI",
+    "category": "Edge and offline software",
+    "problem": "SYJ Scholar AI provides an on-device study workflow for students who cannot rely on subscriptions, cloud APIs or continuous internet access.",
+    "audience": "Students who want offline study assistance on Android using Termux.",
     "stack": [
-      "Node.js 18+",
-      "JavaScript",
-      "MQTT",
-      "Node.js built-in HTTP",
-      "File write-ahead log",
-      "SQLite"
+      "Python",
+      "Termux"
     ],
-    "status": "v0.6.0; the README identifies the project as proprietary.",
-    "repository": "https://github.com/SHalimoosavi/SYJ-Gridsync-Os",
-    "role": "My role: GitHub history attributes the historical reporting and time-range query change to Syed Ali Hasan Moosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/SYJ-Gridsync-Os/commit/0b5ab83b78bdac1d722435d7d21c2ffbe32f9b8b"
+    "status": "The README does not state a release or maturity label.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-SCHOLAR-AI",
+    "programmingLanguages": [
+      "Python"
+    ]
   },
   {
     "slug": "devxchange",
     "name": "DevXchange",
-    "category": "Web platforms",
-    "problem": "A developer-first marketplace helps buyers evaluate source code, SaaS projects, applications, websites, AI projects, APIs, templates and scripts with verification and licensing information.",
+    "category": "Developer tools and learning",
+    "problem": "A developer-first marketplace brings source code and digital projects together with verification, licensing and version information.",
     "audience": "Developers and buyers or sellers evaluating reusable software and digital projects.",
     "stack": [
       "Next.js static export",
@@ -185,27 +232,105 @@ export const showcaseProjects: ShowcaseProject[] = [
       "Row Level Security",
       "Supabase Edge Functions"
     ],
-    "status": "The README documents a v1.0.0 architecture and GitHub Pages deployment workflow; the public build is designed to show an honest empty catalogue when data or credentials are unavailable.",
+    "status": "README documents a v1.0.0 architecture; the public catalogue is designed to show an empty state when real catalogue data or credentials are unavailable.",
     "repository": "https://github.com/SHalimoosavi/DevXchange",
-    "role": "My role: GitHub history attributes the homepage marketplace-visual work to SHalimoosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/DevXchange/commit/d6e8597ea39839dc0b4590dcdb72e9c8b11cd6a7"
+    "role": "My role: Public Git history records my homepage marketplace-visual contribution.",
+    "roleCommit": "https://github.com/SHalimoosavi/DevXchange/commit/d6e8597ea39839dc0b4590dcdb72e9c8b11cd6a7",
+    "programmingLanguages": [
+      "TypeScript"
+    ]
   },
   {
-    "slug": "claude-code-termux",
-    "name": "Claude Code Termux",
-    "category": "Developer tools",
-    "problem": "A phone-first guide, verification scripts and Claude Code skill document how to use Claude Code with a local FreeLLMAPI gateway from Android Termux, with optional Kali NetHunter proot.",
-    "audience": "People setting up Claude Code from an Android phone using Termux, with optional Kali NetHunter Rootless.",
+    "slug": "sayanjali-osint",
+    "name": "SAYANJALI OSINT",
+    "category": "Operations and research tools",
+    "problem": "An open-source research and security-research toolkit that brings together public information sources and analysis workflows.",
+    "audience": "Researchers and security practitioners conducting lawful, authorized research.",
     "stack": [
-      "Bash scripts",
-      "Python validation tooling",
-      "Markdown documentation and Agent Skill",
-      "Termux",
-      "Optional Kali NetHunter proot"
+      "Python 3.11+"
     ],
-    "status": "In development; the README says no releases have been published yet. Claude Code and FreeLLMAPI are separate components, not bundled software.",
-    "repository": "https://github.com/SHalimoosavi/Claude-Code-Termux",
-    "role": "My role: GitHub history attributes the PR #20 documentation updates on provider privacy, security limitations and FreeLLMAPI provenance to SHalimoosavi.",
-    "roleCommit": "https://github.com/SHalimoosavi/Claude-Code-Termux/commit/2729797d9da26c5dd1d2e11b4dfdd0b520433de8"
+    "status": "v2.1.0 — Stable Release.",
+    "statusBadge": "Stable release",
+    "notice": "Intended for lawful, authorized research and security work. Use it only where you have permission and follow applicable laws.",
+    "repository": "https://github.com/SHalimoosavi/sayanjali-osint",
+    "programmingLanguages": [
+      "Python"
+    ]
+  },
+  {
+    "slug": "syj-mine",
+    "name": "SYJ-MINE",
+    "category": "Operations and research tools",
+    "problem": "SYJ-MINE is self-hosted RandomX mining operations software with subsystem telemetry; execution authorization is disabled by default.",
+    "audience": "Operators who need to observe and control a self-hosted mining operation.",
+    "stack": [
+      "Python",
+      "RandomX",
+      "Stratum v1",
+      "HMAC-SHA256",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "v0.11.0-RC2 — frozen baseline; execution authorization is false by default.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-MINE",
+    "role": "My role: Public Git history records my operational-guidelines documentation contribution.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-MINE/commit/7a8b1ffaded0d261a1a7f1070fb9eea5e37edde6",
+    "programmingLanguages": [
+      "Python",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "syj-voice",
+    "name": "SYJ Voice",
+    "category": "Business software",
+    "problem": "The README describes an open-source global communication platform but does not specify a more detailed problem statement.",
+    "audience": "Not specified in the README.",
+    "stack": [],
+    "status": "Development is in progress.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-Voice"
+  },
+  {
+    "slug": "syj-webforge-academy",
+    "name": "SYJ WebForge Academy",
+    "category": "Developer tools and learning",
+    "problem": "An open-source bilingual learning platform provides a practical web-development and deployment bootcamp.",
+    "audience": "Trainer-led and self-paced learners studying web development and deployment.",
+    "stack": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Supabase Auth",
+      "PostgreSQL",
+      "Row Level Security",
+      "GitHub Pages"
+    ],
+    "status": "The README does not state a release or maturity label.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-WebForge-Academy",
+    "role": "My role: Public Git history records my profile-language validation contribution.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-WebForge-Academy/commit/d5ed5aaccdb54c6541d32309a375d323868e103a",
+    "programmingLanguages": [
+      "TypeScript"
+    ]
+  },
+  {
+    "slug": "versacore",
+    "name": "VERSACORE — POP & Interior Solutions",
+    "category": "Business software",
+    "problem": "A responsive static website presents VERSACORE's POP and interior-solutions services and portfolio.",
+    "audience": "People reviewing VERSACORE's POP and interior-solutions services.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "README describes a responsive, static GitHub Pages landing website.",
+    "repository": "https://github.com/versa-core/Service",
+    "role": "My role: Public commit history records authored contributions by SHalimoosavi; this does not claim ownership of VERSACORE or the versa-core organization.",
+    "roleCommit": "https://github.com/versa-core/Service/commit/1397879764d929a38f41039473c01111c31ae40b",
+    "programmingLanguages": [
+      "JavaScript"
+    ]
   }
 ];

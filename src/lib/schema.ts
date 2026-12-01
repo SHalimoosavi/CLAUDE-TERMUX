@@ -6,9 +6,8 @@ export const buildPersonSchema=()=>({'@context':'https://schema.org','@type':'Pe
 export const buildProfilePageSchema=()=>({'@context':'https://schema.org','@type':'ProfilePage','@id':abs('/developer/#profile'),'url':abs('/developer/'),'name':seoPages.developer.title,description:seoPages.developer.description,mainEntity:{'@id':abs('/developer/#person')},isPartOf:{'@id':abs('/#website')}});
 export const buildBreadcrumbSchema=(items:readonly Breadcrumb[])=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.label,item:abs(x.path)}))});
 export const buildTechArticleSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'TechArticle',headline:seoPages[k].title,description:seoPages[k].description,mainEntityOfPage:abs(seoPages[k].canonicalPath),author:{'@type':'Person',name:'Syed Ali Hasan Moosavi'}});
-export const buildCollectionPageSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'CollectionPage',name:'Projects, with their status stated plainly.',description:seoPages[k].description,url:abs('/showcase/'),isPartOf:{'@id':abs('/#website')}});
-
-export const buildShowcaseItemListSchema=()=>({'@context':'https://schema.org','@type':'ItemList','@id':abs('/showcase/#projects'),name:'Selected public software projects',itemListOrder:'https://schema.org/ItemListOrderAscending',numberOfItems:showcaseProjects.length,itemListElement:showcaseProjects.map((project,index)=>({'@type':'ListItem',position:index+1,name:project.name,url:project.repository}))});
+export const buildCollectionPageSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'CollectionPage','@id':abs('/showcase/#collection'),name:seoPages[k].title,description:seoPages[k].description,url:abs('/showcase/'),isPartOf:{'@id':abs('/#website')}});
+export const buildShowcaseItemListSchema=()=>({'@context':'https://schema.org','@type':'ItemList','@id':abs('/showcase/#projects'),name:'Selected public software projects',itemListOrder:'https://schema.org/ItemListOrderAscending',numberOfItems:showcaseProjects.length,itemListElement:showcaseProjects.map((project,index)=>({'@type':'ListItem',position:index+1,item:{'@type':'SoftwareSourceCode',name:project.name,description:project.problem,codeRepository:project.sourceLinks?.map((source)=>source.url)??project.repository,...(project.programmingLanguages?.length?{programmingLanguage:project.programmingLanguages}:{})}}))});
 
 const faqContent:Partial<Record<PageKey,{question:string;answer:string}[]>>={
 developer:[
@@ -16,6 +15,11 @@ developer:[
 {question:'What does open-source access mean in this work?',answer:'It means people can understand, run, inspect and adapt a system on the device and connection they already have—not simply that the software has no purchase price.'},
 {question:'Are all featured projects production-ready?',answer:'No. Each project has its own README-backed status. For example, SAYANJALI BLOCKCHAIN is explicitly not production-ready or mainnet-ready, while several other projects remain active builds or experiments.'},
 {question:'Where are you based and how can I make contact?',answer:'I am based in Hyderabad, Telangana, India. For work-related enquiries, use cto@sayanjalinexus.com or the professional links below.'}
+],
+showcase:[
+{question:'How are project statuses selected?',answer:'Status wording follows the linked repository README. Where the README does not state a maturity label, the card says so; claims such as production readiness, test totals and coverage are not repeated.'},
+{question:'Does every project have a live application?',answer:'No. A source repository is linked for each card. A separate live-site link appears only when a public project website is documented and verified; it does not imply that a backend or hosted service is operating.'},
+{question:'Does the VERSACORE card claim ownership?',answer:'No. It records public authored contributions only. It does not claim ownership of VERSACORE or the versa-core organization.'}
 ],
 install:[
 {question:'Can I install Claude Code natively in Termux?',answer:'That path remains UNVERIFIED and is not recommended by this project. Use the documented Kali NetHunter proot path if you choose to follow this workflow.'},

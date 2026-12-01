@@ -167,5 +167,25 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-Gridsync-Os",
     "role": "My role: GitHub history attributes the historical reporting and time-range query change to Syed Ali Hasan Moosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-Gridsync-Os/commit/0b5ab83b78bdac1d722435d7d21c2ffbe32f9b8b"
+  },
+  {
+    "slug": "devxchange",
+    "name": "DevXchange",
+    "category": "Web platforms",
+    "problem": "A developer-first marketplace helps buyers evaluate source code, SaaS projects, applications, websites, AI projects, APIs, templates and scripts with verification and licensing information.",
+    "audience": "Developers and buyers or sellers evaluating reusable software and digital projects.",
+    "stack": [
+      "Next.js static export",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase Postgres",
+      "Supabase Auth and Storage",
+      "Row Level Security",
+      "Supabase Edge Functions"
+    ],
+    "status": "The README documents a v1.0.0 architecture and GitHub Pages deployment workflow; the public build is designed to show an honest empty catalogue when data or credentials are unavailable.",
+    "repository": "https://github.com/SHalimoosavi/DevXchange",
+    "role": "My role: GitHub history attributes the homepage marketplace-visual work to SHalimoosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/DevXchange/commit/d6e8597ea39839dc0b4590dcdb72e9c8b11cd6a7"
   }
 ];

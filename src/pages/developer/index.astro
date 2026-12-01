@@ -32,4 +32,32 @@ import { sitePath } from '../../config/site.mjs';
     </ol>
     <p><a href="https://shalimoosavi.github.io/moosavi/about.html">Read the full founder story</a></p>
   </section>
+
+  <section class="profile-section" aria-labelledby="work-areas">
+    <p class="eyebrow">Where I focus</p>
+    <h2 id="work-areas">What I build</h2>
+    <div class="profile-grid">
+      <article class="panel"><h3>Local LLM infrastructure</h3><p><strong>Active build.</strong> Native inference, local GGUF model workflows and fine-tuning pipeline work.</p></article>
+      <article class="panel"><h3>Software-engineering agents</h3><p><strong>Active build.</strong> Agent workflows that plan, research, implement, review and verify software.</p></article>
+      <article class="panel"><h3>Business intelligence</h3><p><strong>Active build.</strong> CRM and executive-intelligence foundations in production stabilisation.</p></article>
+      <article class="panel"><h3>Blockchain engineering</h3><p><strong>Research.</strong> Protocol specification, node implementation and production-gate validation; not a production network.</p></article>
+      <article class="panel"><h3>OSINT tooling</h3><p><strong>Stable release.</strong> SAYANJALI OSINT v2.1.0 is documented as a stable release in its README.</p></article>
+      <article class="panel"><h3>Mobile, edge and developer infrastructure</h3><p><strong>Active builds and experiments.</strong> Local, low-memory software and documented developer workflows, with hardware and compatibility limits stated openly.</p></article>
+    </div>
+  </section>
+
+  <section class="profile-section" aria-labelledby="featured-projects">
+    <p class="eyebrow">Selected public repositories</p>
+    <h2 id="featured-projects">Projects I am working on</h2>
+    <p class="section-intro">These are concise entry points. The <a href={sitePath('/showcase/')}>project showcase</a> has the wider catalogue and additional repository evidence.</p>
+    <div class="profile-grid projects-grid">
+      <article class="panel"><h3>SYJ AI</h3><p>A local-first software-engineering agent with a plan → research → design → code → review → verify workflow.</p><p><strong>Status:</strong> Active build; the README roadmap still lists streaming, a pluggable tool registry, dashboard and multi-file review work.</p><p><a href="https://github.com/SHalimoosavi/SYJ-AI">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SYJ-LLM</h3><p>A C++17 offline-first, low-RAM runtime with a local GGUF registry, CLI and localhost API foundation.</p><p><strong>Status:</strong> Active build; Phase 5 fine-tuning pipeline is documented, while performance and release-candidate work remain later phases.</p><p><a href="https://github.com/SHalimoosavi/SYJ-LLM">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SAYANJALI BLOCKCHAIN</h3><p>An independent Layer-1 protocol with Go node implementation and Python reference/oracle track.</p><p><strong>Status:</strong> Research and validation; the README explicitly says it is not production-ready or mainnet-ready.</p><p><a href="https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SYJ EdgeMind</h3><p>Private, offline inference experiments for CPU-only and low-memory devices using C++17 and llama.cpp.</p><p><strong>Status:</strong> Active development; the README separates sandbox validation from real-hardware confirmation.</p><p><a href="https://github.com/SHalimoosavi/SYJ-EdgeMind">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SYJ OpenTrade Logic</h3><p>An explainable HTS classification engine and REST API based on deterministic, auditable trade rules.</p><p><strong>Status:</strong> Active development; the README separates implemented release scope from roadmap work.</p><p><a href="https://github.com/SHalimoosavi/SYJ-OpenTrade-Logic">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>Claude Code Termux</h3><p>Documentation, verification scripts and a reusable skill for a Claude Code workflow from Android Termux, with optional Kali NetHunter proot.</p><p><strong>Status:</strong> Active development; the README says no releases have been published and separates upstream components.</p><p><a href="https://github.com/SHalimoosavi/Claude-Code-Termux">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+    </div>
+  </section>
+
 </BaseLayout>

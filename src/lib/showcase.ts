@@ -148,5 +148,24 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-Logistics-Fabric",
     "role": "My role: GitHub history attributes the Phase 5.2 CORS restrictions change to Syed Ali Hasan Moosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-Logistics-Fabric/commit/d7906aa54f305d044fa796925531891bde25c96f"
+  },
+  {
+    "slug": "gridsync-os",
+    "name": "SYJ GridSync-OS",
+    "category": "Business software",
+    "problem": "It normalizes fragmented DER telemetry, validates it against a deterministic grid-safety state machine and delivers commands through a crash-safe write-ahead queue.",
+    "audience": "Operators and developers working with distributed energy resource telemetry and device-command workflows.",
+    "stack": [
+      "Node.js 18+",
+      "JavaScript",
+      "MQTT",
+      "Node.js built-in HTTP",
+      "File write-ahead log",
+      "SQLite"
+    ],
+    "status": "v0.6.0; the README identifies the project as proprietary.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-Gridsync-Os",
+    "role": "My role: GitHub history attributes the historical reporting and time-range query change to Syed Ali Hasan Moosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-Gridsync-Os/commit/0b5ab83b78bdac1d722435d7d21c2ffbe32f9b8b"
   }
 ];

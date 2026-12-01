@@ -9,14 +9,22 @@ Claims must be traceable to the software repository or explicitly labelled owner
 - Website: https://shalimoosavi.github.io/CLAUDE-TERMUX/
 - Required notice: “CLAUDE CODE TERMUX is an independent community project. It is not affiliated with, endorsed by, or supported by Anthropic.”
 
-## Repository evidence reviewed for Phase 3
+## Repository evidence reviewed for Phase 3 and PR #20 sync
 - Software repository: https://github.com/SHalimoosavi/Claude-Code-Termux
 - Branch: main
-- Exact source commit: `9fcec4c4e3f7befb7d5133b81994aa266bf7f869`
-- Commit timestamp: 30 November 2026, 01:54:05 UTC.
-- Re-read in full or targeted source sections before page authoring: `docs/installation.md`, `docs/verification.md`, `docs/architecture.md`, `docs/validation-results.md`, `docs/device-validation.md`, `scripts/preflight.sh`, `scripts/verify-installation.sh`, `scripts/diagnose.sh`, `scripts/lib/gateway.sh`, and skill references `termux-installation.md`, `linux-environment.md`, `claude-code-setup.md`, `freellmapi-setup.md`, `provider-configuration.md`, `persistent-configuration.md`, `github-cli-setup.md`, `troubleshooting.md`.
+- Exact source commit: `2729797d9da26c5dd1d2e11b4dfdd0b520433de8`
+- Commit timestamp: 1 December 2026, 15:32:24 UTC (GitHub commit timestamp).
+- Re-read in full or targeted source sections before page authoring: `docs/installation.md`, `docs/verification.md`, `docs/architecture.md`, `docs/validation-results.md`, `docs/device-validation.md`, `docs/security.md`, `docs/faq.md`, `README.md`, `scripts/preflight.sh`, `scripts/verify-installation.sh`, `scripts/diagnose.sh`, `scripts/lib/gateway.sh`, and skill references `termux-installation.md`, `linux-environment.md`, `claude-code-setup.md`, `freellmapi-setup.md`, `provider-configuration.md`, `persistent-configuration.md`, `github-cli-setup.md`, `troubleshooting.md`.
 - `docs/device-validation.md` is a test protocol/template; it is not evidence that the maintainer ran device tests.
 - Last-verified labels on Phase 3 pages refer to this exact source commit and commit date, not the website build date.
+
+
+## PR #20 security, privacy and provenance facts
+- The software README wording for authorship is authoritative and must be copied verbatim where disclosed: “This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device. See the [device validation record](docs/validation-results.md). **UNTESTED** and **UNVERIFIED** labels are deliberate: they distinguish missing evidence from a confirmed result; they are not claims that a feature works.”
+- FreeLLMAPI is a separate third-party npm project. The pinned revision was reviewed by reading source only; this project has **NOT audited its dependencies**. Users should review upstream source, package manifests, lockfile, dependencies and install scripts before installing.
+- Provider privacy wording: “Whatever provider the gateway routes to receives the prompts and code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.”
+- Deny rules are pattern-based and are not a security boundary. Documented examples include `tail`, `sed`, `awk`, `python -c`, `base64`, `export -p`, `declare -p`, and `/proc/self/environ`; examples are not a complete or individually tested bypass inventory. Commands run by the agent can read their process environment subject to OS and sandbox restrictions. Recommend default permission prompts, never approving unknown commands, and dedicated rotatable gateway keys.
+- The effective FreeLLMAPI bind address on the owner's device remains **UNVERIFIED**.
 
 ## Repository-supported facts
 - Termux is primary; Kali NetHunter Rootless in proot is optional. Environments have separate userspaces, homes, package installations and credential state; Kali proot shares the Android host kernel.
@@ -70,5 +78,7 @@ Only source: software repository `docs/validation-results.md`. These are owner-r
 - ShellCheck exact command stays **owner confirmation pending**. Do not invent a command or severity.
 
 ## Phase 2 crawl and metadata policy
+FAQPage schema is intentionally retained on `/install/`, `/verify/`, `/architecture/`, and `/validation/`: each page has visible Q&A that matches its FAQPage JSON-LD. The earlier contradictory PR #4 wording/report is incorrect; do not remove the schema. The sitemap has been submitted in Google Search Console (owner-confirmed; not independently accessed here).
+
 Typed registry: `src/lib/seo.ts`. Published routes include home, developer, showcase, install, verify, architecture, validation and 404. 404 is noindex and excluded from sitemap. Remaining planned routes stay metadata-only and unpublished until their page content is ready. Canonicals, manifest, crawl files and assets use `basePath` in `src/config/site.mjs`. OG and PNG favicon assets are generated locally. Schema matches visible content; no ratings, offers, prices, downloads or reviews. Sitemap lastmod uses actual git dates.
 Troubleshooting format: exact documented error or symptom → likely cause (label inference) → safe, reversible fix → verification → source. Do not invent terminal output. Showcase only publishes checked projects; no invented stacks, metrics, users, release state or production claims.

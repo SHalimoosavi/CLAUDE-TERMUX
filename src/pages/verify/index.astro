@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CopyCode from '../../components/CopyCode.astro';
 import {sitePath} from '../../config/site.mjs';
-const verifiedCommit='9fcec4c4e3f7befb7d5133b81994aa266bf7f869';
-const verifiedDate='30 November 2026';
+const verifiedCommit='2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
+const verifiedDate='1 December 2026';
 ---
 <BaseLayout pageKey="verify">
   <p class="direct-answer">Run the project checks from the repository root in the Termux or Kali environment you want to inspect. Preflight reports environment and command availability; installation verification adds read-only gateway checks; diagnostics summarizes versions and status. These scripts never print credential values, and a route-only HTTP 400 is not proof of inference.</p>
@@ -59,6 +59,13 @@ const verifiedDate='30 November 2026';
     <p>Review it first. The scripts avoid printing credential values, but paths and environment details can still be identifying. Never share raw environment dumps, private files, tokens or request headers.</p>
     <h3>Do the scripts test the actual gateway listener address?</h3>
     <p>No. Diagnostics does not scan listeners or invoke <code>ss</code>. The effective FreeLLMAPI bind address on the owner's device remains UNVERIFIED; a client URL alone does not establish it.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Provider privacy and security boundaries</h2>
+    <p><strong>Privacy:</strong> Whatever provider the gateway routes to receives the prompts and code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.</p>
+    <p><strong>FreeLLMAPI provenance:</strong> FreeLLMAPI is a separate third-party npm project, not included in this repository. Follow the <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/main/skills/claude-code-termux/references/freellmapi-setup.md">FreeLLMAPI setup</a>, which pins revision <code>6e48fe981ad088f80ae5c6597f8bdf99c234b3f5</code>. That revision was reviewed here by reading source only; this project has <strong>NOT audited its dependencies</strong>. Review the upstream source, package manifests, lockfile, dependencies and install scripts yourself before installing.</p>
+    <p><strong>Deny-rule limitation:</strong> Deny rules are pattern-based, not a guarantee. Bash patterns match command text and can be bypassed by alternate command forms, wrappers, absolute executable paths, shell constructs or other tools. Examples of uncovered ways to inspect or transform data include <code>tail</code>, <code>sed</code>, <code>awk</code>, <code>python -c</code>, <code>base64</code>, <code>export -p</code>, <code>declare -p</code> and <code>/proc/self/environ</code>; these are reminders, not a complete or individually tested bypass list. Commands the agent runs can read their process environment subject to OS and sandbox restrictions. Use default permission prompts, never approve commands you do not understand, and do not rely on deny rules or <code>CLAUDE.md</code> alone to protect credentials.</p>
   </section>
 
   <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>

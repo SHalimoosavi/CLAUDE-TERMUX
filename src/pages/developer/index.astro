@@ -4,6 +4,7 @@ import { sitePath } from '../../config/site.mjs';
 ---
 <BaseLayout pageKey="developer">
   <p class="eyebrow">Founder · AI systems builder · Open-source engineer</p>
+  <img class="profile-art" src={sitePath('/og/developer.svg')} alt="Abstract geometric technology artwork in emerald, silver and gold" width="1200" height="630" fetchpriority="high" />
   <h1>I build useful software for the conditions people actually have.</h1>
   <p class="lede">Syed Ali Hasan Moosavi is an AI systems builder and Founder &amp; Managing Director of SAYANJALI NEXUS PRIVATE LIMITED in Hyderabad, Telangana, India. He works across local LLM infrastructure, software-engineering agents, business intelligence, blockchain research, OSINT tooling, mobile and edge experiments, and developer infrastructure, with a focus on useful, inspectable software.</p>
   <p class="actions">
@@ -136,6 +137,7 @@ import { sitePath } from '../../config/site.mjs';
 </BaseLayout>
 
 <style>
+  .profile-art { display: block; width: 100%; max-height: 22rem; object-fit: cover; border: 1px solid var(--border); border-radius: .9rem; margin: 1rem 0 1.5rem; }
   .profile-section { margin-block: 3rem; }
   .profile-section > h2 { margin: .2rem 0 1rem; }
   .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }

@@ -21,6 +21,7 @@ export interface ShowcaseProject {
   role?: string;
   roleCommit?: string;
   programmingLanguages?: string[];
+  notice?: string;
 }
 
 export const showcaseCategories: ShowcaseCategory[] = [
@@ -167,7 +168,7 @@ export const showcaseProjects: ShowcaseProject[] = [
       "JWT",
       "PostgreSQL"
     ],
-    "status": "Owner confirmation needed — public application URL and current deployment state have not been verified.",
+    "status": "Source code available; no public application link.",
     "repository": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI",
     "sourceLinks": [
       {
@@ -237,6 +238,23 @@ export const showcaseProjects: ShowcaseProject[] = [
     "roleCommit": "https://github.com/SHalimoosavi/DevXchange/commit/d6e8597ea39839dc0b4590dcdb72e9c8b11cd6a7",
     "programmingLanguages": [
       "TypeScript"
+    ]
+  },
+  {
+    "slug": "sayanjali-osint",
+    "name": "SAYANJALI OSINT",
+    "category": "Operations and research tools",
+    "problem": "An open-source research and security-research toolkit that brings together public information sources and analysis workflows.",
+    "audience": "Researchers and security practitioners conducting lawful, authorized research.",
+    "stack": [
+      "Python 3.11+"
+    ],
+    "status": "v2.1.0 — Stable Release.",
+    "statusBadge": "Stable release",
+    "notice": "Intended for lawful, authorized research and security work. Use it only where you have permission and follow applicable laws.",
+    "repository": "https://github.com/SHalimoosavi/sayanjali-osint",
+    "programmingLanguages": [
+      "Python"
     ]
   },
   {

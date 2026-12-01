@@ -291,7 +291,6 @@ export const showcaseProjects: ShowcaseProject[] = [
     ],
     "status": "The README does not state a release or maturity label.",
     "repository": "https://github.com/SHalimoosavi/SYJ-WebForge-Academy",
-    "liveSite": "https://shalimoosavi.github.io/SYJ-WebForge-Academy/",
     "role": "My role: Public Git history records my profile-language validation contribution.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-WebForge-Academy/commit/d5ed5aaccdb54c6541d32309a375d323868e103a",
     "programmingLanguages": [
@@ -311,7 +310,6 @@ export const showcaseProjects: ShowcaseProject[] = [
     ],
     "status": "README describes a responsive, static GitHub Pages landing website.",
     "repository": "https://github.com/versa-core/Service",
-    "liveSite": "https://versa-core.github.io/Service/",
     "role": "My role: Public commit history records authored contributions by SHalimoosavi; this does not claim ownership of VERSACORE or the versa-core organization.",
     "roleCommit": "https://github.com/versa-core/Service/commit/1397879764d929a38f41039473c01111c31ae40b",
     "programmingLanguages": [

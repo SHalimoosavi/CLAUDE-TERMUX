@@ -754,7 +754,7 @@ export const showcaseProjects: ShowcaseProject[] = [
       "Python 3.10+",
       "FastAPI"
     ],
-    "status": "The README's maturity claim is not reproduced here under the owner's no-production-claims rule.",
+    "status": "No status claim displayed.",
     "repository": "https://github.com/SHalimoosavi/SYJ-GST-Reconciliation",
     "programmingLanguages": [
       "Python"

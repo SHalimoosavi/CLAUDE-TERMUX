@@ -194,7 +194,7 @@ export const showcaseProjects: ShowcaseProject[] = [
       "Python 3.10+",
       "FastAPI"
     ],
-    "status": "The README's maturity claim is not reproduced here under the owner's no-production-claims rule.",
+    "status": "No status claim displayed.",
     "repository": "https://github.com/SHalimoosavi/SYJ-GST-Reconciliation",
     "programmingLanguages": [
       "Python"
@@ -208,8 +208,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     "audience": "Students who want offline study assistance on Android using Termux.",
     "stack": [
       "Python",
-      "Termux",
-      "Ollama"
+      "Termux"
     ],
     "status": "The README does not state a release or maturity label.",
     "repository": "https://github.com/SHalimoosavi/SYJ-SCHOLAR-AI",

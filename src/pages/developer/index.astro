@@ -1,4 +1,159 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
 ---
-<BaseLayout pageKey="developer"><p class="eyebrow">The builder behind the toolkit</p><h1>I build systems by making the evidence visible.</h1><p class="lede">I am Syed Ali Hasan Moosavi. I work as an AI Engineer, Full-Stack Developer and Blockchain Developer, and I am Founder and Managing Director of SAYANJALI NEXUS PRIVATE LIMITED. My approach is evidence-first: state what is verified, label what is untested, and make each change reviewable.</p><section class="panel"><h2>How I build</h2><p>I separate what is verified from what is assumed, label untested behavior honestly, and prefer small, reviewable phases over large unverified changes. A passing check should say exactly what it proves — and no more.</p></section><section class="panel"><h2>How this project was made</h2><p>This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device. See the <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/main/docs/validation-results.md">device validation record</a>. <strong>UNTESTED</strong> and <strong>UNVERIFIED</strong> labels are deliberate: they distinguish missing evidence from a confirmed result; they are not claims that a feature works.</p></section><section class="panel"><h2>Why I built CLAUDE CODE TERMUX</h2><p>I built this toolkit to make an Android-based developer workflow easier to understand, configure and verify. The goal is not to promise that every combination works. The goal is to document boundaries, make troubleshooting safer, and give developers a clear path from an observed problem to a reproducible check and the relevant source.</p></section><section class="panel"><h2>Areas I work in</h2><ul><li>AI engineering</li><li>Full-stack development</li><li>Blockchain development</li></ul><p><a href="https://github.com/SHalimoosavi">GitHub profile</a></p></section></BaseLayout>
+<BaseLayout pageKey="developer">
+  <p class="eyebrow">Founder · AI systems builder · Open-source engineer</p>
+  <img class="profile-art" src={sitePath('/og/developer.svg')} alt="Abstract geometric technology artwork in emerald, silver and gold" width="1200" height="630" fetchpriority="high" />
+  <h1>I build useful software for the conditions people actually have.</h1>
+  <p class="lede">Syed Ali Hasan Moosavi is an AI systems builder and Founder &amp; Managing Director of SAYANJALI NEXUS PRIVATE LIMITED in Hyderabad, Telangana, India. He works across local LLM infrastructure, software-engineering agents, business intelligence, blockchain research, OSINT tooling, mobile and edge experiments, and developer infrastructure, with a focus on useful, inspectable software.</p>
+  <p class="actions">
+    <a class="button primary" href="https://github.com/SHalimoosavi">Explore my GitHub</a>
+    <a class="button" href="https://shalimoosavi.github.io/moosavi/">Primary portfolio</a>
+    <a class="button" href={sitePath('/showcase/')}>Selected projects</a>
+  </p>
+  <p class="notice">I am based in Hyderabad, Telangana, India. My work is documented in public repositories; project status is stated as active build, research or experiment rather than assumed from a demo or roadmap.</p>
+
+  <section class="panel founder-story" aria-labelledby="open-source-story">
+    <p class="eyebrow">Founder story</p>
+    <h2 id="open-source-story">Why I build open-source software</h2>
+    <blockquote>
+      “Open source gives people a place to start before they have funding.”
+      <footer>— Syed Ali Hasan Moosavi</footer>
+    </blockquote>
+    <p>I build open-source software because access to technology should not depend on having capital, expensive subscriptions or ideal equipment. When someone has an idea but not the budget for a large cloud bill or proprietary platform, the first barrier is often access—not imagination. Open source gives people a practical starting point: something they can study, run, change and build on.</p>
+    <p>For me, access means more than a zero price. People should be able to understand a system, inspect how it works, run it and adapt it on the device and connection they already have. That may be an ordinary computer, a small server, an Android device or a machine with limited memory. The software should meet people where they are instead of requiring perfect conditions before they can begin.</p>
+    <p>That is why constraints are part of my architecture from the beginning. Memory, cost, offline use, small teams and limited hardware shape choices about local execution, dependencies, setup, documentation and human approval. I want to build useful capability that people can learn from and extend—not software that only looks impressive in a presentation.</p>
+    <h3>My open-source principles</h3>
+    <ol>
+      <li><strong>Start with what you have.</strong> Make useful tools practical on ordinary hardware and constrained environments where possible.</li>
+      <li><strong>Make systems understandable.</strong> Let people inspect, learn from and adapt the software they use.</li>
+      <li><strong>Design around real constraints.</strong> Treat memory, cost, offline use, limited hardware and small teams as architecture inputs.</li>
+      <li><strong>Share useful building blocks.</strong> Publish practical foundations that others can reuse for products, learning and research.</li>
+    </ol>
+    <p><a href="https://shalimoosavi.github.io/moosavi/about.html">Read the full founder story</a></p>
+  </section>
+
+  <section class="profile-section" aria-labelledby="work-areas">
+    <p class="eyebrow">Where I focus</p>
+    <h2 id="work-areas">What I build</h2>
+    <div class="profile-grid">
+      <article class="panel"><h3>Local LLM infrastructure</h3><p><strong>Active build.</strong> Native inference, local GGUF model workflows and fine-tuning pipeline work.</p></article>
+      <article class="panel"><h3>Software-engineering agents</h3><p><strong>Active build.</strong> Agent workflows that plan, research, implement, review and verify software.</p></article>
+      <article class="panel"><h3>Business intelligence</h3><p><strong>Active build.</strong> CRM and executive-intelligence foundations in production stabilisation.</p></article>
+      <article class="panel"><h3>Blockchain engineering</h3><p><strong>Research.</strong> Protocol specification, node implementation and production-gate validation; not a production network.</p></article>
+      <article class="panel"><h3>OSINT tooling</h3><p><strong>Stable release.</strong> SAYANJALI OSINT v2.1.0 is documented as a stable release in its README.</p></article>
+      <article class="panel"><h3>Mobile, edge and developer infrastructure</h3><p><strong>Active builds and experiments.</strong> Local, low-memory software and documented developer workflows, with hardware and compatibility limits stated openly.</p></article>
+    </div>
+  </section>
+
+  <section class="profile-section" aria-labelledby="featured-projects">
+    <p class="eyebrow">Selected public repositories</p>
+    <h2 id="featured-projects">Projects I am working on</h2>
+    <p class="section-intro">These are concise entry points. The <a href={sitePath('/showcase/')}>project showcase</a> has the wider catalogue and additional repository evidence.</p>
+    <div class="profile-grid projects-grid">
+      <article class="panel"><h3>SYJ AI</h3><p>A local-first software-engineering agent with a plan → research → design → code → review → verify workflow.</p><p><strong>Status:</strong> Active build; the README roadmap still lists streaming, a pluggable tool registry, dashboard and multi-file review work.</p><p><a href="https://github.com/SHalimoosavi/SYJ-AI">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SYJ-LLM</h3><p>A C++17 offline-first, low-RAM runtime with a local GGUF registry, CLI and localhost API foundation.</p><p><strong>Status:</strong> Active build; Phase 5 fine-tuning pipeline is documented, while performance and release-candidate work remain later phases.</p><p><a href="https://github.com/SHalimoosavi/SYJ-LLM">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SAYANJALI BLOCKCHAIN</h3><p>An independent Layer-1 protocol with Go node implementation and Python reference/oracle track.</p><p><strong>Status:</strong> Research and validation; the README explicitly says it is not production-ready or mainnet-ready.</p><p><a href="https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SYJ EdgeMind</h3><p>Private, offline inference experiments for CPU-only and low-memory devices using C++17 and llama.cpp.</p><p><strong>Status:</strong> Active development; the README separates sandbox validation from real-hardware confirmation.</p><p><a href="https://github.com/SHalimoosavi/SYJ-EdgeMind">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>SYJ OpenTrade Logic</h3><p>An explainable HTS classification engine and REST API based on deterministic, auditable trade rules.</p><p><strong>Status:</strong> Active development; the README separates implemented release scope from roadmap work.</p><p><a href="https://github.com/SHalimoosavi/SYJ-OpenTrade-Logic">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+      <article class="panel"><h3>Claude Code Termux</h3><p>Documentation, verification scripts and a reusable skill for a Claude Code workflow from Android Termux, with optional Kali NetHunter proot.</p><p><strong>Status:</strong> Active development; the README says no releases have been published and separates upstream components.</p><p><a href="https://github.com/SHalimoosavi/Claude-Code-Termux">Repository</a> · <a href={sitePath('/showcase/')}>Showcase details</a></p></article>
+    </div>
+  </section>
+
+
+  <section class="profile-section" aria-labelledby="how-i-work">
+    <p class="eyebrow">Engineering approach</p>
+    <h2 id="how-i-work">How I build</h2>
+    <p>I work from evidence outward: define the boundary, inspect the source, make a small change, run the checks that actually apply, and record what those checks prove. I keep unknowns visible, prefer reversible changes and avoid turning a passing test into a broader claim than it supports.</p>
+    <ol class="process-list">
+      <li><strong>Understand the problem.</strong> Start with the user's environment, constraints and the behavior that needs to change.</li>
+      <li><strong>Make the system inspectable.</strong> Keep architecture, dependencies, source and limitations clear.</li>
+      <li><strong>Build in reviewable steps.</strong> Prefer focused changes, tests and small pull requests.</li>
+      <li><strong>Report the evidence.</strong> Separate tested, owner-reported, untested and unverified behavior.</li>
+    </ol>
+  </section>
+
+  <section class="profile-section" aria-labelledby="skills-stack">
+    <p class="eyebrow">Repository-backed capabilities</p>
+    <h2 id="skills-stack">Skills and tools</h2>
+    <p>These are the areas and technologies represented in the public repositories featured here—not a claim of equal depth across every tool.</p>
+    <div class="panel">
+      <h3>Work areas</h3>
+      <p>AI systems and LLM infrastructure · Full-stack development · Blockchain protocol engineering research · Edge and offline software</p>
+      <h3>Languages and frameworks</h3>
+      <p>Python · TypeScript · JavaScript · C++17 · Next.js · React · FastAPI · Node.js</p>
+      <h3>Data, inference and delivery</h3>
+      <p>PostgreSQL · SQLite · llama.cpp · Docker · GitHub Actions</p>
+    </div>
+  </section>
+
+  <section class="profile-section" aria-labelledby="timeline">
+    <p class="eyebrow">Public repository record</p>
+    <h2 id="timeline">Selected milestones</h2>
+    <p>Dates below are repository commit dates, not company founding dates or product launch claims. Each entry links directly to the public Git record.</p>
+    <ol class="timeline">
+      <li><time datetime="2026-07-18">18 Jul 2026</time><p><strong>SYJ AI</strong> — README structure and navigation revision recorded in Git history. <a href="https://github.com/SHalimoosavi/SYJ-AI/commit/063aa024c1a9b1974b3569dc8f6e8d43f6d89339">Source commit</a>.</p></li>
+      <li><time datetime="2026-08-13">13 Aug 2026</time><p><strong>SYJ OpenTrade Logic</strong> — audit-document maintenance recorded in Git history. <a href="https://github.com/SHalimoosavi/SYJ-OpenTrade-Logic/commit/ae58cc15b9b92932af6f0f0c53367c6ca683a0a0">Source commit</a>.</p></li>
+      <li><time datetime="2026-09-09">09 Sep 2026</time><p><strong>SYJ EdgeMind</strong> — local operations dashboard phase merged. <a href="https://github.com/SHalimoosavi/SYJ-EdgeMind/commit/e87a1c3f67e9675be4d05af584459c6496759f8c">Source commit</a>.</p></li>
+      <li><time datetime="2026-09-20">20 Sep 2026</time><p><strong>SYJ-LLM</strong> — Phase 5 fine-tuning pipeline added. <a href="https://github.com/SHalimoosavi/SYJ-LLM/commit/c6614737f075e8fc3faaf43995d742e131bc81e4">Source commit</a>.</p></li>
+      <li><time datetime="2026-11-22">22 Nov 2026</time><p><strong>SAYANJALI BLOCKCHAIN</strong> — exclusive data-directory ownership change merged. <a href="https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN/commit/4caabab649a9e2740a8c16ccc5290d20fce2752f">Source commit</a>.</p></li>
+      <li><time datetime="2026-12-01">01 Dec 2026</time><p><strong>Claude Code Termux</strong> — documentation changes on provider privacy, security limits and FreeLLMAPI provenance recorded. <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/commit/2729797d9da26c5dd1d2e11b4dfdd0b520433de8">Source commit</a>.</p></li>
+    </ol>
+  </section>
+
+  <section class="profile-section" aria-labelledby="claude-toolkit">
+    <p class="eyebrow">The project this page belongs to</p>
+    <h2 id="claude-toolkit">Why CLAUDE CODE TERMUX exists</h2>
+    <p>I built CLAUDE CODE TERMUX to make an Android-based developer workflow easier to understand, configure and verify. It documents Termux, optional Kali NetHunter proot, Claude Code and a separately installed local gateway as distinct components. It does not promise every combination works; it makes boundaries, troubleshooting steps and verification evidence visible.</p>
+    <p><a href="https://github.com/SHalimoosavi/Claude-Code-Termux">Inspect the source repository</a> · <a href={sitePath('/validation/')}>Read the device validation record</a></p>
+  </section>
+
+  <section class="profile-section" aria-labelledby="questions">
+    <p class="eyebrow">Straight answers</p>
+    <h2 id="questions">Questions people ask</h2>
+    <div class="panel faq-list">
+      <details><summary>What does Syed Ali Hasan Moosavi build?</summary><p>I work on local LLM infrastructure, software-engineering agents, business intelligence, blockchain engineering research, OSINT tools, mobile and edge experiments, and developer infrastructure.</p></details>
+      <details><summary>What does open-source access mean in this work?</summary><p>It means people can understand, run, inspect and adapt a system on the device and connection they already have—not simply that the software has no purchase price.</p></details>
+      <details><summary>Are all featured projects production-ready?</summary><p>No. Each project has its own README-backed status. For example, SAYANJALI BLOCKCHAIN is explicitly not production-ready or mainnet-ready, while several other projects remain active builds or experiments.</p></details>
+      <details><summary>Where are you based and how can I make contact?</summary><p>I am based in Hyderabad, Telangana, India. For work-related enquiries, use <a href="mailto:cto@sayanjalinexus.com">cto@sayanjalinexus.com</a> or the professional links below.</p></details>
+    </div>
+  </section>
+
+  <section class="profile-section contact-section" aria-labelledby="contact-me">
+    <p class="eyebrow">Contact and public work</p>
+    <h2 id="contact-me">Let's build something useful.</h2>
+    <p>For work-related enquiries, collaboration or technical discussion, email <a href="mailto:cto@sayanjalinexus.com">cto@sayanjalinexus.com</a>.</p>
+    <ul class="contact-links">
+      <li><a href="https://github.com/SHalimoosavi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/syed-ali-hasan-moosavi/">LinkedIn</a></li>
+      <li><a href="https://x.com/SHAliMoosavi">X</a></li>
+      <li><a href="https://shalimoosavi.github.io/moosavi/">Primary portfolio</a></li>
+      <li><a href="https://shalimoosavi.github.io/SAYANJALI_NEXUS/">SAYANJALI NEXUS</a></li>
+      <li><a href="https://github.com/SHalimoosavi/CLAUDE-TERMUX/issues">Report a toolkit issue</a></li>
+    </ul>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .profile-art { display: block; width: 100%; max-height: 22rem; object-fit: cover; border: 1px solid var(--border); border-radius: .9rem; margin: 1rem 0 1.5rem; }
+  .profile-section { margin-block: 3rem; }
+  .profile-section > h2 { margin: .2rem 0 1rem; }
+  .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  .profile-grid .panel { margin: 0; }
+  .profile-grid h3, .profile-section .panel h3 { margin-top: .15rem; }
+  .profile-grid p, .profile-section .panel p { line-height: 1.65; }
+  .section-intro { max-width: 70ch; }
+  .process-list { display: grid; gap: .8rem; padding-left: 1.4rem; }
+  .timeline { border-left: 2px solid var(--border); list-style: none; margin: 1.5rem 0; padding: 0 0 0 1.4rem; }
+  .timeline li { position: relative; padding: 0 0 1.2rem; }
+  .timeline li::before { content: ''; position: absolute; width: .65rem; height: .65rem; border-radius: 50%; background: var(--gold); left: -1.78rem; top: .35rem; }
+  .timeline time { color: var(--muted); font-size: .85rem; font-weight: 800; }
+  .timeline p { margin: .25rem 0; }
+  .faq-list details { padding: .9rem 0; border-bottom: 1px solid var(--border); }
+  .faq-list details:last-child { border-bottom: 0; }
+  .faq-list summary { cursor: pointer; font-weight: 750; }
+  .faq-list details p { margin-bottom: .2rem; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; padding-left: 1.2rem; }
+</style>

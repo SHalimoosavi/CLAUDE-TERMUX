@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Abstract technology artwork</title>
+<desc id="desc">Dark geometric bands with emerald, silver and gold circuit-like lines and glowing nodes.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050706"/><stop offset=".55" stop-color="#101512"/><stop offset="1" stop-color="#030504"/></linearGradient>
+  <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#003c25"/><stop offset=".5" stop-color="#00804a"/><stop offset="1" stop-color="#002c1c"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#555b58"/><stop offset=".5" stop-color="#c4c9c5"/><stop offset="1" stop-color="#343936"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68420b"/><stop offset=".5" stop-color="#f3c65a"/><stop offset="1" stop-color="#6b430e"/></linearGradient>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#8d9a91" stroke-opacity=".08" stroke-width="1"/></pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<path d="M-40 430 420 430 690 160 970 160 1160 -30" fill="none" stroke="#008b52" stroke-opacity=".7" stroke-width="2"/>
+<path d="M-20 470 390 470 670 190 930 190 1170 -50" fill="none" stroke="#d6a943" stroke-opacity=".75" stroke-width="2"/>
+<path d="M-40 520 350 520 620 250 900 250 1160 -10" fill="none" stroke="#aeb6b0" stroke-opacity=".5" stroke-width="2"/>
+<path d="M250 690 550 390 770 390 1110 50" fill="none" stroke="#008a50" stroke-width="90" stroke-opacity=".42"/>
+<path d="M300 690 600 390 800 390 1140 50" fill="none" stroke="url(#emerald)" stroke-width="52"/>
+<path d="M510 690 790 410 930 410 1210 130" fill="none" stroke="url(#silver)" stroke-width="42"/>
+<path d="M670 630 880 420 1010 420 1210 220" fill="none" stroke="url(#gold)" stroke-width="12"/>
+<path d="M-20 260H390L520 390H720L920 190H1220" fill="none" stroke="#008d55" stroke-width="2" opacity=".8"/>
+<path d="M-20 300H360L500 440H700L910 230H1220" fill="none" stroke="#d5ad52" stroke-width="2" opacity=".8"/>
+<path d="M-20 340H330L470 480H680L900 260H1220" fill="none" stroke="#b6bdb8" stroke-width="1.5" opacity=".65"/>
+<g fill="#e9bd5c" filter="url(#glow)"><circle cx="390" cy="260" r="4"/><circle cx="520" cy="390" r="4"/><circle cx="920" cy="190" r="4"/><circle cx="1010" cy="420" r="4"/></g>
+<g fill="#27d18b" filter="url(#glow)"><circle cx="360" cy="470" r="3.5"/><circle cx="770" cy="390" r="3.5"/><circle cx="1110" cy="50" r="3.5"/></g>
+<rect x="0" y="0" width="1200" height="630" fill="url(#bg)" opacity=".08"/>
+</svg>

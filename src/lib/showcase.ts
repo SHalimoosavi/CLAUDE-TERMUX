@@ -131,5 +131,22 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI",
     "role": "My role: GitHub history attributes the latest repository-maintenance change to SHalimoosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-NexusIntel-AI/commit/e51373d276b443581367f2c19aa291ebf2a042d3"
+  },
+  {
+    "slug": "logistics-fabric",
+    "name": "SYJ Logistics Fabric",
+    "category": "Business software",
+    "problem": "A self-hostable reference node lets independently owned logistics systems exchange signed shipment events without surrendering ownership of their data.",
+    "audience": "Manufacturers, freight forwarders, carriers and warehouses connecting independently owned logistics systems.",
+    "stack": [
+      "Go 1.22+",
+      "CGO-disabled Go build",
+      "SQLite",
+      "GraphQL"
+    ],
+    "status": "In development; the README points to a phase-by-phase roadmap and records Phase 5.2 work.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-Logistics-Fabric",
+    "role": "My role: GitHub history attributes the Phase 5.2 CORS restrictions change to Syed Ali Hasan Moosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-Logistics-Fabric/commit/d7906aa54f305d044fa796925531891bde25c96f"
   }
 ];

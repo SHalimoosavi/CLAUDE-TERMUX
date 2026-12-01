@@ -25,6 +25,7 @@ import { showcaseCategories, showcaseProjects } from '../../lib/showcase';
               <p><strong>For:</strong> {project.audience}</p>
               <p><strong>Stack:</strong> {project.stack.join(' · ')}</p>
               <p><strong>Status:</strong> {project.status}</p>
+              {project.liveSite && <p class="project-links"><a href={project.liveSite}>Live site</a></p>}
               <p class="project-links"><a href={project.repository}>Source code</a></p>
               <p class="muted">{project.role} <a href={project.roleCommit}>Commit record</a>.</p>
             </article>

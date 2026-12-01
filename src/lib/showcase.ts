@@ -14,6 +14,7 @@ export interface ShowcaseProject {
   stack: string[];
   status: string;
   repository: string;
+  liveSite?: string;
   role: string;
   roleCommit: string;
 }
@@ -90,6 +91,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     ],
     "status": "v0.11.0-RC2 frozen baseline; the README states execution authorization is false by default.",
     "repository": "https://github.com/SHalimoosavi/SYJ-MINE",
+    "liveSite": "https://shalimoosavi.github.io/SYJ-Mining/",
     "role": "My role: GitHub history attributes the operational-guidelines README update to SHalimoosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-MINE/commit/7a8b1ffaded0d261a1a7f1070fb9eea5e37edde6"
   },

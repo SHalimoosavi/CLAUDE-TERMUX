@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {sitePath} from '../../config/site.mjs';
-const verifiedCommit='9fcec4c4e3f7befb7d5133b81994aa266bf7f869';
-const verifiedDate='30 November 2026';
+const verifiedCommit='2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
+const verifiedDate='1 December 2026';
 ---
 <BaseLayout pageKey="validation">
   <p class="direct-answer">This page records owner-reported Termux and Kali NetHunter proot observations from the software repository's validation log. The baseline is commit 584c93c dated 30 November 2026. These are device observations, not independent verification and not GitHub Actions CI; unresolved tests and failures remain visible.</p>
@@ -109,6 +109,13 @@ const verifiedDate='30 November 2026';
     <p>No. One request returned CLAUDE_GATEWAY_OK. It does not identify the upstream model or establish extended coding tasks, feature compatibility or behavior with other providers.</p>
     <h3>Is the gateway bind address confirmed?</h3>
     <p>No. The effective bind-address test is listed as UNTESTED. The recorded client URL and local gateway observation do not establish the effective listener address.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Provider privacy and security boundaries</h2>
+    <p><strong>Privacy:</strong> Whatever provider the gateway routes to receives the prompts and code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.</p>
+    <p><strong>FreeLLMAPI provenance:</strong> FreeLLMAPI is a separate third-party npm project, not included in this repository. The pinned revision <code>6e48fe981ad088f80ae5c6597f8bdf99c234b3f5</code> was reviewed here by reading source only; this project has <strong>NOT audited its dependencies</strong>. Review the upstream source, package manifests, lockfile, dependencies and install scripts yourself before installing.</p>
+    <p><strong>Deny-rule limitation:</strong> Deny rules are pattern-based, not a guarantee. Bash patterns match command text and can be bypassed by alternate command forms, wrappers, absolute executable paths, shell constructs or other tools. Examples of uncovered ways to inspect or transform data include <code>tail</code>, <code>sed</code>, <code>awk</code>, <code>python -c</code>, <code>base64</code>, <code>export -p</code>, <code>declare -p</code> and <code>/proc/self/environ</code>; these are reminders, not a complete or individually tested bypass list. Commands the agent runs can read their process environment subject to OS and sandbox restrictions. Use default permission prompts, never approve commands you do not understand, and do not rely on deny rules or <code>CLAUDE.md</code> alone to protect credentials.</p>
   </section>
 
   <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>

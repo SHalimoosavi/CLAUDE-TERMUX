@@ -92,5 +92,23 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/SYJ-MINE",
     "role": "My role: GitHub history attributes the operational-guidelines README update to SHalimoosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/SYJ-MINE/commit/7a8b1ffaded0d261a1a7f1070fb9eea5e37edde6"
+  },
+  {
+    "slug": "quickstock-sync",
+    "name": "SYJ QuickStock Sync",
+    "category": "Business software",
+    "problem": "A lightweight offline inventory application gives micro businesses and small vendors a local dashboard backed by safe, atomic JSON storage on disk.",
+    "audience": "Micro businesses and small vendors managing products, stock movements and inventory records.",
+    "stack": [
+      "Node.js 18+",
+      "Express",
+      "Vanilla JavaScript",
+      "Atomic JSON file storage",
+      "Offline PWA"
+    ],
+    "status": "Open source (MIT); the README identifies version 2.0.0.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync",
+    "role": "My role: GitHub history attributes the v2.0.0 feature and release commit to Syed Ali Hasan Moosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-QuickStock-Sync/commit/55fb617516624c179fb7c8972216fdd79786d187"
   }
 ];

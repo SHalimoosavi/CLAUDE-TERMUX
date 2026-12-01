@@ -1,4 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
 ---
-<BaseLayout pageKey="developer"><p class="eyebrow">The builder behind the toolkit</p><h1>I build systems by making the evidence visible.</h1><p class="lede">I am Syed Ali Hasan Moosavi. I work as an AI Engineer, Full-Stack Developer and Blockchain Developer, and I am Founder and Managing Director of SAYANJALI NEXUS PRIVATE LIMITED. My approach is evidence-first: state what is verified, label what is untested, and make each change reviewable.</p><section class="panel"><h2>How I build</h2><p>I separate what is verified from what is assumed, label untested behavior honestly, and prefer small, reviewable phases over large unverified changes. A passing check should say exactly what it proves — and no more.</p></section><section class="panel"><h2>How this project was made</h2><p>This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device. See the <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/main/docs/validation-results.md">device validation record</a>. <strong>UNTESTED</strong> and <strong>UNVERIFIED</strong> labels are deliberate: they distinguish missing evidence from a confirmed result; they are not claims that a feature works.</p></section><section class="panel"><h2>Why I built CLAUDE CODE TERMUX</h2><p>I built this toolkit to make an Android-based developer workflow easier to understand, configure and verify. The goal is not to promise that every combination works. The goal is to document boundaries, make troubleshooting safer, and give developers a clear path from an observed problem to a reproducible check and the relevant source.</p></section><section class="panel"><h2>Areas I work in</h2><ul><li>AI engineering</li><li>Full-stack development</li><li>Blockchain development</li></ul><p><a href="https://github.com/SHalimoosavi">GitHub profile</a></p></section></BaseLayout>
+<BaseLayout pageKey="developer">
+  <p class="eyebrow">Founder · AI systems builder · Open-source engineer</p>
+  <h1>I build useful software for the conditions people actually have.</h1>
+  <p class="lede">Syed Ali Hasan Moosavi is an AI systems builder and Founder &amp; Managing Director of SAYANJALI NEXUS PRIVATE LIMITED in Hyderabad, Telangana, India. He works across local LLM infrastructure, software-engineering agents, business intelligence, blockchain research, OSINT tooling, mobile and edge experiments, and developer infrastructure, with a focus on useful, inspectable software.</p>
+  <p class="actions">
+    <a class="button primary" href="https://github.com/SHalimoosavi">Explore my GitHub</a>
+    <a class="button" href="https://shalimoosavi.github.io/moosavi/">Primary portfolio</a>
+    <a class="button" href={sitePath('/showcase/')}>Selected projects</a>
+  </p>
+  <p class="notice">I am based in Hyderabad, Telangana, India. My work is documented in public repositories; project status is stated as active build, research or experiment rather than assumed from a demo or roadmap.</p>
+
+  <section class="panel founder-story" aria-labelledby="open-source-story">
+    <p class="eyebrow">Founder story</p>
+    <h2 id="open-source-story">Why I build open-source software</h2>
+    <blockquote>
+      “Open source gives people a place to start before they have funding.”
+      <footer>— Syed Ali Hasan Moosavi</footer>
+    </blockquote>
+    <p>I build open-source software because access to technology should not depend on having capital, expensive subscriptions or ideal equipment. When someone has an idea but not the budget for a large cloud bill or proprietary platform, the first barrier is often access—not imagination. Open source gives people a practical starting point: something they can study, run, change and build on.</p>
+    <p>For me, access means more than a zero price. People should be able to understand a system, inspect how it works, run it and adapt it on the device and connection they already have. That may be an ordinary computer, a small server, an Android device or a machine with limited memory. The software should meet people where they are instead of requiring perfect conditions before they can begin.</p>
+    <p>That is why constraints are part of my architecture from the beginning. Memory, cost, offline use, small teams and limited hardware shape choices about local execution, dependencies, setup, documentation and human approval. I want to build useful capability that people can learn from and extend—not software that only looks impressive in a presentation.</p>
+    <h3>My open-source principles</h3>
+    <ol>
+      <li><strong>Start with what you have.</strong> Make useful tools practical on ordinary hardware and constrained environments where possible.</li>
+      <li><strong>Make systems understandable.</strong> Let people inspect, learn from and adapt the software they use.</li>
+      <li><strong>Design around real constraints.</strong> Treat memory, cost, offline use, limited hardware and small teams as architecture inputs.</li>
+      <li><strong>Share useful building blocks.</strong> Publish practical foundations that others can reuse for products, learning and research.</li>
+    </ol>
+    <p><a href="https://shalimoosavi.github.io/moosavi/about.html">Read the full founder story</a></p>
+  </section>
+</BaseLayout>

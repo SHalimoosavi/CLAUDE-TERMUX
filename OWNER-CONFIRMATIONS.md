@@ -23,3 +23,9 @@
 ## Exclusions
 
 Previous employment, certificates, personal or family background, personal email, phone number, company origin claims and unverified company dates are not included.
+
+
+## Showcase owner decisions
+
+- SAYANJALI OSINT is approved for `/showcase/` with neutral wording: “open-source research and security-research toolkit”. The website card carries a separate lawful-use notice written for the website; this notice is not represented as text from the repository README.
+- SYJ NexusIntel AI has no approved public application URL. The showcase links only the backend and web source repositories and states: “Source code available; no public application link.” Do not claim a live or production deployment or publish progress percentages.

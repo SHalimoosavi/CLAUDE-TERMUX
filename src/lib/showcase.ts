@@ -38,5 +38,22 @@ export const showcaseProjects: ShowcaseProject[] = [
     repository: 'https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN',
     role: 'My role: GitHub history attributes the data-directory exclusive-lock change to SHalimoosavi.',
     roleCommit: 'https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN/commit/4caabab649a9e2740a8c16ccc5290d20fce2752f'
+  },
+  {
+    "slug": "syj-edgemind",
+    "name": "SYJ EdgeMind",
+    "category": "Edge and offline AI",
+    "problem": "Most local-AI tooling assumes generous RAM, a GPU or a heavyweight runtime; SYJ EdgeMind targets CPU-only machines with roughly 4 GB of system RAM.",
+    "audience": "People using CPU-only, low-memory devices who want private local inference.",
+    "stack": [
+      "C++17",
+      "CMake",
+      "llama.cpp",
+      "CTest"
+    ],
+    "status": "Active development; the README distinguishes real-hardware-confirmed work from sandbox-validated work and identifies the real-GGUF load/unload/reload lifecycle as not yet hardware-tested.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-EdgeMind",
+    "role": "My role: GitHub history attributes the Phase 7 local operations dashboard merge to SHalimoosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-EdgeMind/commit/e87a1c3f67e9675be4d05af584459c6496759f8c"
   }
 ];

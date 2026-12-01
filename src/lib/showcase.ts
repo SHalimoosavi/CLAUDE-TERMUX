@@ -49,4 +49,42 @@ export const showcaseProjects: ShowcaseProject[] = [
       "Python"
     ]
   }
+];export const showcaseProjects: ShowcaseProject[] = [
+  {
+    "slug": "syj-ai",
+    "name": "SYJ AI",
+    "category": "AI and LLM infrastructure",
+    "problem": "SYJ AI is an open-source, local-first autonomous software-engineering agent designed to plan, code and review projects on the user's own hardware.",
+    "audience": "Developers who want an AI-assisted software workflow running against local models.",
+    "stack": [
+      "Python",
+      "Ollama"
+    ],
+    "status": "The README does not state a release or maturity label.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-AI",
+    "programmingLanguages": [
+      "Python"
+    ]
+  },
+  {
+    "slug": "syj-llm",
+    "name": "SYJ LLM",
+    "category": "AI and LLM infrastructure",
+    "problem": "An offline-first, low-RAM LLM runtime with a local GGUF registry, localhost API foundation and external fine-tuning pipeline.",
+    "audience": "Developers building local GGUF model workflows, native inference tools and localhost integrations.",
+    "stack": [
+      "C++17",
+      "Pinned llama.cpp",
+      "CMake",
+      "cpp-httplib",
+      "nlohmann JSON"
+    ],
+    "status": "Current phase: Phase 5 — Fine-Tuning Pipeline.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-LLM",
+    "role": "My role: The Phase 5 fine-tuning pipeline commit is authored under my name in the public Git history.",
+    "roleCommit": "https://github.com/SHalimoosavi/SYJ-LLM/commit/c6614737f075e8fc3faaf43995d742e131bc81e4",
+    "programmingLanguages": [
+      "C++"
+    ]
+  }
 ];

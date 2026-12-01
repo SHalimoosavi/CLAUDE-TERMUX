@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import {sitePath} from '../../config/site.mjs';
+const verifiedCommit='9fcec4c4e3f7befb7d5133b81994aa266bf7f869';
+const verifiedDate='30 November 2026';
+---
+<BaseLayout pageKey="install">
+  <p class="direct-answer">Prepare the primary Termux shell first, then enter Kali NetHunter Rootless only if you need its optional Linux userspace. Install base tools in the environment where you will use them. Claude Code and FreeLLMAPI are separate upstream projects with separate installation and configuration steps; this toolkit does not bundle either one.</p>
+  <p class="eyebrow">Technical guide · Installation</p>
+  <h1>Install the documented Android workflow</h1>
+  <p class="lede">Follow the commands in the environment labels. Do not copy a Termux command into Kali or assume a package installed in one userspace exists in the other.</p>
+  <p class="notice"><strong>Platform boundary:</strong> native Claude Code in Termux remains <strong>UNVERIFIED</strong> and is not recommended by this project. The owner-reported Claude Code path is Kali NetHunter Rootless under proot; that is device evidence, not an Anthropic support designation or broad compatibility guarantee.</p>
+
+  <section class="panel">
+    <h2>1. Install Termux</h2>
+    <p>Install from <a href="https://f-droid.org/packages/com.termux/">F-Droid</a> or follow the <a href="https://github.com/termux/termux-app#installation">official Termux installation guidance</a>. Install add-ons from the same distribution source. F-Droid and GitHub APKs use different signing keys and must not be mixed. Official Termux guidance describes Play Store builds as deprecated/experimental; re-check its current status before installing.</p>
+    <p>Do not uninstall an existing Termux installation as a casual repair: app-private data can be lost. If you encounter a signature mismatch, identify the installed app source and read the official source-switching and backup guidance first.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Prepare base tools in Termux</h2>
+    <p>Run this package check in the <strong>Termux app</strong>. It tells you whether Node.js, the LTS package and npm are already installed:</p>
+    <CopyCode id="termux-package-check" label="Check installed packages" environment="TERMUX" code={'pkg list-installed | grep -E \'^(nodejs|nodejs-lts|npm)/\''} />
+    <p>The documented project reference uses Termux <code>nodejs-lts</code> (Node.js 24 line). The <code>nodejs</code> and <code>nodejs-lts</code> packages are mutually exclusive: installing one removes the other. Do not switch a working installation just to match this reference. If neither Node.js package is installed, use the conditional install block:</p>
+    <CopyCode id="termux-base-install" label="Install Git and missing Node.js/npm" environment="TERMUX" code={'pkg update\npkg install git\n# Only if neither nodejs nor nodejs-lts is installed:\npkg install nodejs-lts\n# Only if npm is not already installed:\npkg install npm'} />
+    <p>Review the package manager's proposed changes before confirming. Cancel if it proposes replacing a runtime you intend to keep. Node.js versions are observations, not fixed requirements for every tool.</p>
+    <p>Verify the environment from Termux:</p>
+    <CopyCode id="termux-verify" label="Verify Termux paths and versions" environment="TERMUX" code={'printf \'HOME=%s\\nPREFIX=%s\\nTMPDIR=%s\\n\' "$HOME" "$PREFIX" "$TMPDIR"\nuname -m\nnode --version\nnpm --version\ngit --version'} />
+    <p>Termux does not use a conventional Linux filesystem layout. Use <code>$TMPDIR</code> or <code>$PREFIX/tmp</code> for temporary files; the owner observed permission denied when writing to <code>/tmp</code>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Optional: enter Kali NetHunter Rootless</h2>
+    <p>Kali is optional and runs as a proot Linux userspace under Termux. It has its own home directory and package installations, but shares the Android host kernel. First discover which launcher your installation provides:</p>
+    <CopyCode id="kali-launcher-discovery" label="Find the installed NetHunter launcher" environment="TERMUX" code={'type -a nh nethunter'} />
+    <p>Use whichever executable is present. These are alternative commands; do not assume both exist:</p>
+    <CopyCode id="kali-launch-nethunter" label="Enter Kali with nethunter" environment="TERMUX · only if nethunter exists" code={'nethunter'} />
+    <CopyCode id="kali-launch-nh" label="Enter Kali with nh" environment="TERMUX · only if nh exists" code={'nh'} />
+    <p>After entering Kali, verify the shell and tool paths:</p>
+    <CopyCode id="kali-verify" label="Verify Kali userspace" environment="KALI LINUX" code={'printf \'HOME=%s\\n\' "$HOME"\nuname -m\ncommand -v node\ncommand -v npm\ncommand -v git\nnode --version\nnpm --version\ngit --version'} />
+    <p>Use the current <a href="https://www.kali.org/docs/nethunter/nethunter-rootless/">official Kali NetHunter Rootless guide</a> if Kali is not installed. Review its current installer source and instructions before proceeding; this project does not provide an unreviewed remote installer command.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4. Install Claude Code in Kali (separate upstream project)</h2>
+    <p>Follow <a href="https://code.claude.com/docs/en/setup">Anthropic's official Claude Code setup guide</a>. The project's documented path is Kali NetHunter proot. Download the official installer to a local file and inspect it before choosing to run it; do not pipe an unreviewed remote script directly into a shell.</p>
+    <CopyCode id="claude-download-review" label="Download the official installer for review" environment="KALI LINUX" code={'mkdir -p "$HOME/.cache"\ncurl -fsSLo "$HOME/.cache/claude-install.sh" https://claude.ai/install.sh\nless "$HOME/.cache/claude-install.sh"'} />
+    <p>Only after you have reviewed the downloaded script and accept what it does, run:</p>
+    <CopyCode id="claude-install-run" label="Run the reviewed installer" environment="KALI LINUX" code={'bash "$HOME/.cache/claude-install.sh"'} />
+    <p>Verify the launcher and add its directory to the current shell PATH if needed:</p>
+    <CopyCode id="claude-verify" label="Verify Claude Code CLI" environment="KALI LINUX" code={'ls -l "$HOME/.local/bin/claude"\nexport PATH="$HOME/.local/bin:$PATH"\ncommand -v claude\nclaude --version'} />
+    <p>Android and Termux are not listed in Anthropic's published operating-system requirements checked by the software repository on 30 November 2026. Native Claude Code in Termux remains <strong>UNVERIFIED</strong>; no third-party installer or patched-binary method is recommended here.</p>
+  </section>
+
+  <section class="panel">
+    <h2>5. Install FreeLLMAPI separately in Kali</h2>
+    <p><a href="https://github.com/tashfeenahmed/freellmapi">FreeLLMAPI</a> is a third-party gateway, not an Anthropic service and not part of this repository. The software project pins revision <code>6e48fe981ad088f80ae5c6597f8bdf99c234b3f5</code>. Its package installation may execute lifecycle scripts. Review the manifests, lockfile and install scripts before running the following exact documented sequence, and do not run it as root.</p>
+    <CopyCode id="freellmapi-install" label="Install the reviewed FreeLLMAPI checkout" environment="KALI LINUX" code={'cd "$HOME/freellmapi"\ntest "$(git rev-parse HEAD)" = "6e48fe981ad088f80ae5c6597f8bdf99c234b3f5" || { printf \'STOP: checkout is not the reviewed revision\\n\' >&2; exit 1; }\nif [ "$(id -u)" -eq 0 ]; then printf \'STOP: do not run FreeLLMAPI as root\\n\' >&2; exit 1; fi\n# Review package.json, workspace package.json files, package-lock.json,\n# and dependency lifecycle/install scripts before proceeding.\nnpm install\nnpm run db:migration:up\nnpm run dev'} />
+    <p>Back up the SQLite database and its matching encryption key together. Do not delete, rotate or regenerate an existing encryption key casually. Review the <a href="https://github.com/tashfeenahmed/freellmapi/tree/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5">pinned upstream source</a> and the project's <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/main/skills/claude-code-termux/references/freellmapi-setup.md">gateway setup reference</a>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>6. Run project checks</h2>
+    <p>From the root of your cloned <a href="https://github.com/SHalimoosavi/Claude-Code-Termux">Claude-Code-Termux repository</a>, run the three read-only checks in the environment you intend to use:</p>
+    <CopyCode id="project-checks" label="Run preflight, installation verification and diagnostics" environment="TERMUX OR KALI LINUX · repository root" code={'bash scripts/preflight.sh\nbash scripts/verify-installation.sh\nbash scripts/diagnose.sh'} />
+    <p>These scripts do not install software or modify configuration. Gateway checks run only when the required environment variables are set and the configured base URL passes the strict loopback check. See <a href={sitePath('/verify/')}>Verify the setup</a> for the status meanings and limitations.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Questions people ask before installing</h2>
+    <h3>Can I install Claude Code natively in Termux?</h3>
+    <p>That path remains UNVERIFIED and is not recommended by this project. Use the documented Kali NetHunter proot path if you choose to follow this workflow.</p>
+    <h3>Is Kali required?</h3>
+    <p>No. Termux is the primary environment; Kali NetHunter Rootless is optional. The owner-reported Claude Code path is Kali proot, while native Termux Claude Code is not validated.</p>
+    <h3>Does this repository include FreeLLMAPI or provider credentials?</h3>
+    <p>No. FreeLLMAPI is a separate upstream project that you install and configure yourself. Provider credentials and the unified client key are separate secrets.</p>
+    <h3>Does a successful install guarantee inference?</h3>
+    <p>No. Installation and local checks do not guarantee provider availability, quota, successful inference, coding suitability or broad Claude Code feature compatibility.</p>
+  </section>
+
+  <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+  <nav class="page-links" aria-label="Related technical pages">
+    <a href={sitePath('/verify/')}>Next: Verify the installation</a>
+    <a href={sitePath('/architecture/')}>Read the architecture</a>
+    <a href={sitePath('/validation/')}>Review validation evidence</a>
+    <a href={sitePath('/')}>Project home</a>
+    <a href={sitePath('/developer/')}>Developer profile</a>
+  </nav>
+</BaseLayout>

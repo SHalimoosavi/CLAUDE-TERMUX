@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import {sitePath} from '../../config/site.mjs';
+const verifiedCommit='9fcec4c4e3f7befb7d5133b81994aa266bf7f869';
+const verifiedDate='30 November 2026';
+---
+<BaseLayout pageKey="verify">
+  <p class="direct-answer">Run the project checks from the repository root in the Termux or Kali environment you want to inspect. Preflight reports environment and command availability; installation verification adds read-only gateway checks; diagnostics summarizes versions and status. These scripts never print credential values, and a route-only HTTP 400 is not proof of inference.</p>
+  <p class="eyebrow">Technical guide · Verification</p>
+  <h1>Verify the environment and gateway safely</h1>
+  <p class="lede">The scripts are read-only: they do not install software or change user configuration. Run them from a trusted checkout and interpret each result within the scope it actually tests.</p>
+
+  <section class="panel">
+    <h2>Run the three checks</h2>
+    <p>From the root of the software repository, run these commands in the environment being checked. Use the same commands in Termux or Kali; the environment label identifies where you execute them.</p>
+    <CopyCode id="verification-commands" label="Run all three read-only checks" environment="TERMUX OR KALI LINUX · repository root" code={'bash scripts/preflight.sh\nbash scripts/verify-installation.sh\nbash scripts/diagnose.sh'} />
+    <h3>Preflight: environment and command presence</h3>
+    <p><code>scripts/preflight.sh</code> identifies Termux/Kali/Linux, reports architecture, kernel, HOME and Bash, then checks whether curl, git, node, npm, claude and gh are available. Missing optional commands are reported as WARN, not automatically as failure. Credential/environment reporting is limited to SET or UNSET for <code>ANTHROPIC_BASE_URL</code> and <code>ANTHROPIC_AUTH_TOKEN</code>. It does not print their values.</p>
+    <h3>Installation verification: environment plus gateway checks</h3>
+    <p><code>scripts/verify-installation.sh</code> checks the environment, required and optional command presence, and (when available) whether GitHub CLI authentication is active; gh details are suppressed. It reports base URL and token presence only, then invokes the shared gateway checks. It does not install software or modify configuration.</p>
+    <h3>Diagnostics: versions and a status summary</h3>
+    <p><code>scripts/diagnose.sh</code> reports environment, architecture, kernel, HOME, tool versions, and SET/UNSET for <code>ANTHROPIC_BASE_URL</code>, <code>ANTHROPIC_AUTH_TOKEN</code> and <code>ANTHROPIC_MODEL</code>. It suppresses gh authentication details, runs the gateway checks and explicitly says no listener scan was attempted. It does not invoke <code>ss</code>.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Understand PASS, WARN and FAIL</h2>
+    <p>The scripts use three main result levels. Read the final summary and the individual reason; a WARN is not the same as a successful inference, and a PASS proves only the check described.</p>
+    <ul class="status-list">
+      <li><strong>PASS</strong> — the specific check succeeded. For a Messages request, this requires a 2xx response with valid JSON containing <code>type: "message"</code> and a <code>content</code> array.</li>
+      <li><strong>WARN</strong> — the check was skipped, optional information is missing, a response was rate-limited, or success was not established. Examples include missing optional tools, absent variables, catalogue ambiguity and HTTP 429.</li>
+      <li><strong>FAIL</strong> — a check encountered a credential rejection (401/403), model/route failure (404), server error (5xx), transport failure, or another explicit failure described by the script.</li>
+    </ul>
+    <p>When <code>ANTHROPIC_MODEL</code> is set, a 2xx Messages response with the required structure is PASS; malformed 2xx is WARN; 401/403, 404, 5xx and transport failures are FAIL; 429 is WARN. A PASS does not establish that a model is suitable for coding or that every Claude Code feature works.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Important: route-only HTTP 400 when no model is configured</h2>
+    <p>When <code>ANTHROPIC_MODEL</code> is unset, the gateway check sends an intentionally empty JSON object to <code>POST /v1/messages</code> to observe the route response. The documented HTTP 400 result is a <strong>WARN</strong>: the route responded, but token validity is not confirmed. This probe never reports PASS. It does not make a model request and does not prove upstream inference.</p>
+    <p>Only a 2xx request for a configured model, with the expected Messages response structure, can pass the model-request check. Even that result applies only to that request and does not prove coding suitability, provider reliability or broad compatibility.</p>
+    <p>The authenticated <code>GET /v1/models</code> catalogue is also not inference. One observed FreeLLMAPI build returned different catalogue shapes depending on the Anthropic version header; this project omits that header for the catalogue request. An entry marked available can still fail on a later Messages request.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Credential checks: SET/UNSET only</h2>
+    <p>Never print a token, dump the environment, display the private environment file, or paste request headers into a diagnostic report. The documented checks below reveal only whether the two variables exist in the current Kali shell:</p>
+    <CopyCode id="credential-presence" label="Check credential presence without exposing values" environment="TERMUX OR KALI LINUX" code={'if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf \'ANTHROPIC_BASE_URL=SET\\n\'; else printf \'ANTHROPIC_BASE_URL=UNSET\\n\'; fi\nif [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf \'ANTHROPIC_AUTH_TOKEN=SET\\n\'; else printf \'ANTHROPIC_AUTH_TOKEN=UNSET\\n\'; fi'} />
+    <p>The same safety rule applies in Termux if you configure a gateway there: report presence only. The current project checks accept only loopback base URLs (<code>localhost</code>, <code>127.0.0.1</code> or bracketed <code>[::1]</code>) and refuse to send credentials to other hosts.</p>
+    <p>Gateway checks run only when curl is available, the base URL is set and accepted as loopback, and the token is set. If a prerequisite is absent, the script reports a WARN and skips the request. The scripts create a private temporary authorization-header file and clean it up on normal exit and handled signals; a forced process kill or device crash can bypass shell cleanup traps.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Questions about verification</h2>
+    <h3>Does PASS mean my full setup is production-ready?</h3>
+    <p>No. PASS applies only to the named check. A valid Messages response does not prove model suitability, all Claude Code features, provider uptime or future compatibility.</p>
+    <h3>Does HTTP 400 mean the gateway is working end to end?</h3>
+    <p>No. The route-only 400 is a WARN from an intentionally invalid request when no model is configured. It does not validate the token or prove successful upstream inference.</p>
+    <h3>Can I paste the diagnostic output into an issue?</h3>
+    <p>Review it first. The scripts avoid printing credential values, but paths and environment details can still be identifying. Never share raw environment dumps, private files, tokens or request headers.</p>
+    <h3>Do the scripts test the actual gateway listener address?</h3>
+    <p>No. Diagnostics does not scan listeners or invoke <code>ss</code>. The effective FreeLLMAPI bind address on the owner's device remains UNVERIFIED; a client URL alone does not establish it.</p>
+  </section>
+
+  <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+  <nav class="page-links" aria-label="Related technical pages">
+    <a href={sitePath('/install/')}>Installation guide</a>
+    <a href={sitePath('/architecture/')}>Architecture</a>
+    <a href={sitePath('/validation/')}>Validation evidence</a>
+    <a href={sitePath('/')}>Project home</a>
+    <a href={sitePath('/developer/')}>Developer profile</a>
+  </nav>
+</BaseLayout>

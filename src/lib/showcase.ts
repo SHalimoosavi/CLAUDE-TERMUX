@@ -187,5 +187,23 @@ export const showcaseProjects: ShowcaseProject[] = [
     "repository": "https://github.com/SHalimoosavi/DevXchange",
     "role": "My role: GitHub history attributes the homepage marketplace-visual work to SHalimoosavi.",
     "roleCommit": "https://github.com/SHalimoosavi/DevXchange/commit/d6e8597ea39839dc0b4590dcdb72e9c8b11cd6a7"
+  },
+  {
+    "slug": "claude-code-termux",
+    "name": "Claude Code Termux",
+    "category": "Developer tools",
+    "problem": "A phone-first guide, verification scripts and Claude Code skill document how to use Claude Code with a local FreeLLMAPI gateway from Android Termux, with optional Kali NetHunter proot.",
+    "audience": "People setting up Claude Code from an Android phone using Termux, with optional Kali NetHunter Rootless.",
+    "stack": [
+      "Bash scripts",
+      "Python validation tooling",
+      "Markdown documentation and Agent Skill",
+      "Termux",
+      "Optional Kali NetHunter proot"
+    ],
+    "status": "In development; the README says no releases have been published yet. Claude Code and FreeLLMAPI are separate components, not bundled software.",
+    "repository": "https://github.com/SHalimoosavi/Claude-Code-Termux",
+    "role": "My role: GitHub history attributes the PR #20 documentation updates on provider privacy, security limitations and FreeLLMAPI provenance to SHalimoosavi.",
+    "roleCommit": "https://github.com/SHalimoosavi/Claude-Code-Termux/commit/2729797d9da26c5dd1d2e11b4dfdd0b520433de8"
   }
 ];

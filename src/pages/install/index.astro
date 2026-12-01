@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CopyCode from '../../components/CopyCode.astro';
 import {sitePath} from '../../config/site.mjs';
-const verifiedCommit='9fcec4c4e3f7befb7d5133b81994aa266bf7f869';
-const verifiedDate='30 November 2026';
+const verifiedCommit='2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
+const verifiedDate='1 December 2026';
 ---
 <BaseLayout pageKey="install">
   <p class="direct-answer">Prepare the primary Termux shell first, then enter Kali NetHunter Rootless only if you need its optional Linux userspace. Install base tools in the environment where you will use them. Claude Code and FreeLLMAPI are separate upstream projects with separate installation and configuration steps; this toolkit does not bundle either one.</p>
@@ -55,7 +55,7 @@ const verifiedDate='30 November 2026';
 
   <section class="panel">
     <h2>5. Install FreeLLMAPI separately in Kali</h2>
-    <p><a href="https://github.com/tashfeenahmed/freellmapi">FreeLLMAPI</a> is a third-party gateway, not an Anthropic service and not part of this repository. The software project pins revision <code>6e48fe981ad088f80ae5c6597f8bdf99c234b3f5</code>. Its package installation may execute lifecycle scripts. Review the manifests, lockfile and install scripts before running the following exact documented sequence, and do not run it as root.</p>
+    <p><a href="https://github.com/tashfeenahmed/freellmapi">FreeLLMAPI</a> is a separate third-party npm project, not included in this repository or an Anthropic service. The pinned revision <code>6e48fe981ad088f80ae5c6597f8bdf99c234b3f5</code> was reviewed here by reading source only; this project has <strong>NOT audited its dependencies</strong>. Review the upstream source, package manifests, lockfile, dependencies and install scripts yourself before installing. Its package installation may execute lifecycle scripts. Do not run it as root.</p>
     <CopyCode id="freellmapi-install" label="Install the reviewed FreeLLMAPI checkout" environment="KALI LINUX" code={'cd "$HOME/freellmapi"\ntest "$(git rev-parse HEAD)" = "6e48fe981ad088f80ae5c6597f8bdf99c234b3f5" || { printf \'STOP: checkout is not the reviewed revision\\n\' >&2; exit 1; }\nif [ "$(id -u)" -eq 0 ]; then printf \'STOP: do not run FreeLLMAPI as root\\n\' >&2; exit 1; fi\n# Review package.json, workspace package.json files, package-lock.json,\n# and dependency lifecycle/install scripts before proceeding.\nnpm install\nnpm run db:migration:up\nnpm run dev'} />
     <p>Back up the SQLite database and its matching encryption key together. Do not delete, rotate or regenerate an existing encryption key casually. Review the <a href="https://github.com/tashfeenahmed/freellmapi/tree/6e48fe981ad088f80ae5c6597f8bdf99c234b3f5">pinned upstream source</a> and the project's <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/main/skills/claude-code-termux/references/freellmapi-setup.md">gateway setup reference</a>.</p>
   </section>
@@ -77,6 +77,13 @@ const verifiedDate='30 November 2026';
     <p>No. FreeLLMAPI is a separate upstream project that you install and configure yourself. Provider credentials and the unified client key are separate secrets.</p>
     <h3>Does a successful install guarantee inference?</h3>
     <p>No. Installation and local checks do not guarantee provider availability, quota, successful inference, coding suitability or broad Claude Code feature compatibility.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Provider privacy and security boundaries</h2>
+    <p><strong>Privacy:</strong> Whatever provider the gateway routes to receives the prompts and code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.</p>
+    <p><strong>FreeLLMAPI provenance:</strong> FreeLLMAPI is a separate third-party npm project, not included in this repository. The pinned revision <code>6e48fe981ad088f80ae5c6597f8bdf99c234b3f5</code> was reviewed here by reading source only; this project has <strong>NOT audited its dependencies</strong>. Review the upstream source, package manifests, lockfile, dependencies and install scripts yourself before installing.</p>
+    <p><strong>Deny-rule limitation:</strong> Deny rules are pattern-based, not a guarantee. Bash patterns match command text and can be bypassed by alternate command forms, wrappers, absolute executable paths, shell constructs or other tools. Examples of uncovered ways to inspect or transform data include <code>tail</code>, <code>sed</code>, <code>awk</code>, <code>python -c</code>, <code>base64</code>, <code>export -p</code>, <code>declare -p</code> and <code>/proc/self/environ</code>; these are reminders, not a complete or individually tested bypass list. Commands the agent runs can read their process environment subject to OS and sandbox restrictions. Use default permission prompts, never approve commands you do not understand, and do not rely on deny rules or <code>CLAUDE.md</code> alone to protect credentials.</p>
   </section>
 
   <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>

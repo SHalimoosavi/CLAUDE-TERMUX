@@ -32,4 +32,21 @@ export const showcaseCategories: ShowcaseCategory[] = [
   'Operations and research tools'
 ];
 
-export const showcaseProjects: ShowcaseProject[] = [];
+export const showcaseProjects: ShowcaseProject[] = [
+  {
+    "slug": "syj-ai",
+    "name": "SYJ AI",
+    "category": "AI and LLM infrastructure",
+    "problem": "SYJ AI is an open-source, local-first autonomous software-engineering agent designed to plan, code and review projects on the user's own hardware.",
+    "audience": "Developers who want an AI-assisted software workflow running against local models.",
+    "stack": [
+      "Python",
+      "Ollama"
+    ],
+    "status": "The README does not state a release or maturity label.",
+    "repository": "https://github.com/SHalimoosavi/SYJ-AI",
+    "programmingLanguages": [
+      "Python"
+    ]
+  }
+];

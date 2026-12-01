@@ -3,10 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sitePath } from '../../config/site.mjs';
 import { showcaseCategories, showcaseProjects } from '../../lib/showcase';
 ---
+
 <BaseLayout pageKey="showcase">
   <p class="eyebrow">Selected public work</p>
   <h1>Projects built around real problems.</h1>
-  <p class="lede">I start with a concrete problem, keep system boundaries explicit, and make implementation status visible. These ten selections are public repositories; each summary is grounded in its README, and each role note is limited to what the repository history records.</p>
+  <p class="direct-answer">/showcase/ is a curated index of public software projects maintained or contributed to by Syed Ali Hasan Moosavi. It groups each project by engineering area and summarizes the problem, intended audience, documented technology stack, repository-stated status and source links. Live links appear only where a public project website is documented.</p>
+  <p class="lede">I build across AI systems, offline software, protocol research and practical business tools. I keep each project’s scope and current state visible rather than turning a roadmap into a launch claim.</p>
   <nav class="page-links" aria-label="Related pages">
     <a href={sitePath('/developer/')}>How I build</a>
     <a href={sitePath('/install/')}>Explore the toolkit</a>
@@ -21,29 +23,57 @@ import { showcaseCategories, showcaseProjects } from '../../lib/showcase';
             <article class="panel project-card">
               <p class="project-category">{project.category}</p>
               <h3>{project.name}</h3>
+              {project.statusBadge && <p class:list={['status-badge', project.statusBadge.toLowerCase().replaceAll(' ', '-')]}>{project.statusBadge}</p>}
               <p><strong>Problem:</strong> {project.problem}</p>
               <p><strong>For:</strong> {project.audience}</p>
-              <p><strong>Stack:</strong> {project.stack.join(' · ')}</p>
+              <p><strong>Stack:</strong> {project.stack.length ? project.stack.join(' · ') : 'Not specified in the README.'}</p>
               <p><strong>Status:</strong> {project.status}</p>
-              {project.liveSite && <p class="project-links"><a href={project.liveSite}>Live site</a></p>}
-              <p class="project-links"><a href={project.repository}>Source code</a></p>
-              <p class="muted">{project.role} <a href={project.roleCommit}>Commit record</a>.</p>
+              <div class="project-links">
+                {project.sourceLinks ? project.sourceLinks.map((source) => <a href={source.url}>{source.label}</a>) : <a href={project.repository}>Source code</a>}
+                {project.liveSite && <a href={project.liveSite}>Live site</a>}
+              </div>
+              {project.role && project.roleCommit && <p class="muted">{project.role} <a href={project.roleCommit}>Commit record</a>.</p>}
             </article>
           ))}
         </div>
       </section>
     );
   })}
-  <p class="notice">VERSACORE is listed only as work with visible authored contributions; this page does not claim ownership of the versa-core organization.</p>
+  <section class="showcase-faq" aria-labelledby="showcase-faq-title">
+    <h2 id="showcase-faq-title">Questions about this showcase</h2>
+    <details>
+      <summary>How are project statuses selected?</summary>
+      <p>Status wording follows the linked repository README. Where the README does not state a maturity label, the card says so; claims such as production readiness, test totals and coverage are not repeated.</p>
+    </details>
+    <details>
+      <summary>Does every project have a live application?</summary>
+      <p>No. A source repository is linked for each card. A separate live-site link appears only when a public project website is documented and verified; it does not imply that a backend or hosted service is operating.</p>
+    </details>
+    <details>
+      <summary>Does the VERSACORE card claim ownership?</summary>
+      <p>No. It records public authored contributions only. It does not claim ownership of VERSACORE or the versa-core organization.</p>
+    </details>
+  </section>
 </BaseLayout>
 
 <style>
+  .direct-answer { max-width: 76ch; font-size: 1.02rem; line-height: 1.7; }
   .showcase-group { margin-block: 3rem; }
   .showcase-group > h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
   .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
-  .project-card { margin: 0; display: flex; flex-direction: column; gap: .55rem; }
-  .project-card h3 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
-  .project-card p { margin: .25rem 0; }
+  .project-card { margin: 0; display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
+  .project-card h3 { margin: 0; font-size: 1.3rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .project-card p { margin: .25rem 0; overflow-wrap: anywhere; }
   .project-category { color: var(--link-dark); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-  .project-links { margin-top: .5rem !important; }
+  .status-badge { display: inline-flex; align-self: flex-start; border: 1px solid currentColor; border-radius: 999px; padding: .2rem .65rem; font-size: .78rem; font-weight: 700; }
+  .status-badge.active-development { color: #18794e; }
+  .status-badge.research { color: #8a5a00; }
+  .status-badge.stable-release { color: #1769aa; }
+  .project-links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; margin-top: .5rem !important; }
+  .project-links a { overflow-wrap: anywhere; }
+  .showcase-faq { margin-block: 3.5rem; }
+  .showcase-faq details { border-top: 1px solid var(--border); padding: 1rem 0; }
+  .showcase-faq summary { cursor: pointer; font-weight: 700; }
+  .showcase-faq details p { max-width: 75ch; }
+  @media (max-width: 360px) { .project-card { padding: 1rem; } }
 </style>

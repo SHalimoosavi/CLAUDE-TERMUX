@@ -7,7 +7,7 @@ import { showcaseCategories, showcaseProjects } from '../../lib/showcase';
 <BaseLayout pageKey="showcase">
   <p class="eyebrow">Selected public work</p>
   <h1>Projects built around real problems.</h1>
-  <p class="direct-answer">/showcase/ is a curated index of public software projects maintained or contributed to by Syed Ali Hasan Moosavi. It groups each project by engineering area and summarizes the problem, intended audience, documented technology stack, repository-stated status and source links. Live links appear only where a public project website is documented.</p>
+  <p class="direct-answer">/showcase/ is a curated index of 15 public software projects maintained or contributed to by Syed Ali Hasan Moosavi. It groups each project by engineering area and summarizes the problem, intended audience, documented technology stack, repository-stated status and source links. Live links appear only where a public project website is documented.</p>
   <p class="lede">I build across AI systems, offline software, protocol research and practical business tools. I keep each project’s scope and current state visible rather than turning a roadmap into a launch claim.</p>
   <nav class="page-links" aria-label="Related pages">
     <a href={sitePath('/developer/')}>How I build</a>
@@ -32,6 +32,7 @@ import { showcaseCategories, showcaseProjects } from '../../lib/showcase';
                 {project.sourceLinks ? project.sourceLinks.map((source) => <a href={source.url}>{source.label}</a>) : <a href={project.repository}>Source code</a>}
                 {project.liveSite && <a href={project.liveSite}>Live site</a>}
               </div>
+              {project.notice && <p class="muted">{project.notice}</p>}
               {project.role && project.roleCommit && <p class="muted">{project.role} <a href={project.roleCommit}>Commit record</a>.</p>}
             </article>
           ))}

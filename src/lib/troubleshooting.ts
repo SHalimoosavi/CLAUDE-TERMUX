@@ -193,7 +193,7 @@ faq:[
 {question:'Should I run the live verification script immediately?',answer:'Read docs/verification.md first. The configured checks send an authenticated GET /v1/models and a Messages request; obtain informed consent before running them.'}
 ],
 documentedIn:[source(t,'Troubleshooting table — Gateway connection refused/no response'),source(verify,'Gateway checks; Messages API status mapping when ANTHROPIC_MODEL is set'),source('scripts/lib/gateway.sh','gateway_request; gateway_check_messages'),source('skills/claude-code-termux/references/freellmapi-setup.md','Stop, restart, and diagnose; Bind address')],
-limits:'The effective gateway bind address on the owner device remains UNVERIFIED. FreeLLMAPI is third-party; this project reviewed the pinned source only and has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
+limits:'The effective gateway bind address on the owner device remains UNVERIFIED. FreeLLMAPI is a separate third-party npm project, not included in this repository. That revision was reviewed here by reading source only; this project has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
 },
 'gateway-http-errors':{
 slug:'gateway-http-errors',key:'gateway-http-errors',title:'Gateway HTTP 401, 404, 429 and 502 errors',
@@ -214,7 +214,7 @@ faq:[
 {question:'Does route-only HTTP 400 prove inference works?',answer:'No. It is a WARN from an intentionally invalid request when ANTHROPIC_MODEL is unset. It cannot confirm token validity, and route-only probes never PASS.'}
 ],
 documentedIn:[source(verify,'Messages API status mapping when ANTHROPIC_MODEL is set'),source(verify,'Route-only probe when ANTHROPIC_MODEL is unset'),source('scripts/lib/gateway.sh','gateway_check_messages; gateway_check_route_only'),source(t,'Troubleshooting table — HTTP 401; HTTP 404; HTTP 429; HTTP 502')],
-limits:'HTTP interpretations are exactly the project script mappings; owner observations are not universal gateway/provider guarantees. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is third-party and its dependencies have NOT been audited by this project. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
+limits:'HTTP interpretations are exactly the project script mappings; owner observations are not universal gateway/provider guarantees. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is a separate third-party npm project, not included in this repository. That revision was reviewed here by reading source only; this project has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
 },
 'gateway-timeout':{
 slug:'gateway-timeout',key:'gateway-timeout',title:'Gateway request times out during verification',
@@ -234,7 +234,7 @@ faq:[
 {question:'Should I disable the timeout or retry continuously?',answer:'No. The troubleshooting reference says not to disable timeouts or flood the endpoint. Check the local process and reachability, then use the bounded documented check.'}
 ],
 documentedIn:[source('scripts/lib/gateway.sh','gateway_request; gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),source(verify,'Gateway checks; Messages API status mapping when ANTHROPIC_MODEL is set'),source(t,'Troubleshooting table — Request times out')],
-limits:'The timeout message groups multiple transport conditions and does not identify a unique cause. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is third-party; this project reviewed source only and has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
+limits:'The timeout message groups multiple transport conditions and does not identify a unique cause. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is a separate third-party npm project, not included in this repository. That revision was reviewed here by reading source only; this project has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
 },
 'github-cli-auth':{
 slug:'github-cli-auth',key:'github-cli-auth',title:'GitHub CLI authenticated but repository access is denied',
@@ -276,7 +276,7 @@ faq:[
 {question:'Can this guide recommend another provider or model?',answer:'No. This project does not recommend or rank providers or models. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.'}
 ],
 documentedIn:[source(verify,'Model catalogue: GET /v1/models'),source(verify,'Messages API status mapping when ANTHROPIC_MODEL is set'),source(verify,'Route-only probe when ANTHROPIC_MODEL is unset'),source('scripts/lib/gateway.sh','gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),source(t,'Troubleshooting table — Catalogue says available but request fails')],
-limits:'The 404/429/502 observations are owner-reported for one installed gateway build, not universal behavior. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed. FreeLLMAPI is third-party and its dependencies have NOT been audited by this project. The effective gateway bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
+limits:'The 404/429/502 observations are owner-reported for one installed gateway build, not universal behavior. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed. FreeLLMAPI is a separate third-party npm project, not included in this repository. That revision was reviewed here by reading source only; this project has NOT audited its dependencies. The effective gateway bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
 },
 'credential-set-unset-check':{
 slug:'credential-set-unset-check',key:'credential-set-unset-check',title:'Check gateway credentials safely with SET and UNSET',

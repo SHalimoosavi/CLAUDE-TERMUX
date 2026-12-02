@@ -257,6 +257,27 @@ faq:[
 documentedIn:[source(gh,'Authenticate in each environment'),source(gh,'Scopes and permissions are not interchangeable'),source(gh,'Discover a repository and inspect permissions'),source(gh,'Troubleshoot authentication safely'),source('docs/security.md','GitHub authentication and permissions')],
 limits:'The guide does not define a universal repository-denied error string. No token value is needed or requested; never use gh auth token or --show-token. Authentication and repository permission must be evaluated separately.'
 },
+'model-available-inference-fails':{
+slug:'model-available-inference-fails',key:'model-available-inference-fails',title:'Model shows as available but inference fails',
+answer:'A catalogue entry marked available=true reports catalogue state; it does not guarantee that a later Messages request will succeed or that the entry suits coding. The repository records owner-observed 404, 429 and 502 outcomes for available entries on one gateway build. Check the actual configured request result, not the catalogue flag alone.',
+applies:'Termux and Kali Linux (client-side checks)',symptom:'The authenticated /v1/models catalogue reports an entry as available, but a subsequent POST /v1/messages request fails or returns an unexpected result.',
+cause:'The verification reference explicitly separates catalogue availability from runtime Messages success. On one owner-observed FreeLLMAPI build, entries marked available later returned 404, 429 and 502. Some catalogue entries are safety or guard classifiers; the catalogue does not establish that an entry is a chat or coding model.',causeSource:source(verify,'Model catalogue: GET /v1/models'),
+steps:[
+{text:'Treat available=true as a catalogue field only. Do not infer that the selected entry supports the request, is suitable for coding, or will remain available.',commands:[]},
+{text:'Review the configured route/model in your own gateway dashboard without copying credentials or raw authenticated responses. The project does not recommend or rank providers or models.',commands:[]},
+{text:'If you choose to test the configured Messages request, read docs/verification.md and obtain informed consent first. With ANTHROPIC_MODEL SET, the script sends a real one-token request that may consume provider quota; when UNSET it sends only the route-only probe, which cannot establish inference.',commands:[{id:'maif-verify-termux',label:'Run configured gateway check after informed consent',environment:'TERMUX',code:'bash scripts/verify-installation.sh'},{id:'maif-verify-kali',label:'Run configured gateway check after informed consent',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}]}
+],
+verify:{text:'Use the documented verification script only after reviewing its consent warning. Confirm which mode ran without printing variable values: ANTHROPIC_MODEL SET performs the configured Messages request; UNSET selects route-only probing.',commands:[{id:'maif-check',label:'Run the documented gateway check',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}],meaning:'A catalogue PASS means only that the catalogue was reachable, the token was accepted for that GET and at least one entry had available=true. A Messages PASS requires a 2xx response with valid type=message and content array. 404 and 5xx are FAIL; 429 is WARN. Route-only 400 is WARN and never proves inference.'},
+related:['gateway-http-errors','gateway-timeout','credential-set-unset-check'],
+faq:[
+{question:'Does available=true guarantee that inference will work?',answer:'No. The repository explicitly says catalogue availability does not guarantee a later Messages request. The owner observed available entries returning 404, 429 and 502 on one gateway build.'},
+{question:'Does the catalogue identify coding models?',answer:'No. Some entries are safety or guard classifiers. The catalogue does not establish that an entry is a chat or coding model.'},
+{question:'Does route-only HTTP 400 test the configured model?',answer:'No. When ANTHROPIC_MODEL is unset, the intentionally invalid route-only request can only observe a route response. HTTP 400 is WARN, never PASS, and does not prove successful inference.'},
+{question:'Can this guide recommend another provider or model?',answer:'No. This project does not recommend or rank providers or models. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.'}
+],
+documentedIn:[source(verify,'Model catalogue: GET /v1/models'),source(verify,'Messages API status mapping when ANTHROPIC_MODEL is set'),source(verify,'Route-only probe when ANTHROPIC_MODEL is unset'),source('scripts/lib/gateway.sh','gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),source(t,'Troubleshooting table — Catalogue says available but request fails')],
+limits:'The 404/429/502 observations are owner-reported for one installed gateway build, not universal behavior. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed. FreeLLMAPI is third-party and its dependencies have NOT been audited by this project. The effective gateway bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
+},
 };
 export const troubleshootingGroups=[
 {title:'Install and PATH',description:'Commands, executable lookup and package selection.',slugs:['command-not-found','nodejs-lts-conflict']},

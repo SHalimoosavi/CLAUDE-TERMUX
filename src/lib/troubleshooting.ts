@@ -177,7 +177,7 @@ limits:'The ss permission observation is owner-reported for Kali proot. The effe
 }
 'gateway-connection-refused':{
 slug:'gateway-connection-refused',key:'gateway-connection-refused',title:'Gateway connection refused or no response',
-answer:'When a gateway request is refused or cannot reach the service, treat it as a transport failure—not proof of a particular bind address. The gateway may have stopped, exited, or be unreachable from the client environment. Check the process terminal and configured client environment first; the effective listener address remains UNVERIFIED.',
+answer:'When a gateway request is refused or cannot reach the service, treat it as a transport failure—not proof of a particular bind address. The gateway may have stopped, exited, or be unreachable from the client environment. Check the process terminal and configured client environment first; the effective listener address remains UNVERIFIED. When ANTHROPIC_MODEL is unset, the Messages check is route-only: HTTP 400 is WARN, cannot confirm token validity, and does not prove inference. The script states: “Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid; only a 2xx model request can.”',
 applies:'Termux and Kali Linux (client-side checks)',symptom:'A configured gateway request cannot connect, is refused, or returns no usable response from the client environment.',
 cause:'The troubleshooting reference lists three possibilities: the gateway may not be running, may have exited, or may not be reachable from the client environment. Connection refusal is grouped with DNS, TLS and timeout transport failures. A client URL does not establish the process listener address.',causeSource:source(t,'Troubleshooting table — Gateway connection refused/no response'),
 steps:[
@@ -218,7 +218,7 @@ limits:'HTTP interpretations are exactly the project script mappings; owner obse
 },
 'gateway-timeout':{
 slug:'gateway-timeout',key:'gateway-timeout',title:'Gateway request times out during verification',
-answer:'A gateway timeout is reported as a transport failure by the project checks. The scripts use bounded connection and request times; they do not treat a timeout as a model or credential diagnosis. Check the gateway process and client environment, then use the documented verification flow without disabling timeouts or repeatedly flooding the endpoint.',
+answer:'A gateway timeout is reported as a transport failure by the project checks. The scripts use bounded connection and request times; they do not treat a timeout as a model or credential diagnosis. When ANTHROPIC_MODEL is unset, the Messages check is route-only: HTTP 400 is WARN, cannot confirm token validity, and does not prove inference. The script states: “Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid; only a 2xx model request can.” Check the gateway process and client environment, then use the documented verification flow without disabling timeouts or repeatedly flooding the endpoint.',
 applies:'Termux and Kali Linux (client-side checks)',symptom:'A catalogue or Messages request does not complete within the script’s configured request time.',
 cause:'The shared gateway helper uses curl with a 3-second connection timeout. Catalogue and route-only requests use a 15-second maximum; configured Messages uses 20 seconds by default, with the documented GATEWAY_MESSAGE_TIMEOUT override. Timeout is grouped with connection, DNS and TLS transport failures.',causeSource:source('scripts/lib/gateway.sh','gateway_request; gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),
 steps:[
@@ -247,7 +247,7 @@ steps:[
 {text:'Check the account role, fine-grained token repository selection, organization SSO and repository rules. If the role lacks the required access, ask a repository administrator for that specific permission. Do not request broad scopes as a workaround.',commands:[]}
 ],
 verify:{text:'Run gh auth status and then gh repo view for the exact target repository. Review viewerPermission rather than treating an authenticated account as proof of read/write access.',commands:[{id:'gha-verify',label:'Verify authentication and repository permission',environment:'TERMUX OR KALI LINUX',code:'gh auth status\ngh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission'}],meaning:'gh auth status confirms only the account authentication state in this environment. viewerPermission reports the account’s repository role. A read-only role does not establish push permission; organization SSO and repository rules may also apply. Never share unreviewed command output.'},
-related:['credential-set-unset-check','command-not-found','gateway-connection-refused'],
+related:['credential-set-unset-check','command-not-found'],
 faq:[
 {question:'Does gh auth status succeeding mean I can push?',answer:'No. It confirms authentication only. Repository role, token scope or fine-grained repository selection, organization SSO and repository rules also affect access.'},
 {question:'How do I check my repository role?',answer:'Use gh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission for the intended repository.'},

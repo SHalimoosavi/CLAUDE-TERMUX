@@ -174,7 +174,7 @@ faq:[
 ],
 documentedIn:[source(kali,'Proot and Android host behavior'),source(t,'Troubleshooting table — ss returns permission denied in Kali'),source('scripts/diagnose.sh','No listener scan was attempted'),source(verify,'Gateway checks')],
 limits:'The ss permission observation is owner-reported for Kali proot. The effective gateway listener/bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
-}
+},
 'gateway-connection-refused':{
 slug:'gateway-connection-refused',key:'gateway-connection-refused',title:'Gateway connection refused or no response',
 answer:'When a gateway request is refused or cannot reach the service, treat it as a transport failure—not proof of a particular bind address. The gateway may have stopped, exited, or be unreachable from the client environment. Check the process terminal and configured client environment first; the effective listener address remains UNVERIFIED.',

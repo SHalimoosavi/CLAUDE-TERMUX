@@ -11,7 +11,13 @@ const articleTopics:Partial<Record<PageKey,{about:string[];mentions:string[]}>>=
 'tmp-permission-denied':{about:['Termux filesystem','temporary directories'],mentions:['/tmp','$TMPDIR','$PREFIX/tmp']},
 'etc-os-release-missing':{about:['Termux filesystem','environment detection'],mentions:['/etc/os-release','scripts/preflight.sh']},
 'nethunter-command-not-found':{about:['Kali NetHunter Rootless','Termux launchers'],mentions:['nh','nethunter','proot']},
-'ss-permission-denied-kali':{about:['Kali NetHunter proot','Android host kernel'],mentions:['ss','scripts/preflight.sh','scripts/diagnose.sh']}
+'ss-permission-denied-kali':{about:['Kali NetHunter proot','Android host kernel'],mentions:['ss','scripts/preflight.sh','scripts/diagnose.sh']},
+'gateway-connection-refused':{about:['local gateway troubleshooting','network transport'],mentions:['FreeLLMAPI','POST /v1/messages','GET /v1/models']},
+'gateway-http-errors':{about:['gateway HTTP status mapping','Messages API verification'],mentions:['HTTP 400','HTTP 401','HTTP 404','HTTP 429','HTTP 502']},
+'gateway-timeout':{about:['gateway request timeouts','transport failures'],mentions:['curl','GATEWAY_MESSAGE_TIMEOUT']},
+'github-cli-auth':{about:['GitHub CLI authentication','repository permissions'],mentions:['gh auth status','viewerPermission','GitHub CLI']},
+'model-available-inference-fails':{about:['model catalogue','Messages API inference'],mentions:['available=true','/v1/models','/v1/messages']},
+'credential-set-unset-check':{about:['credential handling','environment variable presence checks'],mentions:['ANTHROPIC_BASE_URL','ANTHROPIC_AUTH_TOKEN','ANTHROPIC_MODEL','SET/UNSET']}
 };
 export const buildTechArticleSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'TechArticle',headline:seoPages[k].title,description:seoPages[k].description,mainEntityOfPage:abs(seoPages[k].canonicalPath),...(articleTopics[k]?{dateModified:'2026-12-02'}:{}),author:{'@type':'Person',name:'Syed Ali Hasan Moosavi'},...(articleTopics[k]?.about?{about:articleTopics[k]!.about.map(name=>({'@type':'Thing',name}))}:{}),...(articleTopics[k]?.mentions?{mentions:articleTopics[k]!.mentions.map(name=>({'@type':'Thing',name}))}:{})});
 export const buildCollectionPageSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'CollectionPage','@id':abs(seoPages[k].canonicalPath+'#collection'),name:seoPages[k].title,description:seoPages[k].description,url:abs(seoPages[k].canonicalPath),isPartOf:{'@id':abs('/#website')}});

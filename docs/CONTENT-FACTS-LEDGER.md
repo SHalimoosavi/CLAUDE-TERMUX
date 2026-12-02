@@ -244,6 +244,6 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 - Sources: skills/claude-code-termux/SKILL.md; all eight files under skills/claude-code-termux/references/; docs/validation-results.md.
 
 ### Git-history dates for article metadata
-- Security source history: docs/security.md last changed 1 December 2026; SECURITY.md last changed 28 November 2026; CLAUDE.md is part of the 1 December 2026 source update. Use 2026-12-01 for security article dateModified.
+- Security source history: docs/security.md last changed 1 December 2026; SECURITY.md last changed 28 November 2026; CLAUDE.md last changed 30 November 2026. Use 2026-12-01 for security article dateModified because docs/security.md is the latest security source.
 - Skill source history: skills/claude-code-termux/SKILL.md last changed 30 November 2026. Use 2026-11-30 for skill article dateModified.
 - No website page may claim an independently audited or certified security posture.

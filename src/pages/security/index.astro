@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
+const verifiedCommit = '2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
+const verifiedDate = '1 December 2026';
+---
+<BaseLayout pageKey="security">
+  <article class="reference-page">
+    <p class="direct-answer">This page explains the repository’s documented precautions for credentials, provider data, local gateway exposure and Claude Code project instructions. It is guidance, not a security certification or guarantee. The effective gateway bind address remains UNVERIFIED, FreeLLMAPI dependencies are NOT audited, and pattern-based deny rules are not a security boundary.</p>
+    <p class="eyebrow">Technical article · Security and privacy</p>
+    <h1>Security and privacy guidance for Termux</h1>
+    <p class="lede">Read the trust boundary for each component. The project does not operate upstream services and cannot guarantee their security, availability, compatibility, quotas or data-handling practices.</p>
+
+    <section class="panel">
+      <h2>Credential handling</h2>
+      <p>Treat the unified gateway API token, provider API keys, GitHub authentication credentials, passwords, private keys and any credential embedded in a URL or configuration value as secrets. Never commit them, include them in screenshots or transcripts, paste them into chat, or put them in command-line arguments.</p>
+      <p>The documented persistent configuration keeps the unified client key in a private file outside the repository: <code>$HOME/.config/claude-code-termux/gateway.env</code> in the Kali/Linux home. The reference uses hidden input, creates the file with mode <code>600</code>, and reports variable presence only as <strong>SET</strong> or <strong>UNSET</strong>. Provider credentials are separate and are entered in the FreeLLMAPI dashboard.</p>
+      <p>Never print secret values, dump the environment, display credential files or request headers. Inspect staged changes before committing. If a credential may have been exposed, revoke or rotate it at the issuing service first; deleting a local file does not invalidate a leaked credential.</p>
+      <p><strong>Safe presence check:</strong> report only whether a variable is set. Do not replace this with a command that prints the value.</p>
+      <pre><code>[ -n "${ANTHROPIC_AUTH_TOKEN:-}" ] && echo SET || echo UNSET</code></pre>
+    </section>
+
+    <section class="panel">
+      <h2>Provider privacy and data routing</h2>
+      <blockquote>Whatever provider the gateway routes to receives the prompts and the code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.</blockquote>
+      <p>FreeLLMAPI is a separate third-party npm project, not included in this repository. Its pinned revision was reviewed here by reading source only; this project has <strong>NOT audited its dependencies</strong>. Review the upstream source, package manifests, lockfile, dependencies and install scripts yourself before installing.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Claude Code project instructions and deny-rule limits</h2>
+      <p>The repository’s <code>CLAUDE.md</code> supplies project instructions when Claude Code starts in the repository. These instructions guide model behavior; they are not enforced policy. The committed project deny rules are additional controls, not a complete security boundary.</p>
+      <p>The current rules do not comprehensively cover alternate ways to inspect or transform process and file data. The reviewer's examples are useful reminders of the limits, not proof that each form was tested against this repository's current configuration:</p>
+      <ul>
+        <li><code>tail</code>, <code>sed</code> and <code>awk</code> can read or transform file contents.</li>
+        <li><code>python -c</code> can read files or inspect the process environment.</li>
+        <li><code>base64</code> can encode data obtained through another command or file read.</li>
+        <li><code>export -p</code> and <code>declare -p</code> can display shell variable state.</li>
+        <li>Reading <code>/proc/self/environ</code> can expose the current process environment where the platform permits it.</li>
+      </ul>
+      <p>Any command the agent runs executes with the permissions of that process and can read its process environment, subject to operating-system and sandbox restrictions. A pattern-based Bash deny rule matches command text, not every possible way of invoking the same program; wrappers, alternate executable paths, shell constructs and other tools can change what is matched.</p>
+      <p>Use Claude Code’s default permission prompts. Never approve a command you do not understand. Use a dedicated gateway key that can be rotated independently. Do not rely on deny rules or <code>CLAUDE.md</code> alone to protect credentials.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Gateway exposure and local network checks</h2>
+      <p>A local gateway should be bound only to the loopback interface when remote access is not required. The upstream setup reference documents bind defaults and a loopback-only configuration, but the effective listener/bind address on the owner’s device remains <strong>UNVERIFIED</strong>. A client URL such as <code>127.0.0.1</code> does not prove the server’s effective bind address.</p>
+      <p>Do not expose a gateway dashboard or API to a public network without understanding its authentication, access controls, transport security and threat model. A successful HTTP response does not prove that an authenticated model request works.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Report a vulnerability privately</h2>
+      <p>Please do not publish credentials, access tokens, private keys, personal data or an exploitable vulnerability in a public issue.</p>
+      <ol>
+        <li>Use GitHub’s <strong>Security</strong> tab and private vulnerability reporting if it is enabled for this repository.</li>
+        <li>If private reporting is unavailable, contact the repository owner through the contact options on the owner’s GitHub profile and request a private reporting channel before sharing technical details.</li>
+      </ol>
+      <p>If a private channel is available, include a concise description and potential impact, the affected file/script/workflow/procedure, reproduction steps that do not expose real credentials or private data, and a suggested mitigation if known. Do not test systems or accounts you do not own or have permission to assess.</p>
+      <p><a href="https://github.com/SHalimoosavi/Claude-Code-Termux/security">Open the software repository Security tab</a> · <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/SECURITY.md">Read SECURITY.md</a></p>
+    </section>
+
+    <aside class="honest-limits" aria-labelledby="honest-limits-title">
+      <h2 id="honest-limits-title">Honest limits</h2>
+      <ul>
+        <li><strong>UNVERIFIED:</strong> the effective FreeLLMAPI listener/bind address on the owner’s device.</li>
+        <li><strong>NOT AUDITED:</strong> FreeLLMAPI dependencies; the pinned upstream revision was reviewed by reading source only.</li>
+        <li>Pattern-based deny rules are useful friction, not a security boundary.</li>
+        <li>Commands run by an agent can read their process environment, subject to operating-system and sandbox restrictions.</li>
+        <li>Provider privacy, retention, training, availability and quotas are outside this project’s ability to verify.</li>
+        <li>This page describes guidance; it does not claim the project is secure, audited or certified.</li>
+      </ul>
+    </aside>
+
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/SECURITY.md">SECURITY.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/security.md">docs/security.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/CLAUDE.md">CLAUDE.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/.claude/settings.json">.claude/settings.json</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/persistent-configuration.md">persistent-configuration.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/freellmapi-setup.md">freellmapi-setup.md</a>.
+    </p>
+    <nav class="page-links" aria-label="Related pages">
+      <a href={sitePath('/install/')}>Installation guide</a>
+      <a href={sitePath('/verify/')}>Verification guide</a>
+      <a href={sitePath('/skill/')}>Claude Code skill</a>
+      <a href={sitePath('/faq/')}>FAQ</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .reference-page { max-width: 68rem; margin: 0 auto; }
+  .reference-page h1 { max-width: 24ch; margin: .35rem 0 1rem; font-size: clamp(2.2rem,5vw,3.6rem); line-height: 1.05; letter-spacing: -.045em; }
+  .lede { max-width: 72ch; color: var(--muted); }
+  .panel,.honest-limits { margin: 1.5rem 0; padding: clamp(1rem,2.8vw,1.6rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+  .panel h2,.honest-limits h2 { margin-top: 0; font-size: 1.4rem; }
+  .panel p,.panel li,.honest-limits li { line-height: 1.7; overflow-wrap: anywhere; }
+  .panel pre { max-width: 100%; overflow-x: auto; padding: 1rem; border-radius: .7rem; background: var(--code-bg); }
+  .panel code { overflow-wrap: anywhere; }
+  .honest-limits { border-color: var(--warning-border, var(--border)); background: var(--surface); }
+  .honest-limits strong { font-weight: 800; }
+  .source-list { line-height: 1.9; overflow-wrap: anywhere; }
+  .verification-stamp { margin-top: 2rem; color: var(--muted); font-size: .88rem; }
+</style>

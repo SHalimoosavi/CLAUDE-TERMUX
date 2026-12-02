@@ -36,11 +36,11 @@ steps:[
 verify:{text:'Run the repository preflight from the software repository root in the environment you intend to use. Confirm that it names the expected environment and reports the command paths or missing-command WARN entries.',commands:[{id:'cnf-preflight-termux',label:'Run local preflight in Termux',environment:'TERMUX',code:'bash scripts/preflight.sh'},{id:'cnf-preflight-kali',label:'Run local preflight in Kali',environment:'KALI LINUX',code:'bash scripts/preflight.sh'}],meaning:'A listed command path confirms the shell can resolve that executable in this environment. A missing optional command is WARN in preflight, not proof that another userspace is broken. PASS applies only to the individual check; it does not prove the whole workflow is installed.'},
 related:['nodejs-lts-conflict','nethunter-command-not-found','tmp-permission-denied'],
 faq:[
-{question:'Does command not found mean the package is missing?',answer:'Not necessarily. The executable may exist outside the active PATH or in the other userspace. Check command -v and the documented Kali path before reinstalling.'},
+{question:'Does command not found mean the package is missing?',answer:'Not necessarily. The executable may exist outside the active PATH or in the other userspace. Check the executable lookup and the documented Kali path before reinstalling.'},
 {question:'Should I add ~/.local/bin to PATH in Termux?',answer:'The repository records this path for an owner-observed Kali setup. It does not say that the same path exists in Termux. Inspect the actual environment first.'},
 {question:'Is native Claude Code in Termux supported?',answer:'Native Claude Code in Termux remains UNVERIFIED and is not recommended by this project. The owner-reported CLI path is Kali NetHunter proot.'}
 ],
-documentedIn:[source(t,'Troubleshooting table — gh, claude, node, or npm is not found'),source(kali,'Tool versions are environment-specific'),source('scripts/preflight.sh','Command availability')],
+documentedIn:[source(t,'Troubleshooting table — gh, claude, node, or npm is not found'),source(kali,'Tool versions are environment-specific'),source('skills/claude-code-termux/references/claude-code-setup.md','Install Claude Code; Termux platform status'),source('skills/claude-code-termux/references/github-cli-setup.md','Install and verify'),source('scripts/preflight.sh','Command availability')],
 limits:'The ~/.local/bin location is owner-observed Kali evidence, not a universal install path. Native Claude Code in Termux remains UNVERIFIED and is not recommended.',statusBadges:['UNVERIFIED']
 },
 'nodejs-lts-conflict':{

@@ -4,14 +4,13 @@ import { sitePath } from '../../config/site.mjs';
 ---
 <BaseLayout pageKey="developer">
   <section class="developer-hero" aria-label="Developer introduction">
+    <img class="developer-portrait" src={sitePath('/syed-ali-hasan-moosavi-720.webp')} alt="Portrait of Syed Ali Hasan Moosavi, founder of SAYANJALI NEXUS PRIVATE LIMITED" width="738" height="720" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 699px) 70vw, 320px" />
     <div class="developer-intro">
       <p class="eyebrow">Founder · AI systems builder · Open-source engineer</p>
       <h1>I build useful software for the conditions people actually have.</h1>
       <p class="lede">Syed Ali Hasan Moosavi is an AI systems builder and Founder &amp; Managing Director of SAYANJALI NEXUS PRIVATE LIMITED in Hyderabad, Telangana, India. He works across local LLM infrastructure, software-engineering agents, business intelligence, blockchain research, OSINT tooling, mobile and edge experiments, and developer infrastructure, with a focus on useful, inspectable software.</p>
     </div>
-    <img class="developer-portrait" src={sitePath('/syed-ali-hasan-moosavi.jpg')} alt="Portrait of Syed Ali Hasan Moosavi, founder of SAYANJALI NEXUS PRIVATE LIMITED" width="492" height="480" loading="eager" fetchpriority="high" />
   </section>
-  <img class="profile-art" src={sitePath('/og/developer.svg')} alt="Abstract geometric technology artwork in emerald, silver and gold" width="1200" height="630" />
   <p class="actions">
     <a class="button primary" href="https://github.com/SHalimoosavi">Explore my GitHub</a>
     <a class="button" href="https://shalimoosavi.github.io/moosavi/">Primary portfolio</a>
@@ -139,16 +138,22 @@ import { sitePath } from '../../config/site.mjs';
     </ul>
   </section>
 
+  <img class="profile-art" src={sitePath('/og/developer.svg')} alt="Abstract geometric technology artwork in emerald, silver and gold" width="1200" height="630" />
+
 </BaseLayout>
 
 <style>
-  .developer-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 15rem); align-items: center; gap: clamp(1.25rem, 4vw, 2.5rem); margin-block: 1.25rem 1.5rem; }
-  .developer-intro { min-width: 0; }
+  .developer-hero { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; gap: clamp(1.25rem, 4vw, 2.5rem); margin-block: 1.25rem 1.5rem; }
+  .developer-intro { grid-column: 1; grid-row: 1; min-width: 0; }
   .developer-intro h1 { margin-block: .35rem 1rem; }
   .developer-intro .lede { margin-bottom: 0; }
-  .developer-portrait { display: block; width: min(100%, 15rem); aspect-ratio: 492 / 480; object-fit: cover; object-position: center center; justify-self: end; border: 3px solid var(--emerald, #008000); outline: 1px solid var(--silver, #c0c0c0); outline-offset: 3px; border-radius: 1.25rem; }
-  .profile-art { display: block; width: 100%; max-height: 22rem; object-fit: cover; border: 1px solid var(--border); border-radius: .9rem; margin: 1rem 0 1.5rem; }
-  @media (max-width: 36rem) { .developer-hero { grid-template-columns: minmax(0, 1fr); } .developer-portrait { width: min(100%, 15rem); justify-self: start; } }
+  .developer-portrait { display: block; grid-column: 2; grid-row: 1; width: min(100%, 20rem); height: auto; aspect-ratio: 1 / 1; flex: none; align-self: start; object-fit: cover; object-position: center 30%; justify-self: end; border: 2px solid var(--emerald, #008000); outline: 1px solid var(--silver, #c0c0c0); outline-offset: 2px; border-radius: 1rem; }
+  .profile-art { display: block; width: 100%; height: 9rem; max-height: 9rem; object-fit: cover; border: 1px solid var(--border); border-radius: .9rem; margin: 3rem 0 1.5rem; }
+  @media (max-width: 699px) {
+    .developer-hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .developer-portrait { grid-column: 1; grid-row: 1; width: min(70vw, 17.5rem); max-width: 100%; justify-self: center; }
+    .developer-intro { grid-column: 1; grid-row: 2; }
+  }
   .profile-section { margin-block: 3rem; }
   .profile-section > h2 { margin: .2rem 0 1rem; }
   .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }

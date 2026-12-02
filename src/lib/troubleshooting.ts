@@ -56,7 +56,7 @@ steps:[
 ]},
 {text:'If either nodejs or nodejs-lts is already installed and working, keep it unless you have a specific reason to switch. Do not run the alternate package install as a routine update.',commands:[]},
 {text:'Only if neither Node.js package is installed, use the documented reference package. Install npm only if it is absent. Review the package manager proposal and cancel if it would replace a runtime you intend to keep.',commands:[
-{id:'nlt-install',label:'Install the reference package only when neither is installed',environment:'TERMUX',code:'pkg install nodejs-lts'},
+{id:'nlt-install',label:'Install the reference package only when neither is installed',environment:'TERMUX',code:'pkg update\npkg install nodejs-lts'},
 {id:'nlt-npm',label:'Install npm only when it is not installed',environment:'TERMUX',code:'pkg install npm'}
 ]}
 ],

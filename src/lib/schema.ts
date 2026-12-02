@@ -6,12 +6,12 @@ export const buildPersonSchema=()=>({'@context':'https://schema.org','@type':'Pe
 export const buildProfilePageSchema=()=>({'@context':'https://schema.org','@type':'ProfilePage','@id':abs('/developer/#profile'),'url':abs('/developer/'),'name':seoPages.developer.title,description:seoPages.developer.description,mainEntity:{'@id':abs('/developer/#person')},isPartOf:{'@id':abs('/#website')}});
 export const buildBreadcrumbSchema=(items:readonly Breadcrumb[])=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.label,item:abs(x.path)}))});
 const articleTopics:Partial<Record<PageKey,{about:string[];mentions:string[]}>>={
-commandNotFound:{about:['shell PATH','Termux','Kali NetHunter Rootless'],mentions:['node','npm','claude','gh']},
-nodejsLtsConflict:{about:['Termux package management','Node.js'],mentions:['nodejs','nodejs-lts','npm']},
-tmpPermissionDenied:{about:['Termux filesystem','temporary directories'],mentions:['/tmp','$TMPDIR','$PREFIX/tmp']},
-etcOsReleaseMissing:{about:['Termux filesystem','environment detection'],mentions:['/etc/os-release','scripts/preflight.sh']},
-nethunterCommandNotFound:{about:['Kali NetHunter Rootless','Termux launchers'],mentions:['nh','nethunter','proot']},
-ssPermissionDeniedKali:{about:['Kali NetHunter proot','Android host kernel'],mentions:['ss','scripts/preflight.sh','scripts/diagnose.sh']}
+'command-not-found':{about:['shell PATH','Termux','Kali NetHunter Rootless'],mentions:['node','npm','claude','gh']},
+'nodejs-lts-conflict':{about:['Termux package management','Node.js'],mentions:['nodejs','nodejs-lts','npm']},
+'tmp-permission-denied':{about:['Termux filesystem','temporary directories'],mentions:['/tmp','$TMPDIR','$PREFIX/tmp']},
+'etc-os-release-missing':{about:['Termux filesystem','environment detection'],mentions:['/etc/os-release','scripts/preflight.sh']},
+'nethunter-command-not-found':{about:['Kali NetHunter Rootless','Termux launchers'],mentions:['nh','nethunter','proot']},
+'ss-permission-denied-kali':{about:['Kali NetHunter proot','Android host kernel'],mentions:['ss','scripts/preflight.sh','scripts/diagnose.sh']}
 };
 export const buildTechArticleSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'TechArticle',headline:seoPages[k].title,description:seoPages[k].description,mainEntityOfPage:abs(seoPages[k].canonicalPath),...(articleTopics[k]?{dateModified:'2026-12-02'}:{}),author:{'@type':'Person',name:'Syed Ali Hasan Moosavi'},...(articleTopics[k]?.about?{about:articleTopics[k]!.about.map(name=>({'@type':'Thing',name}))}:{}),...(articleTopics[k]?.mentions?{mentions:articleTopics[k]!.mentions.map(name=>({'@type':'Thing',name}))}:{})});
 export const buildCollectionPageSchema=(k:PageKey)=>({'@context':'https://schema.org','@type':'CollectionPage','@id':abs(seoPages[k].canonicalPath+'#collection'),name:seoPages[k].title,description:seoPages[k].description,url:abs(seoPages[k].canonicalPath),isPartOf:{'@id':abs('/#website')}});

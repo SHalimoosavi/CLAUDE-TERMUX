@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyCode from './CopyCode.astro';
 import { sitePath } from '../config/site.mjs';
-import type { TroubleshootingArticle } from '../lib/troubleshooting';
+import { troubleshootingArticles, type TroubleshootingArticle } from '../lib/troubleshooting';
 const { article } = Astro.props as { article: TroubleshootingArticle };
 const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
 ---
@@ -57,11 +57,12 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
     <section class="article-panel" aria-labelledby="still-fails-title">
       <h2 id="still-fails-title">If it still fails</h2>
       <p>Keep the original error context, check the active environment again, and avoid deleting configuration or reinstalling packages as a first response. Do not share credentials or unreviewed diagnostic output.</p>
+      <h3>Related fixes</h3>
       <ul class="next-links">
         <li><a href={sitePath('/troubleshooting/')}>Return to the troubleshooting hub</a></li>
         <li><a href={sitePath('/architecture/')}>Review the architecture and environment boundaries</a></li>
         {article.related.map((slug) => (
-          <li><a href={sitePath('/troubleshooting/' + slug + '/')}>Related: {slug.replaceAll('-', ' ')}</a></li>
+          <li><a href={sitePath('/troubleshooting/' + slug + '/')}>{troubleshootingArticles[slug]?.title ?? slug.replaceAll('-', ' ')}</a></li>
         ))}
         <li><a href={issueUrl}>Report a reproducible issue on GitHub</a></li>
       </ul>
@@ -93,7 +94,7 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
       <a href={sitePath('/verify/')}>Verify</a>
       <a href={sitePath('/install/')}>Install</a>
       <a href={sitePath('/architecture/')}>Architecture</a>
-      {article.related.map((slug) => <a href={sitePath('/troubleshooting/' + slug + '/')}>{slug.replaceAll('-', ' ')}</a>)}
+      {article.related.map((slug) => <a href={sitePath('/troubleshooting/' + slug + '/')}>{troubleshootingArticles[slug]?.title ?? slug.replaceAll('-', ' ')}</a>)}
     </nav>
   </article>
 </BaseLayout>

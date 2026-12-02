@@ -248,6 +248,34 @@ import { sitePath } from '../config/site.mjs';
         </div>
       </div>
     </section>
+    <section class="home-section security-section" aria-labelledby="security-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Boundaries are part of the design</p>
+        <h2 id="security-title">Security and honesty</h2>
+        <p>Make the trust boundaries visible. The toolkit favors safe inspection and clear unknowns over assumptions.</p>
+      </div>
+      <div class="security-grid">
+        <article class="security-card" data-reveal style="--reveal-delay:0ms">
+          <span class="security-index">01</span>
+          <h3>Separate userspaces</h3>
+          <p>Termux and optional Kali proot have separate homes, package installations and credential state. Kali shares the Android host kernel.</p>
+        </article>
+        <article class="security-card" data-reveal style="--reveal-delay:90ms">
+          <span class="security-index">02</span>
+          <h3>No bundled gateway or credentials</h3>
+          <p>FreeLLMAPI is a separate upstream project that users install and configure themselves. The toolkit does not ship a provider service or bundled credentials.</p>
+        </article>
+        <article class="security-card" data-reveal style="--reveal-delay:180ms">
+          <span class="security-index">03</span>
+          <h3>UNTESTED stays UNTESTED</h3>
+          <p>Native Claude Code in Termux remains UNVERIFIED. The effective gateway bind address remains UNTESTED. Missing evidence is not presented as a pass.</p>
+        </article>
+      </div>
+      <div class="security-link-row">
+        <p>Credential checks report SET / UNSET only. Review the documented limits before connecting a provider.</p>
+        <a class="inline-arrow" href={sitePath('/verify/')}>Read verification and security boundaries <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -401,6 +429,16 @@ import { sitePath } from '../config/site.mjs';
   .install-preview-code .command-heading button { min-height:44px; color:#e5eee5; }
   .install-preview-code .command-sample code { color:#e5eee5; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.8rem; }
   @media(max-width:800px) { .install-preview-card { grid-template-columns:minmax(0,1fr); } }
+
+
+  .security-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .security-card { position:relative; min-width:0; padding:1.4rem; border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .security-index { display:inline-block; margin-bottom:1.2rem; color:var(--gold); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.75rem; font-weight:800; letter-spacing:.1em; }
+  .security-card h3 { margin:0 0 .6rem; font-size:1.05rem; }
+  .security-card p { margin:0; color:var(--muted); font-size:.9rem; line-height:1.65; }
+  .security-link-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; margin-top:1rem; padding:1rem 1.2rem; border-left:3px solid var(--gold); background:rgba(255,215,0,.04); }
+  .security-link-row p { margin:0; color:var(--muted); font-size:.86rem; }
+  @media(max-width:800px) { .security-grid { grid-template-columns:minmax(0,1fr); }.security-card { display:grid; grid-template-columns:2.4rem minmax(0,1fr); column-gap:.8rem; }.security-index { grid-row:span 2; margin:0; padding-top:.1rem; }.security-card h3 { align-self:end; }.security-card p { align-self:start; } }
 
 </style>
 

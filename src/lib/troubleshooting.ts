@@ -60,7 +60,7 @@ steps:[
 {id:'nlt-npm',label:'Install npm only when it is not installed',environment:'TERMUX',code:'pkg install npm'}
 ]}
 ],
-verify:{text:'Repeat the installed-package check and version check. Confirm one of the mutually exclusive Node.js packages is installed and that the version command resolves. Compare FreeLLMAPI's pinned engine range in its setup reference if you are preparing that separate project.',commands:[
+verify:{text:'Repeat the installed-package check and version check. Confirm one of the mutually exclusive Node.js packages is installed and that the version command resolves. Compare FreeLLMAPI’s pinned engine range in its setup reference if you are preparing that separate project.',commands:[
 {id:'nlt-verify-packages',label:'Verify package selection',environment:'TERMUX',code:"pkg list-installed | grep -E '^(nodejs|nodejs-lts|npm)/'"},
 {id:'nlt-verify-version',label:'Verify Node.js and npm',environment:'TERMUX',code:'node --version\nnpm --version'}
 ],meaning:'The expected package listing and successful version commands confirm the local package selection. A missing optional tool in preflight is WARN. This check does not establish compatibility for every Node.js release; the project explicitly marks Node.js 26 as NOT TESTED.'},
@@ -83,10 +83,10 @@ steps:[
 {text:'Inspect the temporary-directory variable and test whether the provided locations exist and are writable.',commands:[
 {id:'tmp-check',label:'Check Termux temporary directories',environment:'TERMUX',code:'printf \'TMPDIR=%s\\n\' "$TMPDIR"\ntest -d "$TMPDIR" && test -w "$TMPDIR"\ntest -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"'}
 ]},
-{text:'Where the affected application supports a configurable temporary directory, configure it to use $TMPDIR or $PREFIX/tmp. Consult that application's own documentation for its setting; this repository does not prescribe a universal application-specific flag.',commands:[]},
+{text:'Where the affected application supports a configurable temporary directory, configure it to use $TMPDIR or $PREFIX/tmp. Consult that application’s own documentation for its setting; this repository does not prescribe a universal application-specific flag.',commands:[]},
 {text:'Do not create, chmod or otherwise modify Android system directories to make /tmp writable.',commands:[]}
 ],
-verify:{text:'Repeat the directory checks in Termux. A successful directory-and-write test confirms the selected Termux temporary location is usable by the current user. Then verify the affected application using its own documented workflow.',commands:[{id:'tmp-verify',label:'Verify Termux temporary directory access',environment:'TERMUX',code:'test -d "$TMPDIR" && test -w "$TMPDIR"\ntest -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"'}],meaning:'The test commands return success only when the checked directory exists and is writable. A failed check means that particular location did not pass; it does not justify changing Android system directories. Use /verify/ for the project's own environment checks.'},
+verify:{text:'Repeat the directory checks in Termux. A successful directory-and-write test confirms the selected Termux temporary location is usable by the current user. Then verify the affected application using its own documented workflow.',commands:[{id:'tmp-verify',label:'Verify Termux temporary directory access',environment:'TERMUX',code:'test -d "$TMPDIR" && test -w "$TMPDIR"\ntest -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"'}],meaning:'The test commands return success only when the checked directory exists and is writable. A failed check means that particular location did not pass; it does not justify changing Android system directories. Use /verify/ for the project’s own environment checks.'},
 related:['etc-os-release-missing','ss-permission-denied-kali','nodejs-lts-conflict'],
 faq:[
 {question:'Is /tmp broken on every Android or Termux installation?',answer:'The repository records an owner-observed Termux permission restriction. It does not claim that every device or every application has identical behavior.'},

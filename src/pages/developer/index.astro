@@ -4,7 +4,7 @@ import { sitePath } from '../../config/site.mjs';
 ---
 <BaseLayout pageKey="developer">
   <section class="developer-hero" aria-label="Developer introduction">
-    <img class="developer-portrait" src={sitePath('/syed-ali-hasan-moosavi-720.webp')} alt="Portrait of Syed Ali Hasan Moosavi, founder of SAYANJALI NEXUS PRIVATE LIMITED" width="738" height="720" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 699px) 70vw, 320px" />
+    <img class="developer-portrait" src={sitePath('/syed-ali-hasan-moosavi-720.webp')} alt="Portrait of Syed Ali Hasan Moosavi, founder of SAYANJALI NEXUS PRIVATE LIMITED" width="738" height="720" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 699px) 100vw, 360px" />
     <div class="developer-intro">
       <p class="eyebrow">Founder · AI systems builder · Open-source engineer</p>
       <h1>I build useful software for the conditions people actually have.</h1>
@@ -143,15 +143,15 @@ import { sitePath } from '../../config/site.mjs';
 </BaseLayout>
 
 <style>
-  .developer-hero { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; gap: clamp(1.25rem, 4vw, 2.5rem); margin-block: 1.25rem 1.5rem; }
+  .developer-hero { display: grid; grid-template-columns: minmax(0, 1fr) 22.5rem; align-items: start; gap: clamp(1.25rem, 4vw, 2.5rem); margin-block: 1.25rem 1.5rem; }
   .developer-intro { grid-column: 1; grid-row: 1; min-width: 0; }
   .developer-intro h1 { margin-block: .35rem 1rem; }
   .developer-intro .lede { margin-bottom: 0; }
-  .developer-portrait { display: block; grid-column: 2; grid-row: 1; width: min(100%, 20rem); height: auto; aspect-ratio: 1 / 1; flex: none; align-self: start; object-fit: cover; object-position: center 30%; justify-self: end; border: 2px solid var(--emerald, #008000); outline: 1px solid var(--silver, #c0c0c0); outline-offset: 2px; border-radius: 1rem; }
+  .developer-portrait { display: block; grid-column: 2; grid-row: 1; width: min(100%, 22.5rem); height: auto; aspect-ratio: 1 / 1; flex: none; align-self: start; object-fit: cover; object-position: center 30%; justify-self: end; border: 2px solid var(--emerald, #008000); outline: 1px solid var(--silver, #c0c0c0); outline-offset: 2px; border-radius: 1rem; }
   .profile-art { display: block; width: 100%; height: 9rem; max-height: 9rem; object-fit: cover; border: 1px solid var(--border); border-radius: .9rem; margin: 3rem 0 1.5rem; }
   @media (max-width: 699px) {
     .developer-hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-    .developer-portrait { grid-column: 1; grid-row: 1; width: min(70vw, 17.5rem); max-width: 100%; justify-self: center; }
+    .developer-portrait { grid-column: 1; grid-row: 1; width: min(100vw, 420px); max-width: none; margin-inline: calc(50% - min(50vw, 210px)); justify-self: center; }
     .developer-intro { grid-column: 1; grid-row: 2; }
   }
   .profile-section { margin-block: 3rem; }

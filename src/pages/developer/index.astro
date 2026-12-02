@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sitePath } from '../../config/site.mjs';
+
+const portrait480 = sitePath('/assets/developer-portrait-480.webp');
+const portrait738 = sitePath('/assets/developer-portrait-738.webp');
 ---
 <BaseLayout pageKey="developer">
   <section class="developer-hero" aria-label="Developer introduction">
-    <img class="developer-portrait" src={sitePath('/syed-ali-hasan-moosavi-720.webp')} alt="Portrait of Syed Ali Hasan Moosavi, founder of SAYANJALI NEXUS PRIVATE LIMITED" width="738" height="720" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 699px) 100vw, 360px" />
+    <img class="developer-portrait" src={portrait738} srcset={`${portrait480} 480w, ${portrait738} 738w`} alt="Portrait of Syed Ali Hasan Moosavi, founder of SAYANJALI NEXUS PRIVATE LIMITED" width="738" height="720" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 699px) min(100vw, 420px), 360px" />
     <div class="developer-intro">
       <p class="eyebrow">Founder · AI systems builder · Open-source engineer</p>
       <h1>I build useful software for the conditions people actually have.</h1>

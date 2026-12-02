@@ -19,6 +19,17 @@ try{
       if(result.overflow)errors.push(route+' '+scheme+': horizontal page overflow '+result.scrollWidth+'px at '+result.innerWidth+'px');
     }
   }
+  for(const width of [360,412,768,1024,1440]){
+    await page.setViewport({width,height:1000});
+    for(const scheme of ['dark','light']){
+      await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:scheme}]);
+      const response=await page.goto(origin+base+'/',{waitUntil:'load',timeout:15000});
+      if(!response||!response.ok())errors.push('home '+width+'px '+scheme+': HTTP '+(response?.status()??'no response'));
+      const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>window.innerWidth,scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth,h1:document.querySelectorAll('h1').length}));
+      if(result.h1!==1)errors.push('home '+width+'px '+scheme+': expected one H1, found '+result.h1);
+      if(result.overflow)errors.push('home '+width+'px '+scheme+': horizontal overflow '+result.scrollWidth+'px at '+result.innerWidth+'px');
+    }
+  }
   for(const route of ['/install/','/verify/']){
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
     await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});
@@ -42,6 +53,26 @@ try{
   const fallback=await noJs.evaluate(()=>({blocks:document.querySelectorAll('.command-sample pre code').length,visibleButtons:[...document.querySelectorAll('[data-copy-button]')].filter(x=>!x.hidden).length}));
   if(fallback.blocks===0)errors.push('no-JS fallback: command text missing');
   if(fallback.visibleButtons!==0)errors.push('no-JS fallback: copy button shown without JavaScript');
+  await noJs.goto(origin+base+'/',{waitUntil:'load',timeout:15000});
+  const homeFallback=await noJs.evaluate(()=>({
+    h1:document.querySelectorAll('h1').length,
+    sections:document.querySelectorAll('.home-section').length,
+    hidden: [...document.querySelectorAll('[data-reveal]')].some(node=>getComputedStyle(node).opacity==='0'),
+    motionClass:document.documentElement.classList.contains('motion-ready')
+  }));
+  if(homeFallback.h1!==1||homeFallback.sections<7)errors.push('no-JS home fallback: headline or homepage sections missing');
+  if(homeFallback.hidden||homeFallback.motionClass)errors.push('no-JS home fallback: content hidden behind reveal state');
+  const reduced=await browser.newPage();
+  await reduced.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'},{name:'prefers-reduced-motion',value:'reduce'}]);
+  await reduced.goto(origin+base+'/',{waitUntil:'load',timeout:15000});
+  const reducedState=await reduced.evaluate(()=>({
+    hero:getComputedStyle(document.querySelector('.hero-grid')).animationName,
+    terminal:getComputedStyle(document.querySelector('.terminal-command')).animationName,
+    architecture:getComputedStyle(document.querySelector('.architecture-pulse')).animationName,
+    revealOpacity:getComputedStyle(document.querySelector('.capability-card')).opacity
+  }));
+  if(reducedState.hero!=='none'||reducedState.terminal!=='none'||reducedState.architecture!=='none'||reducedState.revealOpacity!=='1')errors.push('reduced-motion home audit failed: '+JSON.stringify(reducedState));
+  await reduced.close();
   if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-  else console.log('Browser audit passed: '+pages.length+' pages × dark/light at 320px; copy buttons verified; no-JS command text selectable.');
+  else console.log('Browser audit passed: '+pages.length+' pages × dark/light at 320px; home also checked at 360/412/768/1024/1440px in both themes; reduced-motion and no-JS checks passed; copy buttons verified.');
 }finally{await browser.close();}

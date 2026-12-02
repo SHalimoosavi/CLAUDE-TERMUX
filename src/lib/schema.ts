@@ -10,6 +10,13 @@ export const buildCollectionPageSchema=(k:PageKey)=>({'@context':'https://schema
 export const buildShowcaseItemListSchema=()=>({'@context':'https://schema.org','@type':'ItemList','@id':abs('/showcase/#projects'),name:'Selected public software projects',itemListOrder:'https://schema.org/ItemListOrderAscending',numberOfItems:showcaseProjects.length,itemListElement:showcaseProjects.map((project,index)=>({'@type':'ListItem',position:index+1,item:{'@type':'SoftwareSourceCode',name:project.name,description:project.problem,codeRepository:project.sourceLinks?.map((source)=>source.url)??project.repository,...(project.programmingLanguages?.length?{programmingLanguage:project.programmingLanguages}:{})}}))});
 
 const faqContent:Partial<Record<PageKey,{question:string;answer:string}[]>>={
+home:[
+{question:'What is CLAUDE CODE TERMUX?',answer:'It is an open-source toolkit of documentation, read-only verification scripts and a reusable Claude Code skill for configuring and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. FreeLLMAPI is a separate upstream gateway, not bundled.'},
+{question:'Is it an official Anthropic product?',answer:'No. It is an independent community project and is not affiliated with, endorsed by, or supported by Anthropic.'},
+{question:'Does the workflow require Kali?',answer:'No. Termux is the primary shell and Kali NetHunter Rootless is optional. The owner-reported Claude Code CLI path is Kali proot; native Claude Code in Termux remains UNVERIFIED and is not recommended.'},
+{question:'Is native Claude Code in Termux supported?',answer:'That path remains UNVERIFIED. It was not installed or tested in the recorded Termux environment, and this project does not recommend it.'},
+{question:'Is free inference guaranteed?',answer:'No. Provider availability, quotas, privacy, retention and compatibility are not guaranteed. A catalogue entry marked available does not guarantee successful inference.'}
+],
 developer:[
 {question:'What does Syed Ali Hasan Moosavi build?',answer:'I work on local LLM infrastructure, software-engineering agents, business intelligence, blockchain engineering research, OSINT tools, mobile and edge experiments, and developer infrastructure.'},
 {question:'What does open-source access mean in this work?',answer:'It means people can understand, run, inspect and adapt a system on the device and connection they already have—not simply that the software has no purchase price.'},

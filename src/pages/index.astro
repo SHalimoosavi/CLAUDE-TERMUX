@@ -1,4 +1,562 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';import {sitePath} from '../config/site.mjs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyCode from '../components/CopyCode.astro';
+import { sitePath } from '../config/site.mjs';
 ---
-<BaseLayout pageKey="home"><p class="eyebrow">Open-source Android developer toolkit</p><h1>Your Android. Your Terminal. Your AI Development Workflow.</h1><p class="lede">CLAUDE CODE TERMUX is an open-source toolkit for configuring, verifying and managing Claude Code workflows from Android using Termux, optional Kali NetHunter Rootless and a locally configured LLM gateway. It documents the workflow and its limits rather than promising universal compatibility.</p><p class="notice"><strong>Independent project:</strong> CLAUDE CODE TERMUX is not affiliated with, endorsed by, or supported by Anthropic.</p><div class="actions"><a class="button primary" href="https://github.com/SHalimoosavi/Claude-Code-Termux">Explore the source repository</a><a class="button" href={sitePath('/developer/')}>Meet the builder</a></div><section class="panel"><h2>Built around evidence, not assumptions</h2><p>Find a documented error, understand its likely cause, apply a safe and reversible fix, verify the result, and inspect the relevant source code. Compatibility that has not been demonstrated is labelled <strong>UNTESTED</strong>.</p></section><section class="panel"><h2>What this project is — and is not</h2><p>This is documentation, verification tooling and a reusable Claude Code skill for a workflow assembled from separate upstream components. It is not a native Android Claude Code app, model host, API reseller or bundled gateway service. Native Claude Code installation in Termux is UNVERIFIED and is not the recommended path.</p></section></BaseLayout>
+
+<BaseLayout pageKey="home">
+  <div class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+      <svg class="hero-grid" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="hero-grid-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M48 0H0V48" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1" />
+          </pattern>
+          <radialGradient id="hero-glow">
+            <stop offset="0" stop-color="#008000" stop-opacity=".22" />
+            <stop offset="1" stop-color="#008000" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="720" fill="url(#hero-grid-pattern)" />
+        <ellipse cx="820" cy="280" rx="430" ry="300" fill="url(#hero-glow)" />
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Open-source Android developer toolkit</p>
+        <h1 id="home-title">Your Android. Your Terminal. Your AI Development Workflow.</h1>
+        <p class="direct-answer">CLAUDE CODE TERMUX is an open-source toolkit for configuring, verifying and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. Read-only checks, setup guidance and a reusable skill help make each environment and its limits inspectable.</p>
+        <p class="notice"><strong>Independent project:</strong> CLAUDE CODE TERMUX is not affiliated with, endorsed by, or supported by Anthropic.</p>
+        <nav class="hero-actions" aria-label="Primary links">
+          <a class="button primary" href={sitePath('/install/')}>Install guide <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/SHalimoosavi/Claude-Code-Termux">Source repository <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={sitePath('/developer/')}>Meet the builder <span aria-hidden="true">→</span></a>
+        </nav>
+        <p class="hero-footnote"><span class="status-dot" aria-hidden="true"></span> Documentation and verification tooling · no bundled gateway</p>
+      </div>
+
+      <div class="terminal-wrap" data-reveal>
+        <div class="terminal-window" data-terminal>
+          <div class="terminal-topbar">
+            <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>termux · shell preview</span>
+            <span class="terminal-lock" aria-hidden="true">◇</span>
+          </div>
+          <div class="terminal-body" role="group" aria-label="Illustrative terminal preview showing documented verification commands">
+            <p class="terminal-context"># from the software repository root</p>
+            <p class="terminal-line line-one"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/preflight.sh</span></p>
+            <p class="terminal-line line-two"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/verify-installation.sh</span></p>
+            <p class="terminal-line line-three"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/diagnose.sh</span><span class="terminal-cursor" aria-hidden="true"></span></p>
+            <div class="terminal-rule" aria-hidden="true"></div>
+            <p class="terminal-result"><span aria-hidden="true">↳</span> Read-only checks · credential values stay hidden</p>
+          </div>
+        </div>
+        <p class="terminal-caption"><span class="caption-pin" aria-hidden="true"></span> Illustrative preview, not a live session.</p>
+      </div>
+    </section>
+    <section class="home-section capability-section" aria-labelledby="capabilities-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">A practical toolkit, not a black box</p>
+        <h2 id="capabilities-title">What it does</h2>
+        <p>Small, inspectable tools for understanding the shell, checking the setup and keeping the boundaries between components clear.</p>
+      </div>
+      <div class="capability-grid">
+        <article class="capability-card" data-reveal style="--reveal-delay:0ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 9h16M7 7.2h.1M10 7.2h.1M8 12l2 2-2 2m4 0h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Read-only preflight</h3>
+          <p>Identify the environment, architecture, home directory, shell and available commands. Credential variables are shown as SET or UNSET only.</p>
+          <span class="capability-meta">scripts/preflight.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:70ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.1-2.8 7.4-7 9.2-4.2-1.8-7-5.1-7-9.2V6zM8.5 12.2l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Installation verification</h3>
+          <p>Check required and optional tools, optional GitHub CLI authentication and the configured gateway without installing software or changing settings.</p>
+          <span class="capability-meta">scripts/verify-installation.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:140ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5h16M6 15V9m4 6V5m4 10v-4m4 4V7M5 5.5h.1M10 3.5h.1M15 8.5h.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <h3>Sanitized diagnostics</h3>
+          <p>Summarize environment, tool versions and gateway status. No token values are printed and no listener scan is attempted.</p>
+          <span class="capability-meta">scripts/diagnose.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:210ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4zM8 10l2 2-2 2m5 0h3M7 3.5v3m10-3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Gateway regression checks</h3>
+          <p>Run a local mock-loopback regression suite to exercise gateway-check behavior without contacting a real provider.</p>
+          <span class="capability-meta">scripts/test-gateway.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:280ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 8h17M7 6h.1m3 0h.1M8 12h8m-8 3h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <h3>Environment boundaries</h3>
+          <p>Explain Termux as the primary shell and Kali NetHunter Rootless as an optional, separate proot userspace sharing the Android host kernel.</p>
+          <span class="capability-meta">Architecture and install guides</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:350ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v13H5zM8 9l2.2 2L8 13m4.5 0H16M8 3v2.5m8-2.5v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Reusable Claude Code skill</h3>
+          <p>Provide workflow guidance and repository references. Explicit invocation may be needed; the skill is not a credential-security boundary.</p>
+          <span class="capability-meta">Reusable project skill</span>
+        </article>
+        <article class="capability-card capability-card-wide" data-reveal style="--reveal-delay:420ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.3 10.8 7.3-3.6m-7.3 6 7.3 3.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <h3>Provider and gateway boundaries</h3>
+          <p>Document how Claude Code, the separately installed FreeLLMAPI gateway and external providers fit together—without claiming the gateway is bundled, its bind address is verified, or provider availability is guaranteed.</p>
+          <span class="capability-meta">Separate upstream components · explicit trust boundaries</span>
+        </article>
+      </div>
+    </section>
+    <section class="home-section architecture-preview" aria-labelledby="architecture-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">The request path</p>
+        <h2 id="architecture-title">A clear chain of responsibility</h2>
+        <p>Separate environments and upstream services are shown as separate components. Not every layer is installed on every device.</p>
+      </div>
+      <div class="architecture-card" data-reveal>
+        <svg class="home-architecture-svg" viewBox="0 0 460 760" role="img" aria-labelledby="home-arch-title home-arch-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="home-arch-title">Android to external provider workflow</title>
+          <desc id="home-arch-desc">Android hosts Termux. Optional Kali NetHunter Rootless runs as a separate proot userspace sharing the Android kernel. The documented owner-reported Claude Code CLI path runs in Kali. It communicates with a separately installed FreeLLMAPI gateway, which routes requests to external provider services. The effective gateway bind address is unverified.</desc>
+          <defs>
+            <linearGradient id="home-arch-line" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#008000"/><stop offset="1" stop-color="#C0C0C0"/></linearGradient>
+            <marker id="home-arch-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 7 3 0 6" fill="none" stroke="#7acb88" stroke-width="1.2"/></marker>
+          </defs>
+          <g class="architecture-connectors" fill="none" stroke="url(#home-arch-line)" stroke-width="2" marker-end="url(#home-arch-arrow)">
+            <path d="M230 88V128" stroke-dasharray="7 5"/><path d="M230 210V250" stroke-dasharray="7 5"/><path d="M230 332V372" stroke-dasharray="7 5"/><path d="M230 454V494" stroke-dasharray="7 5"/><path d="M230 576V616" stroke-dasharray="7 5"/>
+          </g>
+          <g class="architecture-pulse" aria-hidden="true"><circle cx="230" cy="95" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-two" aria-hidden="true"><circle cx="230" cy="217" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-three" aria-hidden="true"><circle cx="230" cy="339" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-four" aria-hidden="true"><circle cx="230" cy="461" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-five" aria-hidden="true"><circle cx="230" cy="583" r="4" fill="#FFD700"/></g>
+          <g>
+            <rect x="24" y="18" width="412" height="70" rx="13" fill="#12321d" stroke="#36a45a" stroke-width="1.5"/>
+            <text x="230" y="48" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Android device</text>
+            <text x="230" y="70" text-anchor="middle" fill="#c3d2c4" font-size="14">Host OS · kernel · app sandbox</text>
+            <rect x="24" y="140" width="412" height="70" rx="13" fill="#12321d" stroke="#36a45a" stroke-width="1.5"/>
+            <text x="230" y="170" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Termux app + shell</text>
+            <text x="230" y="192" text-anchor="middle" fill="#c3d2c4" font-size="14">Primary Android userspace</text>
+            <rect x="24" y="262" width="412" height="70" rx="13" fill="#242724" stroke="#C0C0C0" stroke-width="1.5" stroke-dasharray="7 5"/>
+            <text x="230" y="292" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Optional Kali NetHunter Rootless</text>
+            <text x="230" y="314" text-anchor="middle" fill="#d0d0d0" font-size="14">Separate proot userspace · shared host kernel</text>
+            <rect x="24" y="384" width="412" height="70" rx="13" fill="#12321d" stroke="#36a45a" stroke-width="1.5"/>
+            <text x="230" y="414" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Claude Code CLI</text>
+            <text x="230" y="436" text-anchor="middle" fill="#c3d2c4" font-size="14">Client · owner-reported path in Kali proot</text>
+            <rect x="24" y="506" width="412" height="70" rx="13" fill="#342719" stroke="#bd8d43" stroke-width="1.5"/>
+            <text x="230" y="536" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">FreeLLMAPI gateway</text>
+            <text x="230" y="558" text-anchor="middle" fill="#ead8b8" font-size="14">Separate upstream install · local service</text>
+            <rect x="24" y="628" width="412" height="70" rx="13" fill="#242724" stroke="#C0C0C0" stroke-width="1.5"/>
+            <text x="230" y="658" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">External provider services</text>
+            <text x="230" y="680" text-anchor="middle" fill="#d0d0d0" font-size="14">Third-party policies · capacity · routing</text>
+          </g>
+        </svg>
+        <p class="architecture-footnote"><span class="status-badge unverified">UNVERIFIED</span> The effective gateway bind address is not established. A client URL is not proof of the listener address.</p>
+      </div>
+      <div class="architecture-equivalent" data-reveal>
+        <h3>Text equivalent</h3>
+        <ol>
+          <li><strong>Android</strong> hosts the Termux app and application sandbox.</li>
+          <li><strong>Termux</strong> is the primary shell and package environment.</li>
+          <li><strong>Optional Kali NetHunter Rootless</strong> is a separate proot userspace and shares the Android host kernel.</li>
+          <li><strong>Claude Code CLI</strong> is the client; the owner-reported working path is Kali proot. Native Termux installation remains UNVERIFIED.</li>
+          <li><strong>FreeLLMAPI</strong> is a separately installed upstream gateway, not bundled with this toolkit.</li>
+          <li><strong>External providers</strong> receive routed prompts and request data; their availability and policies vary.</li>
+        </ol>
+        <a class="button" href={sitePath('/architecture/')}>Explore the full architecture <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="home-section compatibility-section" aria-labelledby="compatibility-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Compatibility, stated carefully</p>
+        <h2 id="compatibility-title">Works on / compatibility</h2>
+        <p>These are bounded observations from one owner-reported Android aarch64 device—not a universal support matrix or independent verification.</p>
+      </div>
+      <div class="compat-table-wrap" data-reveal>
+        <table class="compat-table">
+          <caption>Owner-reported device observations · baseline 584c93c · 30 November 2026</caption>
+          <thead><tr><th scope="col">Environment or check</th><th scope="col">Status</th><th scope="col">What the record actually says</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Termux · primary shell</th>
+              <td><span class="status-badge pass">PASS</span></td>
+              <td>Gateway regression repeat 51 PASS, 0 FAIL; Python compilation 3/3; Bash syntax and IPv4 loopback smoke test passed. Claude Code and gateway setup were not run in Termux.</td>
+            </tr>
+            <tr>
+              <th scope="row">Kali NetHunter Rootless · proot</th>
+              <td><span class="status-badge pass">PASS</span> <span class="status-badge warn">WARN</span></td>
+              <td>Gateway regression 51 PASS, 0 FAIL; installation verification 12 PASS, 1 WARN; diagnostics 1 PASS, 1 WARN; Python compilation 3/3. One Claude Code request returned CLAUDE_GATEWAY_OK.</td>
+            </tr>
+            <tr>
+              <th scope="row">Native Claude Code in Termux</th>
+              <td><span class="status-badge unverified">UNVERIFIED</span></td>
+              <td>Not installed or tested in the recorded Termux environment; this project does not recommend this path.</td>
+            </tr>
+            <tr>
+              <th scope="row">Effective gateway bind address</th>
+              <td><span class="status-badge untested">UNTESTED</span></td>
+              <td>The effective listener/bind address was not established. A client URL does not prove the actual listener address.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compat-note">PASS applies only to the named check. A route-only HTTP 400 is a WARN, not proof of token validity or successful upstream inference. Catalogue availability does not guarantee a successful model request.</p>
+      <a class="inline-arrow" href={sitePath('/validation/')}>Read the complete validation record <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="home-section validation-highlights" aria-labelledby="validation-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Evidence, with its limits attached</p>
+        <h2 id="validation-title">Validation highlights</h2>
+        <p>Selected results from the published device record. Each number is a bounded check, not a claim of general compatibility.</p>
+      </div>
+      <p class="owner-evidence-label"><span class="evidence-mark" aria-hidden="true"></span> Owner-reported device observations, not independent verification</p>
+      <div class="validation-stat-grid">
+        <article class="validation-stat" data-reveal style="--reveal-delay:0ms">
+          <p class="stat-number">51<span>/51</span></p>
+          <h3>Gateway regression · Termux</h3>
+          <p>Repeat run: 51 PASS, 0 FAIL. The first run had one intermittent failure with its test name not captured.</p>
+        </article>
+        <article class="validation-stat" data-reveal style="--reveal-delay:80ms">
+          <p class="stat-number">51<span>/51</span></p>
+          <h3>Gateway regression · Kali proot</h3>
+          <p>Recorded local mock-gateway regression: 51 PASS, 0 FAIL.</p>
+        </article>
+        <article class="validation-stat" data-reveal style="--reveal-delay:160ms">
+          <p class="stat-number">3<span>/3</span></p>
+          <h3>Python compilation · Termux</h3>
+          <p>Three compilation checks passed in the recorded Termux environment.</p>
+        </article>
+        <article class="validation-stat" data-reveal style="--reveal-delay:240ms">
+          <p class="stat-number">3<span>/3</span></p>
+          <h3>Python compilation · Kali proot</h3>
+          <p>Three compilation checks passed in the recorded Kali proot environment.</p>
+        </article>
+      </div>
+      <p class="validation-baseline">Baseline <code>584c93c</code> · 30 November 2026 · Android aarch64. These observations are not website CI results. Unresolved tests remain listed on the validation page.</p>
+      <a class="inline-arrow" href={sitePath('/validation/')}>Inspect all results and unresolved items <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="home-section install-preview" aria-labelledby="install-preview-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Start with the checks</p>
+        <h2 id="install-preview-title">A careful first run</h2>
+        <p>From the software repository root, these are the documented read-only checks. Run them in the Termux or Kali environment you want to inspect.</p>
+      </div>
+      <div class="install-preview-card" data-reveal>
+        <div class="install-preview-copy">
+          <span class="install-step">01 / VERIFY BEFORE YOU CHANGE</span>
+          <h3>Know what environment you are in.</h3>
+          <p>Preflight, installation verification and diagnostics report status without printing credential values. A WARN is not the same as successful inference.</p>
+          <a class="inline-arrow" href={sitePath('/install/')}>Read the installation guide <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="install-preview-code">
+          <CopyCode id="home-install-checks" label="Documented read-only checks" environment="TERMUX OR KALI · REPOSITORY ROOT" code={'bash scripts/preflight.sh\nbash scripts/verify-installation.sh\nbash scripts/diagnose.sh'} />
+        </div>
+      </div>
+    </section>
+    <section class="home-section security-section" aria-labelledby="security-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Boundaries are part of the design</p>
+        <h2 id="security-title">Security and honesty</h2>
+        <p>Make the trust boundaries visible. The toolkit favors safe inspection and clear unknowns over assumptions.</p>
+      </div>
+      <div class="security-grid">
+        <article class="security-card" data-reveal style="--reveal-delay:0ms">
+          <span class="security-index">01</span>
+          <h3>Separate userspaces</h3>
+          <p>Termux and optional Kali proot have separate homes, package installations and credential state. Kali shares the Android host kernel.</p>
+        </article>
+        <article class="security-card" data-reveal style="--reveal-delay:90ms">
+          <span class="security-index">02</span>
+          <h3>No bundled gateway or credentials</h3>
+          <p>FreeLLMAPI is a separate upstream project that users install and configure themselves. The toolkit does not ship a provider service or bundled credentials.</p>
+        </article>
+        <article class="security-card" data-reveal style="--reveal-delay:180ms">
+          <span class="security-index">03</span>
+          <h3>UNTESTED stays UNTESTED</h3>
+          <p>Native Claude Code in Termux remains UNVERIFIED. The effective gateway bind address remains UNTESTED. Missing evidence is not presented as a pass.</p>
+        </article>
+      </div>
+      <div class="security-link-row">
+        <p>Credential checks report SET / UNSET only. Review the documented limits before connecting a provider.</p>
+        <a class="inline-arrow" href={sitePath('/verify/')}>Read verification and security boundaries <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="home-builder-strip" aria-labelledby="builder-title" data-reveal>
+      <div class="builder-monogram" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 5 54 18v28L32 59 10 46V18z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 39V25l12 9 12-9v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="13" r="2" fill="#FFD700"/></svg></div>
+      <div class="builder-copy">
+        <p class="eyebrow">Built and maintained by</p>
+        <h2 id="builder-title">Syed Ali Hasan Moosavi</h2>
+        <p class="builder-role">Project builder &amp; maintainer</p>
+        <p>I build from evidence outward: inspect the source, make focused changes, verify what can be verified, and keep unknowns visible.</p>
+      </div>
+      <div class="builder-links">
+        <a href={sitePath('/developer/')}>Developer profile <span aria-hidden="true">↗</span></a>
+        <a href={sitePath('/showcase/')}>Project showcase <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="home-section home-faq" aria-labelledby="home-faq-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Straight answers</p>
+        <h2 id="home-faq-title">Frequently asked questions</h2>
+        <p>What the toolkit does, what it does not promise, and where the evidence stops.</p>
+      </div>
+      <div class="faq-grid" data-reveal>
+        <article class="faq-item">
+          <h3>What is CLAUDE CODE TERMUX?</h3>
+          <p>It is an open-source toolkit of documentation, read-only verification scripts and a reusable Claude Code skill for configuring and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. FreeLLMAPI is a separate upstream gateway, not bundled.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is it an official Anthropic product?</h3>
+          <p>No. It is an independent community project and is not affiliated with, endorsed by, or supported by Anthropic.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does the workflow require Kali?</h3>
+          <p>No. Termux is the primary shell and Kali NetHunter Rootless is optional. The owner-reported Claude Code CLI path is Kali proot; native Claude Code in Termux remains UNVERIFIED and is not recommended.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is native Claude Code in Termux supported?</h3>
+          <p>That path remains UNVERIFIED. It was not installed or tested in the recorded Termux environment, and this project does not recommend it.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is free inference guaranteed?</h3>
+          <p>No. Provider availability, quotas, privacy, retention and compatibility are not guaranteed. A catalogue entry marked available does not guarantee successful inference.</p>
+        </article>
+      </div>
+    </section>
+    <section class="home-final-cta" aria-labelledby="final-cta-title" data-reveal>
+      <div class="final-cta-orbit" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="82" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/><circle cx="120" cy="120" r="56" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/><path d="M120 18v204M18 120h204" stroke="currentColor" stroke-opacity=".14"/><circle cx="120" cy="38" r="4" fill="#FFD700"/><circle cx="190" cy="120" r="3" fill="#008000"/></svg></div>
+      <div class="final-cta-copy">
+        <p class="eyebrow">Make the workflow your own</p>
+        <h2 id="final-cta-title">Start with the source. Verify every step.</h2>
+        <p>Read the setup guidance, inspect the scripts and keep the unknowns visible as you build.</p>
+      </div>
+      <div class="final-cta-actions">
+        <a class="button primary" href="https://github.com/SHalimoosavi/Claude-Code-Termux">GitHub source <span aria-hidden="true">↗</span></a>
+        <a class="button" href={sitePath('/install/')}>Install guide <span aria-hidden="true">↗</span></a>
+        <a class="button" href={sitePath('/developer/')}>Developer <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-page { --home-glow: rgba(0,128,0,.16); }
+  .home-hero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(18rem,.92fr); align-items:center; gap:clamp(2rem,5vw,4.5rem); min-height:34rem; padding:clamp(1.5rem,4vw,3.5rem); margin:-1rem calc(clamp(1rem, calc((100vw - 72rem)/2), 100vw)) 0; border:1px solid var(--border); border-radius:1.5rem; overflow:hidden; background:radial-gradient(ellipse at 82% 22%,var(--home-glow),transparent 42%),linear-gradient(135deg,rgba(0,128,0,.08),transparent 48%),var(--surface); }
+  .hero-grid { position:absolute; z-index:-1; inset:0; width:100%; height:100%; color:var(--silver); opacity:.45; pointer-events:none; animation:hero-drift 36s ease-in-out 3; }
+  .hero-copy { min-width:0; max-width:44rem; }
+  .eyebrow { display:flex; align-items:center; gap:.65rem; margin:0 0 1.1rem; color:var(--link-dark); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+  .eyebrow-mark { width:.55rem; height:.55rem; flex:none; border-radius:50%; background:var(--gold); box-shadow:0 0 1rem rgba(255,215,0,.4); }
+  .home-hero h1 { max-width:12ch; margin:0 0 1.3rem; font-size:clamp(2.7rem,5.8vw,5.2rem); line-height:.99; letter-spacing:-.055em; text-wrap:balance; }
+  .direct-answer { max-width:57ch; margin:0 0 1.25rem; padding-left:1rem; border-left:3px solid var(--emerald); color:var(--muted); font-size:clamp(1rem,1.4vw,1.12rem); line-height:1.7; }
+  .notice { max-width:55ch; margin:0; padding:.7rem .9rem; border:1px solid rgba(255,215,0,.32); border-radius:.55rem; background:rgba(255,215,0,.045); color:var(--muted); font-size:.88rem; }
+  .notice strong { color:var(--text); }
+  .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1rem; margin-top:1.7rem; }
+  .hero-actions .button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.9rem; padding:.7rem 1rem; border:1px solid var(--border); border-radius:.65rem; background:rgba(20,25,20,.78); color:var(--text); font-size:.92rem; font-weight:750; text-decoration:none; transition:transform .2s ease,opacity .2s ease; }
+  .hero-actions .button.primary { border-color:#087b2d; background:linear-gradient(120deg,#006b20,#008000); color:#fff; box-shadow:0 .5rem 1.8rem rgba(0,128,0,.2); }
+  .hero-actions .button:hover,.hero-actions .button:focus-visible { transform:translateY(-2px); opacity:.92; }
+  .hero-actions .text-link { display:inline-flex; align-items:center; gap:.4rem; min-height:2.9rem; padding:.5rem .2rem; color:var(--link-dark); font-weight:750; text-decoration:none; }
+  .hero-actions .text-link:hover { transform:translateX(2px); }
+  .hero-footnote { display:flex; align-items:center; gap:.55rem; margin:1.3rem 0 0; color:var(--muted); font-size:.78rem; }
+  .status-dot,.caption-pin { width:.45rem; height:.45rem; flex:none; border-radius:50%; background:var(--emerald); }
+  .terminal-wrap { min-width:0; position:relative; }
+  .terminal-window { overflow:hidden; border:1px solid rgba(192,192,192,.35); border-radius:1rem; background:#090d0a; color:#e5eee5; box-shadow:0 1.6rem 4rem rgba(0,0,0,.32),0 0 2.4rem rgba(0,128,0,.12); }
+  .terminal-topbar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3rem; padding:.65rem 1rem; border-bottom:1px solid #283329; background:#111812; color:#a9b9a9; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.7rem; }
+  .terminal-lights { display:flex; gap:.35rem; }
+  .terminal-lights i { display:block; width:.5rem; height:.5rem; border-radius:50%; background:#6e7e6e; }
+  .terminal-lights i:first-child { background:#c87861; }.terminal-lights i:nth-child(2){background:#c8a85d}.terminal-lights i:nth-child(3){background:#61a879}
+  .terminal-lock { color:#78d38c; font-size:1rem; }
+  .terminal-body { min-height:15rem; padding:1.35rem clamp(1rem,2.2vw,1.6rem); font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace; font-size:clamp(.68rem,1.15vw,.83rem); line-height:2; }
+  .terminal-context { margin:0 0 .75rem; color:#849584; }
+  .terminal-line { display:flex; align-items:center; gap:.55rem; min-height:2rem; margin:.15rem 0; white-space:nowrap; }
+  .terminal-prompt { color:#72d58a; }.terminal-command { display:inline-block; color:#f0f4ed; transform-origin:left center; }
+  .terminal-result { margin:1.25rem 0 0; color:#b9c8b9; font-size:.76em; white-space:normal; }
+  .terminal-result span { color:#7bd58d; }
+  .terminal-rule { height:1px; margin-top:1rem; background:linear-gradient(90deg,#36533b,transparent); }
+  .terminal-cursor { display:inline-block; width:.48rem; height:1.05em; margin-left:.1rem; background:#80d98f; vertical-align:middle; opacity:1; }
+  .terminal-caption { display:flex; align-items:center; justify-content:center; gap:.55rem; margin:.9rem 0 0; color:var(--muted); font-size:.76rem; }
+  .caption-pin { width:.38rem; height:.38rem; background:var(--gold); }
+  @keyframes hero-drift { 0%,100%{transform:translate3d(0,0,0)} 50%{transform:translate3d(-1.5%,1%,0)} }
+  @keyframes terminal-type { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  @keyframes terminal-blink { 0%,48%{opacity:1} 49%,100%{opacity:0} }
+  .motion-ready .terminal-window.is-visible .terminal-command { animation:terminal-type .72s steps(28,end) both; }
+  .motion-ready .terminal-window.is-visible .line-two .terminal-command { animation-delay:.85s; }
+  .motion-ready .terminal-window.is-visible .line-three .terminal-command { animation-delay:1.7s; }
+  .motion-ready .terminal-window.is-visible .terminal-cursor { animation:terminal-blink .7s steps(1,end) 6; }
+  @media(prefers-color-scheme:light) {
+    .home-hero { --home-glow:rgba(0,128,0,.1); background:radial-gradient(ellipse at 82% 22%,var(--home-glow),transparent 42%),linear-gradient(135deg,rgba(0,128,0,.06),transparent 48%),#fff; }
+    .hero-actions .button { background:#fff; color:#151915; }
+    .terminal-window { box-shadow:0 1.2rem 3rem rgba(20,40,20,.12),0 0 2rem rgba(0,128,0,.08); }
+  }
+  @media(max-width:900px) {
+    .home-hero { grid-template-columns:minmax(0,1fr); gap:2rem; margin-inline:-.25rem; }
+    .hero-copy { max-width:52rem; }
+    .terminal-wrap { width:min(100%,38rem); margin-inline:auto; }
+    .terminal-body { min-height:14rem; }
+  }
+  @media(max-width:480px) {
+    .home-hero { padding:1.15rem; border-radius:1rem; }
+    .home-hero h1 { font-size:clamp(2.35rem,12vw,3.25rem); }
+    .hero-actions { align-items:stretch; }
+    .hero-actions .button { width:100%; min-height:44px; }
+    .hero-actions .text-link { min-height:44px; }
+    .terminal-body { padding:1rem .8rem; font-size:clamp(.61rem,2.55vw,.74rem); }
+    .terminal-line { gap:.3rem; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .hero-grid,.motion-ready .terminal-window.is-visible .terminal-command,.motion-ready .terminal-window.is-visible .terminal-cursor { animation:none!important; }
+    .terminal-command { transform:none!important; }
+    .hero-actions .button,.hero-actions .text-link { transition:none!important; }
+  }
+
+  .home-section { margin-block:clamp(4rem,8vw,7rem); }
+  .section-heading { max-width:48rem; margin-bottom:1.5rem; }
+  .section-heading .eyebrow { margin-bottom:.6rem; }
+  .section-heading h2 { margin:.1rem 0 .65rem; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; }
+  .section-heading > p:last-child { max-width:62ch; margin:0; color:var(--muted); }
+  .capability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .capability-card { position:relative; min-width:0; min-height:14rem; padding:1.35rem; border:1px solid var(--border); border-radius:1rem; background:linear-gradient(145deg,rgba(0,128,0,.055),transparent 48%),var(--surface); box-shadow:0 .7rem 2rem rgba(0,0,0,.06); transition:transform .22s ease,opacity .22s ease; }
+  .capability-card:hover { transform:translateY(-3px); }
+  .capability-card h3 { margin:.85rem 0 .45rem; font-size:1.08rem; letter-spacing:-.015em; }
+  .capability-card p { margin:0; color:var(--muted); font-size:.91rem; line-height:1.65; }
+  .capability-icon { display:grid; place-items:center; width:2.7rem; height:2.7rem; border:1px solid rgba(0,128,0,.42); border-radius:.8rem; background:rgba(0,128,0,.1); color:var(--link-dark); }
+  .capability-icon svg { width:1.45rem; height:1.45rem; }
+  .capability-meta { display:block; margin-top:1rem; color:var(--muted); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.68rem; overflow-wrap:anywhere; }
+  .capability-card-wide { grid-column:span 2; }
+  .motion-ready [data-reveal] { opacity:0; transform:translateY(14px); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1); transition-delay:var(--reveal-delay,0ms); }
+  .motion-ready [data-reveal].is-visible { opacity:1; transform:translateY(0); }
+  @media(max-width:900px) { .capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.capability-card-wide { grid-column:span 2; } }
+  @media(max-width:560px) { .capability-grid { grid-template-columns:minmax(0,1fr); }.capability-card-wide { grid-column:auto; }.capability-card { min-height:0; } }
+  @media(prefers-reduced-motion:reduce) { .capability-card { transition:none!important; }.motion-ready [data-reveal] { opacity:1!important; transform:none!important; transition:none!important; } }
+
+
+  .architecture-card { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; padding:clamp(1rem,3vw,2rem); border:1px solid var(--border); border-radius:1.1rem; background:linear-gradient(145deg,rgba(0,128,0,.06),transparent 55%),var(--surface); }
+  .home-architecture-svg { display:block; width:min(100%,29rem); height:auto; overflow:visible; }
+  .architecture-footnote { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.65rem; max-width:52ch; margin:1rem auto 0; color:var(--muted); font-size:.83rem; text-align:center; }
+  .architecture-equivalent { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1rem 2rem; margin-top:1.3rem; padding:1.3rem 1.5rem; border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .architecture-equivalent h3 { grid-column:1/-1; margin:0; font-size:1.05rem; }
+  .architecture-equivalent ol { display:grid; gap:.45rem; margin:0; padding-left:1.3rem; color:var(--muted); font-size:.9rem; }
+  .architecture-equivalent li { padding-left:.15rem; }
+  .architecture-equivalent li strong { color:var(--text); }
+  .architecture-equivalent .button { min-height:44px; align-self:end; padding:.65rem .9rem; border:1px solid var(--border); border-radius:.6rem; color:var(--text); font-weight:750; text-decoration:none; white-space:nowrap; }
+  .architecture-equivalent .button:hover { transform:translateY(-2px); }
+  .architecture-pulse { opacity:0; transform:translateY(0); transform-box:fill-box; transform-origin:center; }
+  .architecture-pulse.pulse-two { animation-delay:.22s!important; }.architecture-pulse.pulse-three { animation-delay:.44s!important; }.architecture-pulse.pulse-four { animation-delay:.66s!important; }.architecture-pulse.pulse-five { animation-delay:.88s!important; }
+  .architecture-card.is-visible .architecture-connectors path { animation:architecture-dash 1.35s linear 3; }
+  @keyframes architecture-dash { from { stroke-dashoffset:24; } to { stroke-dashoffset:0; } }
+  @keyframes architecture-flow { 0%{opacity:0;transform:translateY(0)} 20%{opacity:1} 100%{opacity:0;transform:translateY(30px)} }
+  .architecture-card.is-visible .architecture-pulse { animation:architecture-flow 1.35s ease-out 3; }
+  .motion-ready .architecture-card { opacity:0; transform:translateY(14px); transition:opacity .65s ease,transform .65s ease; }
+  .motion-ready .architecture-card.is-visible { opacity:1; transform:translateY(0); }
+  @media(max-width:620px) { .architecture-equivalent { grid-template-columns:minmax(0,1fr); }.architecture-equivalent h3 { grid-column:auto; }.architecture-equivalent .button { justify-self:start;white-space:normal; } }
+  @media(prefers-reduced-motion:reduce) { .architecture-card.is-visible .architecture-connectors path { animation:none!important;stroke-dashoffset:0!important; }.architecture-card.is-visible .architecture-pulse { animation:none!important;opacity:0!important; }.motion-ready .architecture-card { opacity:1!important;transform:none!important;transition:none!important; }.architecture-equivalent .button:hover { transform:none; } }
+
+
+  .compat-table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:1rem; background:var(--surface); overscroll-behavior-inline:contain; }
+  .compat-table { width:100%; min-width:43rem; border-collapse:collapse; text-align:left; font-size:.86rem; line-height:1.55; }
+  .compat-table caption { padding:1rem 1.1rem; color:var(--muted); text-align:left; font-size:.78rem; }
+  .compat-table th,.compat-table td { padding:.9rem 1rem; border-top:1px solid var(--border); vertical-align:top; }
+  .compat-table thead th { background:rgba(0,128,0,.07); color:var(--text); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; }
+  .compat-table tbody th { width:13rem; color:var(--text); font-weight:750; }
+  .compat-table tbody td { color:var(--muted); }
+  .compat-table .status-badge { margin:.1rem .2rem .1rem 0; }
+  .compat-note { margin:1rem 0; color:var(--muted); font-size:.84rem; }
+  .inline-arrow { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; color:var(--link-dark); font-weight:800; text-decoration:none; }
+  .inline-arrow:hover { transform:translateX(3px); }
+  @media(prefers-color-scheme:light) { .compat-table thead th { background:rgba(0,128,0,.055); } }
+  @media(prefers-reduced-motion:reduce) { .inline-arrow:hover { transform:none; } }
+
+
+  .owner-evidence-label { display:flex; align-items:center; gap:.65rem; margin:0 0 1rem; color:var(--muted); font-size:.8rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .evidence-mark { width:.55rem; height:.55rem; flex:none; border-radius:50%; background:var(--gold); box-shadow:0 0 .9rem rgba(255,215,0,.3); }
+  .validation-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; }
+  .validation-stat { min-width:0; padding:1.2rem; border:1px solid var(--border); border-radius:.9rem; background:linear-gradient(150deg,rgba(0,128,0,.07),transparent 60%),var(--surface); }
+  .stat-number { margin:0 0 .65rem; color:var(--link-dark); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:clamp(2.2rem,4vw,3.3rem); font-weight:800; line-height:1; letter-spacing:-.07em; }
+  .stat-number span { color:var(--muted); font-size:.58em; letter-spacing:-.04em; }
+  .validation-stat h3 { margin:0 0 .45rem; font-size:.95rem; line-height:1.35; }
+  .validation-stat p:last-child { margin:0; color:var(--muted); font-size:.82rem; line-height:1.6; }
+  .validation-baseline { margin:1rem 0; color:var(--muted); font-size:.82rem; }
+  .validation-baseline code { color:var(--text); }
+  @media(max-width:900px) { .validation-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:480px) { .validation-stat-grid { grid-template-columns:minmax(0,1fr); }.validation-stat { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:1rem; }.validation-stat .stat-number { grid-row:span 2; margin:0; }.validation-stat h3 { align-self:end; }.validation-stat p:last-child { align-self:start; } }
+
+
+  .install-preview-card { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(1.25rem,3vw,2.5rem); align-items:center; padding:clamp(1.2rem,3vw,2rem); border:1px solid var(--border); border-radius:1.1rem; background:linear-gradient(125deg,rgba(0,128,0,.09),transparent 45%),var(--surface); }
+  .install-preview-copy { min-width:0; }
+  .install-step { color:var(--link-dark); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.7rem; font-weight:800; letter-spacing:.1em; }
+  .install-preview-copy h3 { margin:.8rem 0 .6rem; font-size:clamp(1.35rem,2.5vw,1.8rem); line-height:1.2; }
+  .install-preview-copy p { margin:0 0 1rem; color:var(--muted); font-size:.9rem; }
+  .install-preview-code .command-sample { margin:0; border-color:rgba(192,192,192,.3); background:#090d0a; color:#e5eee5; }
+  .install-preview-code .command-heading { border-color:#283329; color:#e5eee5; }
+  .install-preview-code .command-heading span,.install-preview-code .copy-status { color:#a9b9a9; }
+  .install-preview-code .command-heading button { min-height:44px; color:#e5eee5; }
+  .install-preview-code .command-sample code { color:#e5eee5; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.8rem; }
+  @media(max-width:800px) { .install-preview-card { grid-template-columns:minmax(0,1fr); } }
+
+
+  .security-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .security-card { position:relative; min-width:0; padding:1.4rem; border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .security-index { display:inline-block; margin-bottom:1.2rem; color:var(--gold); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.75rem; font-weight:800; letter-spacing:.1em; }
+  @media(prefers-color-scheme:light) { .security-index { color:#8b7500; } }
+  .security-card h3 { margin:0 0 .6rem; font-size:1.05rem; }
+  .security-card p { margin:0; color:var(--muted); font-size:.9rem; line-height:1.65; }
+  .security-link-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; margin-top:1rem; padding:1rem 1.2rem; border-left:3px solid var(--gold); background:rgba(255,215,0,.04); }
+  .security-link-row p { margin:0; color:var(--muted); font-size:.86rem; }
+  @media(max-width:800px) { .security-grid { grid-template-columns:minmax(0,1fr); }.security-card { display:grid; grid-template-columns:2.4rem minmax(0,1fr); column-gap:.8rem; }.security-index { grid-row:span 2; margin:0; padding-top:.1rem; }.security-card h3 { align-self:end; }.security-card p { align-self:start; } }
+
+
+  .home-builder-strip { display:grid; grid-template-columns:5rem minmax(0,1fr) auto; align-items:center; gap:1.25rem; margin-block:clamp(4rem,8vw,7rem); padding:clamp(1.2rem,3vw,2rem); border:1px solid var(--border); border-radius:1.1rem; background:linear-gradient(115deg,rgba(0,128,0,.1),transparent 55%),var(--surface); }
+  .builder-monogram { display:grid; place-items:center; width:4.6rem; height:4.6rem; border:1px solid rgba(0,128,0,.5); border-radius:1rem; background:rgba(0,128,0,.08); color:var(--link-dark); }
+  .builder-monogram svg { width:3.8rem; height:3.8rem; }
+  .builder-copy { min-width:0; }
+  .builder-copy .eyebrow { margin:0 0 .35rem; font-size:.68rem; }
+  .builder-copy h2 { margin:0; font-size:clamp(1.25rem,2.4vw,1.8rem); letter-spacing:-.03em; }
+  .builder-role { margin:.2rem 0 .45rem!important; color:var(--link-dark)!important; font-size:.82rem!important; font-weight:750; }
+  .builder-copy p:last-child { max-width:60ch; margin:0; color:var(--muted); font-size:.88rem; }
+  .builder-links { display:grid; gap:.5rem; }
+  .builder-links a { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:44px; padding:.55rem .8rem; border:1px solid var(--border); border-radius:.55rem; color:var(--text); font-size:.83rem; font-weight:750; text-decoration:none; white-space:nowrap; transition:transform .2s ease,opacity .2s ease; }
+  .builder-links a:hover { transform:translateX(3px); opacity:.85; }
+  @media(max-width:680px) { .home-builder-strip { grid-template-columns:3.8rem minmax(0,1fr); }.builder-monogram { width:3.5rem;height:3.5rem; }.builder-monogram svg { width:3rem;height:3rem; }.builder-links { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); }.builder-links a { white-space:normal; } }
+  @media(max-width:390px) { .builder-links { grid-template-columns:minmax(0,1fr); } }
+  @media(prefers-reduced-motion:reduce) { .builder-links a { transition:none!important; }.builder-links a:hover { transform:none; } }
+
+
+  .faq-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+  .faq-item { min-width:0; padding:1.2rem 1.3rem; border:1px solid var(--border); border-radius:.85rem; background:var(--surface); }
+  .faq-item h3 { margin:0 0 .5rem; font-size:1rem; line-height:1.35; }
+  .faq-item p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.65; }
+  .faq-item:last-child { grid-column:1/-1; }
+  @media(max-width:620px) { .faq-grid { grid-template-columns:minmax(0,1fr); }.faq-item:last-child { grid-column:auto; } }
+
+
+  .home-final-cta { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1.5rem 2rem; overflow:hidden; margin:clamp(4rem,8vw,7rem) 0 1rem; padding:clamp(1.6rem,4vw,3rem); border:1px solid rgba(0,128,0,.55); border-radius:1.25rem; background:radial-gradient(ellipse at 85% 30%,rgba(0,128,0,.2),transparent 45%),linear-gradient(120deg,rgba(0,128,0,.11),transparent 70%),var(--surface); }
+  .final-cta-copy { position:relative; z-index:1; max-width:42rem; }
+  .final-cta-copy .eyebrow { margin-bottom:.65rem; }
+  .final-cta-copy h2 { margin:0 0 .6rem; font-size:clamp(1.8rem,4vw,3rem); line-height:1.08; letter-spacing:-.045em; }
+  .final-cta-copy p:last-child { margin:0; color:var(--muted); }
+  .final-cta-orbit { position:absolute; z-index:-1; right:18%; top:50%; width:13rem; height:13rem; color:var(--link-dark); opacity:.6; transform:translateY(-50%); pointer-events:none; }
+  .final-cta-orbit svg { display:block; width:100%; height:100%; }
+  .final-cta-actions { position:relative; z-index:1; display:grid; gap:.6rem; min-width:10rem; }
+  .final-cta-actions .button { display:flex; align-items:center; justify-content:space-between; gap:.8rem; min-height:44px; padding:.7rem .9rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color:var(--text); font-size:.85rem; font-weight:800; text-decoration:none; transition:transform .2s ease,opacity .2s ease; }
+  .final-cta-actions .button.primary { border-color:#087b2d; background:#006b20; color:#fff; }
+  .final-cta-actions .button:hover { transform:translateY(-2px); opacity:.9; }
+  @media(max-width:760px) { .home-final-cta { grid-template-columns:minmax(0,1fr); }.final-cta-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }.final-cta-actions .button { justify-content:center; text-align:center; }.final-cta-orbit { right:-2rem; opacity:.25; } }
+  @media(max-width:480px) { .final-cta-actions { grid-template-columns:minmax(0,1fr); }.final-cta-actions .button { justify-content:space-between; }.home-final-cta { padding:1.25rem; } }
+  @media(prefers-reduced-motion:reduce) { .final-cta-actions .button { transition:none!important; }.final-cta-actions .button:hover { transform:none; } }
+
+</style>
+
+<script is:inline>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    const terminal = document.querySelector('[data-terminal]');
+    if (!('IntersectionObserver' in window)) {
+      terminal?.classList.add('is-visible');
+      return;
+    }
+    root.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal], [data-terminal]').forEach((node) => observer.observe(node));
+  })();
+</script>

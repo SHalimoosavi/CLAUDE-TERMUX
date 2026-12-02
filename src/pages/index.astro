@@ -1,4 +1,147 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';import {sitePath} from '../config/site.mjs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyCode from '../components/CopyCode.astro';
+import { sitePath } from '../config/site.mjs';
 ---
-<BaseLayout pageKey="home"><p class="eyebrow">Open-source Android developer toolkit</p><h1>Your Android. Your Terminal. Your AI Development Workflow.</h1><p class="lede">CLAUDE CODE TERMUX is an open-source toolkit for configuring, verifying and managing Claude Code workflows from Android using Termux, optional Kali NetHunter Rootless and a locally configured LLM gateway. It documents the workflow and its limits rather than promising universal compatibility.</p><p class="notice"><strong>Independent project:</strong> CLAUDE CODE TERMUX is not affiliated with, endorsed by, or supported by Anthropic.</p><div class="actions"><a class="button primary" href="https://github.com/SHalimoosavi/Claude-Code-Termux">Explore the source repository</a><a class="button" href={sitePath('/developer/')}>Meet the builder</a></div><section class="panel"><h2>Built around evidence, not assumptions</h2><p>Find a documented error, understand its likely cause, apply a safe and reversible fix, verify the result, and inspect the relevant source code. Compatibility that has not been demonstrated is labelled <strong>UNTESTED</strong>.</p></section><section class="panel"><h2>What this project is — and is not</h2><p>This is documentation, verification tooling and a reusable Claude Code skill for a workflow assembled from separate upstream components. It is not a native Android Claude Code app, model host, API reseller or bundled gateway service. Native Claude Code installation in Termux is UNVERIFIED and is not the recommended path.</p></section></BaseLayout>
+
+<BaseLayout pageKey="home">
+  <div class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+      <svg class="hero-grid" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="hero-grid-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M48 0H0V48" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1" />
+          </pattern>
+          <radialGradient id="hero-glow">
+            <stop offset="0" stop-color="#008000" stop-opacity=".22" />
+            <stop offset="1" stop-color="#008000" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="720" fill="url(#hero-grid-pattern)" />
+        <ellipse cx="820" cy="280" rx="430" ry="300" fill="url(#hero-glow)" />
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Open-source Android developer toolkit</p>
+        <h1 id="home-title">Your Android. Your Terminal. Your AI Development Workflow.</h1>
+        <p class="direct-answer">CLAUDE CODE TERMUX is an open-source toolkit for configuring, verifying and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. Read-only checks, setup guidance and a reusable skill help make each environment and its limits inspectable.</p>
+        <p class="notice"><strong>Independent project:</strong> CLAUDE CODE TERMUX is not affiliated with, endorsed by, or supported by Anthropic.</p>
+        <div class="hero-actions" aria-label="Primary links">
+          <a class="button primary" href={sitePath('/install/')}>Install guide <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/SHalimoosavi/Claude-Code-Termux">Source repository <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={sitePath('/developer/')}>Meet the builder <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-footnote"><span class="status-dot" aria-hidden="true"></span> Documentation and verification tooling · no bundled gateway</p>
+      </div>
+
+      <div class="terminal-wrap" data-reveal>
+        <div class="terminal-window" data-terminal>
+          <div class="terminal-topbar">
+            <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>termux · shell preview</span>
+            <span class="terminal-lock" aria-hidden="true">◇</span>
+          </div>
+          <div class="terminal-body" aria-label="Illustrative terminal preview showing documented verification commands">
+            <p class="terminal-context"># from the software repository root</p>
+            <p class="terminal-line line-one"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/preflight.sh</span></p>
+            <p class="terminal-line line-two"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/verify-installation.sh</span></p>
+            <p class="terminal-line line-three"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/diagnose.sh</span><span class="terminal-cursor" aria-hidden="true"></span></p>
+            <div class="terminal-rule" aria-hidden="true"></div>
+            <p class="terminal-result"><span aria-hidden="true">↳</span> Read-only checks · credential values stay hidden</p>
+          </div>
+        </div>
+        <p class="terminal-caption"><span class="caption-pin" aria-hidden="true"></span> Illustrative preview, not a live session.</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-page { --home-glow: rgba(0,128,0,.16); }
+  .home-hero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(18rem,.92fr); align-items:center; gap:clamp(2rem,5vw,4.5rem); min-height:34rem; padding:clamp(1.5rem,4vw,3.5rem); margin:-1rem calc(clamp(1rem, calc((100vw - 72rem)/2), 100vw)) 0; border:1px solid var(--border); border-radius:1.5rem; overflow:hidden; background:radial-gradient(ellipse at 82% 22%,var(--home-glow),transparent 42%),linear-gradient(135deg,rgba(0,128,0,.08),transparent 48%),var(--surface); }
+  .hero-grid { position:absolute; z-index:-1; inset:0; width:100%; height:100%; color:var(--silver); opacity:.45; pointer-events:none; animation:hero-drift 36s ease-in-out 3; }
+  .hero-copy { min-width:0; max-width:44rem; }
+  .eyebrow { display:flex; align-items:center; gap:.65rem; margin:0 0 1.1rem; color:var(--link-dark); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+  .eyebrow-mark { width:.55rem; height:.55rem; flex:none; border-radius:50%; background:var(--gold); box-shadow:0 0 1rem rgba(255,215,0,.4); }
+  .home-hero h1 { max-width:12ch; margin:0 0 1.3rem; font-size:clamp(2.7rem,5.8vw,5.2rem); line-height:.99; letter-spacing:-.055em; text-wrap:balance; }
+  .direct-answer { max-width:57ch; margin:0 0 1.25rem; padding-left:1rem; border-left:3px solid var(--emerald); color:var(--muted); font-size:clamp(1rem,1.4vw,1.12rem); line-height:1.7; }
+  .notice { max-width:55ch; margin:0; padding:.7rem .9rem; border:1px solid rgba(255,215,0,.32); border-radius:.55rem; background:rgba(255,215,0,.045); color:var(--muted); font-size:.88rem; }
+  .notice strong { color:var(--text); }
+  .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1rem; margin-top:1.7rem; }
+  .hero-actions .button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.9rem; padding:.7rem 1rem; border:1px solid var(--border); border-radius:.65rem; background:rgba(20,25,20,.78); color:var(--text); font-size:.92rem; font-weight:750; text-decoration:none; transition:transform .2s ease,opacity .2s ease; }
+  .hero-actions .button.primary { border-color:#087b2d; background:linear-gradient(120deg,#006b20,#008000); color:#fff; box-shadow:0 .5rem 1.8rem rgba(0,128,0,.2); }
+  .hero-actions .button:hover,.hero-actions .button:focus-visible { transform:translateY(-2px); opacity:.92; }
+  .hero-actions .text-link { display:inline-flex; align-items:center; gap:.4rem; min-height:2.9rem; padding:.5rem .2rem; color:var(--link-dark); font-weight:750; text-decoration:none; }
+  .hero-actions .text-link:hover { transform:translateX(2px); }
+  .hero-footnote { display:flex; align-items:center; gap:.55rem; margin:1.3rem 0 0; color:var(--muted); font-size:.78rem; }
+  .status-dot,.caption-pin { width:.45rem; height:.45rem; flex:none; border-radius:50%; background:var(--emerald); }
+  .terminal-wrap { min-width:0; position:relative; }
+  .terminal-window { overflow:hidden; border:1px solid rgba(192,192,192,.35); border-radius:1rem; background:#090d0a; color:#e5eee5; box-shadow:0 1.6rem 4rem rgba(0,0,0,.32),0 0 2.4rem rgba(0,128,0,.12); }
+  .terminal-topbar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:3rem; padding:.65rem 1rem; border-bottom:1px solid #283329; background:#111812; color:#a9b9a9; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.7rem; }
+  .terminal-lights { display:flex; gap:.35rem; }
+  .terminal-lights i { display:block; width:.5rem; height:.5rem; border-radius:50%; background:#6e7e6e; }
+  .terminal-lights i:first-child { background:#c87861; }.terminal-lights i:nth-child(2){background:#c8a85d}.terminal-lights i:nth-child(3){background:#61a879}
+  .terminal-lock { color:#78d38c; font-size:1rem; }
+  .terminal-body { min-height:15rem; padding:1.35rem clamp(1rem,2.2vw,1.6rem); font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace; font-size:clamp(.68rem,1.15vw,.83rem); line-height:2; }
+  .terminal-context { margin:0 0 .75rem; color:#849584; }
+  .terminal-line { display:flex; align-items:center; gap:.55rem; min-height:2rem; margin:.15rem 0; white-space:nowrap; }
+  .terminal-prompt { color:#72d58a; }.terminal-command { color:#f0f4ed; transform-origin:left center; }
+  .terminal-result { margin:1.25rem 0 0; color:#b9c8b9; font-size:.76em; white-space:normal; }
+  .terminal-result span { color:#7bd58d; }
+  .terminal-rule { height:1px; margin-top:1rem; background:linear-gradient(90deg,#36533b,transparent); }
+  .terminal-cursor { display:inline-block; width:.48rem; height:1.05em; margin-left:.1rem; background:#80d98f; vertical-align:middle; opacity:1; }
+  .terminal-caption { display:flex; align-items:center; justify-content:center; gap:.55rem; margin:.9rem 0 0; color:var(--muted); font-size:.76rem; }
+  .caption-pin { width:.38rem; height:.38rem; background:var(--gold); }
+  @keyframes hero-drift { 0%,100%{transform:translate3d(0,0,0)} 50%{transform:translate3d(-1.5%,1%,0)} }
+  @keyframes terminal-type { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  @keyframes terminal-blink { 0%,48%{opacity:1} 49%,100%{opacity:0} }
+  .motion-ready .terminal-window.is-visible .terminal-command { animation:terminal-type .72s steps(28,end) both; }
+  .motion-ready .terminal-window.is-visible .line-two .terminal-command { animation-delay:.85s; }
+  .motion-ready .terminal-window.is-visible .line-three .terminal-command { animation-delay:1.7s; }
+  .motion-ready .terminal-window.is-visible .terminal-cursor { animation:terminal-blink .7s steps(1,end) 6; }
+  @media(prefers-color-scheme:light) {
+    .home-hero { --home-glow:rgba(0,128,0,.1); background:radial-gradient(ellipse at 82% 22%,var(--home-glow),transparent 42%),linear-gradient(135deg,rgba(0,128,0,.06),transparent 48%),#fff; }
+    .hero-actions .button { background:#fff; color:#151915; }
+    .terminal-window { box-shadow:0 1.2rem 3rem rgba(20,40,20,.12),0 0 2rem rgba(0,128,0,.08); }
+  }
+  @media(max-width:900px) {
+    .home-hero { grid-template-columns:minmax(0,1fr); gap:2rem; margin-inline:-.25rem; }
+    .hero-copy { max-width:52rem; }
+    .terminal-wrap { width:min(100%,38rem); margin-inline:auto; }
+    .terminal-body { min-height:14rem; }
+  }
+  @media(max-width:480px) {
+    .home-hero { padding:1.15rem; border-radius:1rem; }
+    .home-hero h1 { font-size:clamp(2.35rem,12vw,3.25rem); }
+    .hero-actions { align-items:stretch; }
+    .hero-actions .button { width:100%; min-height:44px; }
+    .hero-actions .text-link { min-height:44px; }
+    .terminal-body { padding:1rem .8rem; font-size:clamp(.61rem,2.55vw,.74rem); }
+    .terminal-line { gap:.3rem; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .hero-grid,.motion-ready .terminal-window.is-visible .terminal-command,.motion-ready .terminal-window.is-visible .terminal-cursor { animation:none!important; }
+    .terminal-command { transform:none!important; }
+    .hero-actions .button,.hero-actions .text-link { transition:none!important; }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    const terminal = document.querySelector('[data-terminal]');
+    if (!('IntersectionObserver' in window)) {
+      terminal?.classList.add('is-visible');
+      return;
+    }
+    root.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal], [data-terminal]').forEach((node) => observer.observe(node));
+  })();
+</script>

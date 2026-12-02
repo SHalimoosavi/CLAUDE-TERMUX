@@ -82,3 +82,83 @@ FAQPage schema is intentionally retained on `/install/`, `/verify/`, `/architect
 
 Typed registry: `src/lib/seo.ts`. Published routes include home, developer, showcase, install, verify, architecture, validation and 404. 404 is noindex and excluded from sitemap. Remaining planned routes stay metadata-only and unpublished until their page content is ready. Canonicals, manifest, crawl files and assets use `basePath` in `src/config/site.mjs`. OG and PNG favicon assets are generated locally. Schema matches visible content; no ratings, offers, prices, downloads or reviews. Sitemap lastmod uses actual git dates.
 Troubleshooting format: exact documented error or symptom → likely cause (label inference) → safe, reversible fix → verification → source. Do not invent terminal output. Showcase only publishes checked projects; no invented stacks, metrics, users, release state or production claims.
+
+
+## Phase 4 troubleshooting source baseline and article evidence
+
+**Software repository `main` inspected at:** [`2729797d9da26c5dd1d2e11b4dfdd0b520433de8`](https://github.com/SHalimoosavi/Claude-Code-Termux/commit/2729797d9da26c5dd1d2e11b4dfdd0b520433de8), Git commit date **1 December 2026, 15:32:24 UTC**. All article verification stamps in Phase 4A use this full SHA and date.
+
+### 1. `command-not-found` — node, npm, claude or gh
+- Claims: executable may not be on active PATH. Owner observed tools under `~/.local/bin` in Kali only; do not assume this path elsewhere. Preflight treats missing commands as optional/informational WARN. Termux and Kali are separate environments.
+- Commands: `command -v gh claude node npm`; `printf '%s\\n' "$PATH"`; `ls -la "$HOME/.local/bin"` (Kali reference); `bash scripts/preflight.sh`.
+- Exact error: repo does not quote shell-generated command-not-found output; describe symptom only.
+- Sources: [troubleshooting.md — PATH and tool lookup](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [linux-environment.md — Tool versions](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md); [preflight.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/preflight.sh).
+
+### 2. `nodejs-lts-conflict` — Termux nodejs vs nodejs-lts
+- Claims: packages are mutually exclusive; installing either removes the other. Project-tested owner reference is nodejs-lts (Node.js 24 line). Owner observed nodejs supplies Node.js 26; project was NOT TESTED on Node.js 26. Do not replace a working runtime merely to match the reference; review proposed package changes.
+- Commands: `pkg list-installed | grep -E '^(nodejs|nodejs-lts|npm)/'`; `node --version`; conditionally install nodejs-lts only if neither Node.js package exists; install npm only if absent.
+- Exact error: no stable package-manager conflict message is quoted.
+- Sources: [termux-installation.md — Update package metadata and install base tools](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/termux-installation.md); [troubleshooting.md — Node.js/npm version changed](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md).
+
+### 3. `tmp-permission-denied` — /tmp write permission
+- Claims: owner observed no write access to Termux /tmp. Use $TMPDIR or $PREFIX/tmp where configurable. Do not alter Android system directories. Termux observation does not establish the same restriction in Kali.
+- Commands: `printf 'TMPDIR=%s\\n' "$TMPDIR"`; `test -d "$TMPDIR" && test -w "$TMPDIR"`; `test -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"`.
+- Exact error: “permission denied” is a symptom description only; no full shell/application line or errno is quoted.
+- Sources: [termux-installation.md — Termux filesystem differences](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/termux-installation.md); [linux-environment.md — Filesystem and diagnostics differences](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md).
+
+### 4. `etc-os-release-missing` — /etc/os-release absent
+- Claims: owner confirmed Termux has no /etc/os-release. This is an observed filesystem difference, not a broken-installation diagnosis. Phase 2 scripts account for this and use Termux-specific indicators. Never create a fake system file.
+- Commands: `test -e /etc/os-release; printf 'exit=%s\\n' "$?"`; `bash scripts/preflight.sh`.
+- Exact error: none; documented check is a boolean existence test.
+- Sources: [troubleshooting.md — /etc/os-release is missing](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [verification.md — Environment and version interpretation](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [preflight.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/preflight.sh).
+
+### 5. `nethunter-command-not-found` — nh or nethunter
+- Claims: launcher presence differs by installation. Both existed on owner's device in Termux $PREFIX/bin, not a universal guarantee. Official Kali NetHunter Rootless guide documents nh as abbreviation for nethunter. Check in Termux, use whichever exists; if neither exists, consult official Rootless instructions and avoid unofficial installer snippets.
+- Commands: `type -a nh nethunter`; conditional `nethunter` or `nh` in Termux; after entering Kali, `printf 'HOME=%s\\n' "$HOME"`, `id`, `uname -a`.
+- Exact error: repo does not quote shell-generated command-not-found output.
+- Sources: [linux-environment.md — Entering Kali](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md); [troubleshooting.md — nh or nethunter is not found](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md).
+
+### 6. `ss-permission-denied-kali` — ss denied in Kali proot
+- Claims: owner observed restricted ss behavior in Kali proot under Termux. Proot may not expose kernel privileges/interfaces expected by some utilities. This does not prove gateway is stopped. diagnose.sh explicitly performs no listener scan and says ss/netlink permissions are not required. Use project checks instead.
+- Commands: `command -v ss`; `ss -ltn` only as symptom reproduction, not a required diagnostic; `bash scripts/preflight.sh`. Live verification scripts require reading docs/verification.md and informed consent.
+- Exact error: repository says ss returned “permission denied” but provides no complete terminal line.
+- Sources: [linux-environment.md — Proot and Android host behavior](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md); [troubleshooting.md — ss returns permission denied in Kali](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [diagnose.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/diagnose.sh).
+
+### 7. `gateway-connection-refused`
+- Claims: gateway may not be running, may have exited, or may not be reachable from client's environment. Connection refusal/DNS/TLS/timeout are transport FAIL. Effective listener address remains UNVERIFIED; client URL is not proof of bind address.
+- Commands: inspect gateway terminal and expected client URL/environment without secrets; live verify-installation.sh/diagnose.sh only after informed consent because configured checks send authenticated requests.
+- Exact script text: `Messages API request failed: connection refused, DNS, TLS, or timeout error.`
+- Sources: [troubleshooting.md — Gateway connection refused/no response](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [verification.md — Messages status mapping](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [gateway.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/lib/gateway.sh); [freellmapi-setup.md — Stop, restart, and diagnose](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/freellmapi-setup.md).
+
+### 8. `gateway-http-errors`
+- Claims: configured Messages request: 401/403 credential rejection FAIL; 404 model-not-found/route-unavailable FAIL; 429 reachable/rate-limited WARN; 5xx including observed 502 gateway/provider FAIL. Route-only probe differs: 404/429 WARN; never PASSes and cannot validate token.
+- Commands: SET/UNSET only; configured-model Messages check only after informed consent; never display auth headers or response bodies.
+- Exact script messages: `Gateway rejected credentials (HTTP 401).`; `Model not found or route unavailable (HTTP 404).`; `Messages API is reachable but rate-limited (HTTP 429).`; 502 uses `Gateway/provider error (HTTP 502).`
+- Sources: [verification.md — Messages status mapping and route-only probe](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [troubleshooting.md — HTTP 401/404/429/502](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [gateway.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/lib/gateway.sh).
+
+### 9. `gateway-timeout`
+- Claims: timeout is transport FAIL. gateway.sh uses curl connect timeout 3 seconds and max-time 15 seconds for catalogue/route-only, 20 seconds by default for configured Messages (GATEWAY_MESSAGE_TIMEOUT can override). Do not disable timeout or flood endpoint.
+- Commands: bounded verification only after informed consent; inspect whether gateway process is present; share only safe status summary.
+- Exact script text groups timeout with other transport failures: `Messages API request failed: connection refused, DNS, TLS, or timeout error.`
+- Sources: [verification.md — Gateway checks and Messages status mapping](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [gateway.sh — gateway_request and gateway_check_messages](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/lib/gateway.sh); [troubleshooting.md — Request times out](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md).
+
+### 10. `github-cli-auth`
+- Claims: gh auth status identifies authenticated account, not permission to every repository. Access also depends on repository role, token scopes/fine-grained repository selection, SSO and repository rules. Termux and Kali have separate gh state.
+- Commands: `gh auth status`; `gh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission`; add a specific scope only if a task reports it is required; never gh auth token or --show-token.
+- Exact error: no universal access-denied string is quoted.
+- Sources: [github-cli-setup.md — Scopes and permissions; Discover repository and inspect permissions; Troubleshoot authentication safely](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/github-cli-setup.md); [security.md — GitHub authentication and permissions](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/security.md).
+
+### 11. `model-available-inference-fails`
+- Claims: available=true reports catalogue state only. Owner observed available entries return 404, 429 and 502 on one gateway build. Runtime Messages request is authoritative for that test. Some entries are safety/guard classifiers, not necessarily chat/coding models.
+- Commands: configured-model Messages request only after informed consent; inspect dashboard route/model setup without exposing credentials; review safe script summary.
+- Exact script text: `Listed as available does not guarantee a request will succeed, and does not mean the model suits coding. Some entries are safety/guard classifiers.`
+- Sources: [verification.md — Model catalogue GET /v1/models](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [troubleshooting.md — Catalogue says available but request fails](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [gateway.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/lib/gateway.sh).
+
+### 12. `credential-set-unset-check`
+- Claims: scripts report ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN and optional ANTHROPIC_MODEL as SET/UNSET without values. SET does not prove validity. Gateway checks require accepted loopback URL and token. Never print/dump/screenshot/paste credential values or files. Scripts use private temporary auth header, restrictive umask and cleanup traps; forced kill/device crash can bypass shell traps.
+- Commands: exact safe token check from CLAUDE.md: `[ -n "${ANTHROPIC_AUTH_TOKEN:-}" ] && echo SET || echo UNSET`; diagnose.sh reports presence for all three variables.
+- Exact output: SET or UNSET only.
+- Sources: [CLAUDE.md — credential handling and safe presence check](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/CLAUDE.md); [security.md — Credentials and environment files](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/security.md); [verification.md — Credentials and temporary files](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [preflight.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/preflight.sh); [diagnose.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/diagnose.sh).
+
+### Phase 4A publication gate
+Publish articles 1–6 only. Their symptoms, interpretation, safe checks and next steps are documented. Reserve 7–12 for Phase 4B and do not link them from the Phase 4A hub. No OWNER CONFIRMATION is currently required for articles 1–6. If a later claim would require an undocumented environment assumption or error string, stop and record a targeted question in docs/OWNER-CONFIRMATIONS.md rather than guessing.

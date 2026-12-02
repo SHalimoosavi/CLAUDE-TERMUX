@@ -195,6 +195,27 @@ faq:[
 documentedIn:[source(t,'Troubleshooting table — Gateway connection refused/no response'),source(verify,'Gateway checks; Messages API status mapping when ANTHROPIC_MODEL is set'),source('scripts/lib/gateway.sh','gateway_request; gateway_check_messages'),source('skills/claude-code-termux/references/freellmapi-setup.md','Stop, restart, and diagnose; Bind address')],
 limits:'The effective gateway bind address on the owner device remains UNVERIFIED. FreeLLMAPI is third-party; this project reviewed the pinned source only and has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
 },
+'gateway-http-errors':{
+slug:'gateway-http-errors',key:'gateway-http-errors',title:'Gateway HTTP 401, 404, 429 and 502 errors',
+answer:'Interpret gateway HTTP results using the project’s separate configured-model and route-only mappings. A configured request can fail for credentials, model/route or server reasons, while 429 is a warning. When ANTHROPIC_MODEL is unset, HTTP 400 is only a route-only warning—not proof of valid credentials or successful inference.',
+applies:'Termux and Kali Linux (client-side checks)',symptom:'A gateway Messages request returns HTTP 401, 404, 429 or 502, or the no-model route-only probe returns HTTP 400.',
+cause:'The script deliberately maps HTTP statuses differently for a configured model request and an intentionally invalid route-only probe. The repository records owner-observed 401 with a wrong token, 404 for an unknown model, and 429/502 outcomes on one installed gateway; these observations are not universal provider behavior.',causeSource:source(verify,'Messages API status mapping when ANTHROPIC_MODEL is set; Route-only probe when ANTHROPIC_MODEL is unset'),
+steps:[
+{text:'First establish which check ran. With ANTHROPIC_MODEL SET, the script sends a real one-token Messages request. When it is UNSET, it sends an intentionally invalid empty JSON object to observe the route only.',commands:[]},
+{text:'Read the status mapping below before interpreting the result. Do not expose authorization headers, credentials or raw authenticated response bodies.',commands:[]},
+{text:'If a live verification is needed, read the consent warning and obtain informed consent first. The configured request may consume provider quota.',commands:[{id:'ghe-verify-termux',label:'Run gateway verification after informed consent',environment:'TERMUX',code:'bash scripts/verify-installation.sh'},{id:'ghe-verify-kali',label:'Run gateway verification after informed consent',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}]}
+],
+verify:{text:'Use the documented verification script only after informed consent. Interpret the exact PASS/WARN/FAIL line against the request mode and docs/verification.md; do not treat a route-only 400 as a successful model response.',commands:[{id:'ghe-check',label:'Run documented gateway status checks',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}],meaning:'Configured Messages: 401/403 FAIL (credential rejection); 404 FAIL (model not found or route unavailable); 429 WARN (reachable but rate-limited); 5xx including 502 FAIL (gateway/provider error). Route-only: 400 WARN; 404/429 WARN; 401/403 and 5xx FAIL. Route-only probes never PASS. Only 2xx with the documented valid Messages shape passes that request.'},
+related:['gateway-connection-refused','gateway-timeout','model-available-inference-fails'],
+faq:[
+{question:'What does HTTP 401 mean in the configured Messages check?',answer:'The repository maps 401 and 403 to gateway credential rejection (FAIL). Confirm only that the token variable is SET and review the private dashboard configuration; never reveal the token.'},
+{question:'Does HTTP 404 always mean the same thing?',answer:'For configured Messages, the script says model not found or route unavailable (FAIL). In route-only mode, 404 is WARN because route/model success was not established.'},
+{question:'Is HTTP 429 a gateway failure?',answer:'The configured Messages mapping calls it reachable but rate-limited (WARN). Do not flood the endpoint or try to bypass provider limits.'},
+{question:'Does route-only HTTP 400 prove inference works?',answer:'No. It is a WARN from an intentionally invalid request when ANTHROPIC_MODEL is unset. It cannot confirm token validity, and route-only probes never PASS.'}
+],
+documentedIn:[source(verify,'Messages API status mapping when ANTHROPIC_MODEL is set'),source(verify,'Route-only probe when ANTHROPIC_MODEL is unset'),source('scripts/lib/gateway.sh','gateway_check_messages; gateway_check_route_only'),source(t,'Troubleshooting table — HTTP 401; HTTP 404; HTTP 429; HTTP 502')],
+limits:'HTTP interpretations are exactly the project script mappings; owner observations are not universal gateway/provider guarantees. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is third-party and its dependencies have NOT been audited by this project. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
+},
 };
 export const troubleshootingGroups=[
 {title:'Install and PATH',description:'Commands, executable lookup and package selection.',slugs:['command-not-found','nodejs-lts-conflict']},

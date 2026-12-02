@@ -69,7 +69,19 @@ const verifiedDate='1 December 2026';
   </section>
 
   <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
-  <nav class="page-links" aria-label="Related technical pages">
+    <section class="panel">
+    <h2>Find a documented troubleshooting guide</h2>
+    <p>Check the matching environment and symptom before running a gateway request or changing your setup.</p>
+    <ul>
+      <li><a href={sitePath('/troubleshooting/command-not-found/')}>Command not found: node, npm, claude or gh</a></li>
+      <li><a href={sitePath('/troubleshooting/etc-os-release-missing/')}>Why /etc/os-release is missing in Termux</a></li>
+      <li><a href={sitePath('/troubleshooting/ss-permission-denied-kali/')}>ss permission denied in Kali proot</a></li>
+      <li><a href={sitePath('/troubleshooting/tmp-permission-denied/')}>Termux /tmp permission checks</a></li>
+      <li><a href={sitePath('/troubleshooting/')}>Troubleshooting knowledge hub</a></li>
+    </ul>
+  </section>
+
+<nav class="page-links" aria-label="Related technical pages">
     <a href={sitePath('/install/')}>Installation guide</a>
     <a href={sitePath('/architecture/')}>Architecture</a>
     <a href={sitePath('/validation/')}>Validation evidence</a>

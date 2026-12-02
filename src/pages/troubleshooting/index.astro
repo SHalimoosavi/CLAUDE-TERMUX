@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
+import { troubleshootingArticles, troubleshootingGroups } from '../../lib/troubleshooting';
+---
+<BaseLayout pageKey="troubleshooting">
+  <div class="troubleshooting-hub">
+    <p class="eyebrow">Knowledge hub · Evidence-led fixes</p>
+    <h1>Troubleshooting Claude Code Termux</h1>
+    <p class="direct-answer">Find a documented symptom in the Termux and optional Kali workflow, read what the project evidence says about its likely cause, apply a safe fix, then verify the result. Each guide links back to the software repository sources. If a behavior is not established, the page says so.</p>
+
+    <section class="hub-howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">How to use this page</h2>
+      <ol>
+        <li>Find the symptom that matches what you see.</li>
+        <li>Check the environment label before copying a command.</li>
+        <li>Apply the documented, reversible checks and fixes.</li>
+        <li>Run the relevant verification and read its PASS, WARN or FAIL meaning.</li>
+      </ol>
+    </section>
+
+    <aside class="diagnostics-callout" aria-labelledby="diagnostics-title">
+      <div>
+        <p class="eyebrow">Start with evidence</p>
+        <h2 id="diagnostics-title">Run diagnostics first</h2>
+        <p>Use the verification guide to distinguish local environment checks from gateway requests that may contact configured services. Read its consent warning before running live checks.</p>
+      </div>
+      <a class="button primary" href={sitePath('/verify/')}>Open verification guide <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    {troubleshootingGroups.map((group) => (
+      <section class="hub-group" aria-labelledby={'group-' + group.title.toLowerCase().replaceAll(' ','-')}>
+        <div class="group-heading">
+          <h2 id={'group-' + group.title.toLowerCase().replaceAll(' ','-')}>{group.title}</h2>
+          <p>{group.description}</p>
+        </div>
+        <div class="article-list">
+          {group.slugs.map((slug) => {
+            const article = troubleshootingArticles[slug];
+            return (
+              <article class="article-card">
+                <div class="article-card-copy">
+                  <h3><a href={sitePath('/troubleshooting/' + article.slug + '/')}>{article.title}</a></h3>
+                  <p>{article.symptom}</p>
+                </div>
+                <span class="environment-badge">{article.applies}</span>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+
+    <section class="hub-bottom">
+      <h2>Need the wider context?</h2>
+      <p>Review the install sequence, verification rules and system boundaries before changing packages or credentials.</p>
+      <nav aria-label="Related project guides">
+        <a href={sitePath('/install/')}>Install guide</a>
+        <a href={sitePath('/verify/')}>Verify setup</a>
+        <a href={sitePath('/architecture/')}>Architecture</a>
+        <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/issues">Software repository issues</a>
+      </nav>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .troubleshooting-hub { max-width:64rem; margin:0 auto; }
+  .troubleshooting-hub h1 { max-width:18ch; margin:.35rem 0 1rem; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.05; letter-spacing:-.05em; }
+  .hub-howto,.diagnostics-callout,.hub-bottom { margin:1.5rem 0; padding:clamp(1.1rem,2.8vw,1.7rem); border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .hub-howto h2,.diagnostics-callout h2,.hub-bottom h2 { margin:0 0 .7rem; font-size:1.25rem; }
+  .hub-howto ol { display:grid; gap:.5rem; padding-left:1.35rem; color:var(--muted); }
+  .diagnostics-callout { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem 2rem; border-color:rgba(0,128,0,.5); background:linear-gradient(115deg,rgba(0,128,0,.08),transparent 65%),var(--surface); }
+  .diagnostics-callout .eyebrow { margin:0 0 .35rem; }
+  .diagnostics-callout p:last-child { max-width:62ch; margin:0; color:var(--muted); }
+  .diagnostics-callout .button { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:44px; padding:.7rem 1rem; border-radius:.6rem; background:#006b20; color:white; font-weight:800; text-decoration:none; }
+  .hub-group { margin:2.5rem 0; }
+  .group-heading { margin-bottom:1rem; }
+  .group-heading h2 { margin:0 0 .35rem; font-size:1.5rem; letter-spacing:-.025em; }
+  .group-heading p { margin:0; color:var(--muted); }
+  .article-list { display:grid; gap:.7rem; }
+  .article-card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem; padding:1.1rem 1.2rem; border:1px solid var(--border); border-radius:.85rem; background:var(--surface); }
+  .article-card h3 { margin:0 0 .4rem; font-size:1.05rem; line-height:1.35; }
+  .article-card p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.55; }
+  .article-card h3 a { color:var(--text); text-decoration:none; }
+  .article-card h3 a:hover { color:var(--link-dark); text-decoration:underline; }
+  .environment-badge { display:inline-flex; align-items:center; min-height:2rem; max-width:12rem; padding:.25rem .7rem; border:1px solid var(--border); border-radius:999px; color:var(--link-dark); background:rgba(0,128,0,.08); font-size:.75rem; font-weight:800; }
+  .hub-bottom p { color:var(--muted); }
+  .hub-bottom nav { display:flex; flex-wrap:wrap; gap:.6rem 1rem; }
+  .hub-bottom nav a { min-height:44px; display:inline-flex; align-items:center; font-weight:750; }
+  @media(max-width:620px) { .diagnostics-callout { grid-template-columns:minmax(0,1fr); }.diagnostics-callout .button { justify-self:start; }.article-card { grid-template-columns:minmax(0,1fr); align-items:start; }.environment-badge { max-width:none; justify-self:start; } }
+</style>

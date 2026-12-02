@@ -11,10 +11,13 @@ if(!trimmed.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9
 const locs=trimmed.split('<loc>').slice(1).map(part=>part.split('</loc>')[0]).filter(Boolean);
 const expected=publishedPages.filter(([key])=>key!=='notFound').map(([,page])=>canonicalUrl(page.canonicalPath));
 const notFoundPaths=new Set([basePath+'/404.html',basePath+'/404/']);
+const isNotFoundPath=(pathname)=>notFoundPaths.has(pathname);
+if(!isNotFoundPath(basePath+'/404.html')||!isNotFoundPath(basePath+'/404/'))errors.push('404 route classifier does not match the exact 404 file/routes');
+if(isNotFoundPath(basePath+'/troubleshooting/command-not-found/')||isNotFoundPath(basePath+'/troubleshooting/nethunter-command-not-found/'))errors.push('404 route classifier incorrectly matched a troubleshooting slug');
 if(locs.length!==expected.length)errors.push('expected '+expected.length+' URLs, found '+locs.length);
 if(new Set(locs).size!==locs.length)errors.push('duplicate sitemap URLs');
 if((trimmed.match(/<url>/g)||[]).length!==locs.length||(trimmed.match(/<\/url>/g)||[]).length!==locs.length)errors.push('malformed url entries');
-for(const url of locs){try{const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))errors.push('non-HTTP URL: '+url);if(parsed.origin!==siteUrl)errors.push('unexpected origin: '+url);if(!parsed.pathname.startsWith(basePath+'/'))errors.push('URL outside base path: '+url);if(parsed.search||parsed.hash)errors.push('query or fragment in URL: '+url);if(notFoundPaths.has(parsed.pathname))errors.push('non-indexable URL included: '+url);}catch{errors.push('invalid absolute URL: '+url);}}
+for(const url of locs){try{const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))errors.push('non-HTTP URL: '+url);if(parsed.origin!==siteUrl)errors.push('unexpected origin: '+url);if(!parsed.pathname.startsWith(basePath+'/'))errors.push('URL outside base path: '+url);if(parsed.search||parsed.hash)errors.push('query or fragment in URL: '+url);if(isNotFoundPath(parsed.pathname))errors.push('non-indexable URL included: '+url);}catch{errors.push('invalid absolute URL: '+url);}}
 for(const url of expected)if(!locs.includes(url))errors.push('missing published canonical: '+url);
 const sitemapLine='Sitemap: '+siteUrl+basePath+'/sitemap.xml';
 if(!robots.split('\n').includes(sitemapLine))errors.push('robots.txt does not reference the absolute sitemap URL');

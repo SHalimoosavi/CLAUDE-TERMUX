@@ -30,7 +30,8 @@ try{
       if(result.overflow)errors.push('home '+width+'px '+scheme+': horizontal overflow '+result.scrollWidth+'px at '+result.innerWidth+'px');
     }
   }
-  const copyPages=['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/'];\n  for(const route of copyPages){
+  const copyPages=['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/'];
+  for(const route of copyPages){
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
     await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});
     await page.goto(origin+base+route,{waitUntil:'load',timeout:15000});

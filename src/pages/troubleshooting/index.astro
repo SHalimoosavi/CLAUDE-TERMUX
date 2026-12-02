@@ -28,6 +28,16 @@ import { troubleshootingArticles, troubleshootingGroups } from '../../lib/troubl
       <a class="button primary" href={sitePath('/verify/')}>Open verification guide <span aria-hidden="true">↗</span></a>
     </aside>
 
+    <section class="most-common" aria-labelledby="most-common-title">
+      <h2 id="most-common-title">Most common first</h2>
+      <p>Start with these broad entry points, selected from the repository's troubleshooting coverage. This is an editorial starting order, not measured popularity data.</p>
+      <ol>
+        <li><a href={sitePath('/troubleshooting/command-not-found/')}>Command not found: node, npm, claude or gh</a></li>
+        <li><a href={sitePath('/troubleshooting/gateway-connection-refused/')}>Gateway connection refused or no response</a></li>
+        <li><a href={sitePath('/troubleshooting/gateway-http-errors/')}>Gateway HTTP 401, 404, 429 and 502 errors</a></li>
+      </ol>
+    </section>
+
     {troubleshootingGroups.map((group) => (
       <section class="hub-group" aria-labelledby={'group-' + group.title.toLowerCase().replaceAll(' ','-')}>
         <div class="group-heading">
@@ -67,14 +77,14 @@ import { troubleshootingArticles, troubleshootingGroups } from '../../lib/troubl
 <style>
   .troubleshooting-hub { max-width:64rem; margin:0 auto; }
   .troubleshooting-hub h1 { max-width:18ch; margin:.35rem 0 1rem; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.05; letter-spacing:-.05em; }
-  .hub-howto,.diagnostics-callout,.hub-bottom { margin:1.5rem 0; padding:clamp(1.1rem,2.8vw,1.7rem); border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
-  .hub-howto h2,.diagnostics-callout h2,.hub-bottom h2 { margin:0 0 .7rem; font-size:1.25rem; }
+  .hub-howto,.diagnostics-callout,.hub-bottom,.most-common { margin:1.5rem 0; padding:clamp(1.1rem,2.8vw,1.7rem); border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .hub-howto h2,.diagnostics-callout h2,.hub-bottom h2,.most-common h2 { margin:0 0 .7rem; font-size:1.25rem; }
   .hub-howto ol { display:grid; gap:.5rem; padding-left:1.35rem; color:var(--muted); }
   .diagnostics-callout { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem 2rem; border-color:rgba(0,128,0,.5); background:linear-gradient(115deg,rgba(0,128,0,.08),transparent 65%),var(--surface); }
   .diagnostics-callout .eyebrow { margin:0 0 .35rem; }
   .diagnostics-callout p:last-child { max-width:62ch; margin:0; color:var(--muted); }
   .diagnostics-callout .button { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:44px; padding:.7rem 1rem; border-radius:.6rem; background:#006b20; color:white; font-weight:800; text-decoration:none; }
-  .hub-group { margin:2.5rem 0; }
+  .most-common { margin:1.5rem 0; padding:clamp(1.1rem,2.8vw,1.7rem); border:1px solid rgba(0,128,0,.45); border-radius:1rem; background:var(--surface); }\n  .most-common p { color:var(--muted); }\n  .most-common ol { display:grid; gap:.55rem; padding-left:1.35rem; }\n  .hub-group { margin:2.5rem 0; }
   .group-heading { margin-bottom:1rem; }
   .group-heading h2 { margin:0 0 .35rem; font-size:1.5rem; letter-spacing:-.025em; }
   .group-heading p { margin:0; color:var(--muted); }

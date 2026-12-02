@@ -216,6 +216,26 @@ faq:[
 documentedIn:[source(verify,'Messages API status mapping when ANTHROPIC_MODEL is set'),source(verify,'Route-only probe when ANTHROPIC_MODEL is unset'),source('scripts/lib/gateway.sh','gateway_check_messages; gateway_check_route_only'),source(t,'Troubleshooting table — HTTP 401; HTTP 404; HTTP 429; HTTP 502')],
 limits:'HTTP interpretations are exactly the project script mappings; owner observations are not universal gateway/provider guarantees. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is third-party and its dependencies have NOT been audited by this project. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
 },
+'gateway-timeout':{
+slug:'gateway-timeout',key:'gateway-timeout',title:'Gateway request times out during verification',
+answer:'A gateway timeout is reported as a transport failure by the project checks. The scripts use bounded connection and request times; they do not treat a timeout as a model or credential diagnosis. Check the gateway process and client environment, then use the documented verification flow without disabling timeouts or repeatedly flooding the endpoint.',
+applies:'Termux and Kali Linux (client-side checks)',symptom:'A catalogue or Messages request does not complete within the script’s configured request time.',
+cause:'The shared gateway helper uses curl with a 3-second connection timeout. Catalogue and route-only requests use a 15-second maximum; configured Messages uses 20 seconds by default, with the documented GATEWAY_MESSAGE_TIMEOUT override. Timeout is grouped with connection, DNS and TLS transport failures.',causeSource:source('scripts/lib/gateway.sh','gateway_request; gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),
+steps:[
+{text:'Check the terminal/session where the gateway was started and whether the process is still present. Review the current startup output without copying credentials or provider keys.',commands:[]},
+{text:'Do not remove the request bounds, repeatedly retry in a loop, or flood the endpoint. The documented timeout values distinguish catalogue/route-only checks from configured Messages requests.',commands:[]},
+{text:'If you need to reproduce the status, read docs/verification.md and obtain informed consent before running the authenticated verification script. With ANTHROPIC_MODEL unset it performs only the route-only probe; when set it can make a real one-token inference request.',commands:[{id:'gt-verify-termux',label:'Run bounded gateway verification after informed consent',environment:'TERMUX',code:'bash scripts/verify-installation.sh'},{id:'gt-verify-kali',label:'Run bounded gateway verification after informed consent',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}]}
+],
+verify:{text:'After the consent review, run the existing verification script once and read its gateway summary. The script groups timeouts with connection refusal, DNS and TLS transport errors; it does not emit a timeout-only root-cause diagnosis.',commands:[{id:'gt-check',label:'Run documented gateway verification',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}],meaning:'A transport timeout is FAIL in the configured Messages mapping and catalogue transport check. WARN means a request was skipped or its success was not established. PASS applies only to the specific documented check; it does not prove broader compatibility. The bind address remains UNVERIFIED.'},
+related:['gateway-connection-refused','gateway-http-errors','model-available-inference-fails'],
+faq:[
+{question:'What timeout does the project use?',answer:'The shared curl helper uses a 3-second connect timeout. Catalogue and route-only requests use 15 seconds. Configured Messages uses 20 seconds by default; GATEWAY_MESSAGE_TIMEOUT can override that value.'},
+{question:'Does a timeout prove the model is unavailable?',answer:'No. The script classifies it as a transport failure and groups it with connection refusal, DNS and TLS errors. It does not establish a model-specific cause.'},
+{question:'Should I disable the timeout or retry continuously?',answer:'No. The troubleshooting reference says not to disable timeouts or flood the endpoint. Check the local process and reachability, then use the bounded documented check.'}
+],
+documentedIn:[source('scripts/lib/gateway.sh','gateway_request; gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),source(verify,'Gateway checks; Messages API status mapping when ANTHROPIC_MODEL is set'),source(t,'Troubleshooting table — Request times out')],
+limits:'The timeout message groups multiple transport conditions and does not identify a unique cause. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is third-party; this project reviewed source only and has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
+},
 };
 export const troubleshootingGroups=[
 {title:'Install and PATH',description:'Commands, executable lookup and package selection.',slugs:['command-not-found','nodejs-lts-conflict']},

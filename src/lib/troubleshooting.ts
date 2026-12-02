@@ -18,7 +18,7 @@ const verify='docs/verification.md';
 const gh='skills/claude-code-termux/references/github-cli-setup.md';
 export const troubleshootingArticles:Record<string,TroubleshootingArticle>={
 'command-not-found':{
-slug:'command-not-found',key:'commandNotFound',title:'Command not found: node, npm, claude or gh',
+slug:'command-not-found',key:'command-not-found',title:'Command not found: node, npm, claude or gh',
 answer:"When node, npm, claude or gh cannot be found, first check which shell you are using and whether the executable is on that shell's PATH. The repository documents a Kali ~/.local/bin case, but does not claim that path exists on every device. Do not reinstall before checking.",
 applies:'Termux and Kali proot',symptom:'A command such as node, npm, claude or gh is unavailable in the shell where you are trying to use it. The project preflight lists command availability and treats missing optional commands as WARN, not a fatal error.',
 cause:'The executable may not be on the active PATH, or it may be installed in the other userspace. The repository records owner-observed tools under ~/.local/bin in Kali; this is an owner observation, not a universal path. Termux and Kali have separate package environments and homes.',
@@ -44,7 +44,7 @@ documentedIn:[source(t,'Troubleshooting table — gh, claude, node, or npm is no
 limits:'The ~/.local/bin location is owner-observed Kali evidence, not a universal install path. Native Claude Code in Termux remains UNVERIFIED and is not recommended.',statusBadges:['UNVERIFIED']
 },
 'nodejs-lts-conflict':{
-slug:'nodejs-lts-conflict',key:'nodejsLtsConflict',title:'Termux nodejs and nodejs-lts package conflict',
+slug:'nodejs-lts-conflict',key:'nodejs-lts-conflict',title:'Termux nodejs and nodejs-lts package conflict',
 answer:'Termux nodejs and nodejs-lts are mutually exclusive packages: installing one removes the other. Check which package is installed before changing anything. The project-tested reference is nodejs-lts, but an existing working runtime should not be replaced just to match that reference.',
 applies:'Termux only',symptom:'After installing or updating Node.js in Termux, the installed package or Node.js version changes. The package manager may propose removing the other Node.js package.',
 cause:'The Termux nodejs and nodejs-lts packages are mutually exclusive. The npm package depends on either one. The project tested the nodejs-lts Node.js 24 line on the owner device; Node.js 26 from nodejs was not tested by this project.',
@@ -74,7 +74,7 @@ documentedIn:[source(termux,'Update package metadata and install base tools'),so
 limits:'The owner tested nodejs-lts on one Termux device. Node.js 26 was NOT TESTED by this project; do not generalize the observed package versions.',statusBadges:['NOT TESTED']
 },
 'tmp-permission-denied':{
-slug:'tmp-permission-denied',key:'tmpPermissionDenied',title:'Permission denied when writing to /tmp in Termux',
+slug:'tmp-permission-denied',key:'tmp-permission-denied',title:'Permission denied when writing to /tmp in Termux',
 answer:'The project owner observed that Termux could not write to /tmp. Termux provides an environment-specific temporary directory through $TMPDIR and $PREFIX/tmp. Check those locations and configure the affected application to use a supported temporary path instead of changing Android system directories.',
 applies:'Termux only',symptom:'A program reports that it cannot write to /tmp while running in Termux. The repository records this as an owner-observed Termux filesystem difference.',
 cause:'Termux does not use a conventional Linux filesystem layout. Its package prefix is exposed as $PREFIX, and its temporary directory is available as $PREFIX/tmp and normally through $TMPDIR. The documented Termux observation does not establish the same restriction inside Kali.',
@@ -97,7 +97,7 @@ documentedIn:[source(termux,'Termux filesystem differences'),source(kali,'Filesy
 limits:'The permission observation is specific to the owner-reported Termux environment. Do not assume it applies to Kali proot.'
 },
 'etc-os-release-missing':{
-slug:'etc-os-release-missing',key:'etcOsReleaseMissing',title:'Why /etc/os-release is missing in Termux',
+slug:'etc-os-release-missing',key:'etc-os-release-missing',title:'Why /etc/os-release is missing in Termux',
 answer:'Termux does not provide /etc/os-release in the owner-observed environment. That absence is a documented filesystem difference, not by itself evidence of a damaged installation. The project scripts account for Termux using Termux-specific environment and path indicators; do not create a fake system release file.',
 applies:'Termux only',symptom:'A check for /etc/os-release finds no file in Termux, or a script that expects a conventional Linux release file cannot use it.',
 cause:'Termux has an Android app-specific filesystem layout rather than a conventional Linux root filesystem. The project preflight and verification scripts include Termux detection that does not require /etc/os-release.',
@@ -125,7 +125,7 @@ documentedIn:[source(t,'Troubleshooting table — /etc/os-release is missing'),s
 limits:'The missing-file statement is documented for Termux. Kali uses /etc/os-release for the project’s Kali detection.'
 },
 'nethunter-command-not-found':{
-slug:'nethunter-command-not-found',key:'nethunterCommandNotFound',title:'nh or nethunter command not found in Termux',
+slug:'nethunter-command-not-found',key:'nethunter-command-not-found',title:'nh or nethunter command not found in Termux',
 answer:'The NetHunter launcher is a Termux-side command, and its availability depends on how Kali NetHunter Rootless was installed. Check whether nh or nethunter exists in Termux, then use the one that is present. If neither is available, return to the official Rootless installation guidance.',
 applies:'Termux only (launcher); Kali proot after entry',symptom:'You cannot start the optional Kali NetHunter Rootless userspace because the Termux shell cannot resolve nh or nethunter.',
 cause:'Launcher availability differs by installation. The owner’s device had both executable files in Termux $PREFIX/bin, but the repository does not claim that every installation provides both. The official Kali guide documents nh as an abbreviation for nethunter.',
@@ -153,7 +153,7 @@ documentedIn:[source(kali,'Entering Kali'),source(t,'Troubleshooting table — n
 limits:'Both launchers were observed on the owner’s device only. The repository does not guarantee both, or either, on every installation.'
 },
 'ss-permission-denied-kali':{
-slug:'ss-permission-denied-kali',key:'ssPermissionDeniedKali',title:'ss returns permission denied in Kali proot',
+slug:'ss-permission-denied-kali',key:'ss-permission-denied-kali',title:'ss returns permission denied in Kali proot',
 answer:'The owner observed ss permission restrictions inside Kali NetHunter proot under Termux. This does not prove that the gateway is stopped. The project diagnostics deliberately avoid listener scans and do not require ss or netlink access; use the documented project checks instead.',
 applies:'Kali NetHunter Rootless proot only',symptom:'Running the ss utility inside Kali proot is denied or cannot provide the expected listener information.',
 cause:'Some Linux utilities expect kernel privileges or interfaces that an unrooted proot environment does not provide. The repository records restricted ss behavior on the owner’s device and explicitly says not to make ss a prerequisite.',

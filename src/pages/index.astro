@@ -198,6 +198,38 @@ import { sitePath } from '../config/site.mjs';
       <p class="compat-note">PASS applies only to the named check. A route-only HTTP 400 is a WARN, not proof of token validity or successful upstream inference. Catalogue availability does not guarantee a successful model request.</p>
       <a class="inline-arrow" href={sitePath('/validation/')}>Read the complete validation record <span aria-hidden="true">→</span></a>
     </section>
+    <section class="home-section validation-highlights" aria-labelledby="validation-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Evidence, with its limits attached</p>
+        <h2 id="validation-title">Validation highlights</h2>
+        <p>Selected results from the published device record. Each number is a bounded check, not a claim of general compatibility.</p>
+      </div>
+      <p class="owner-evidence-label"><span class="evidence-mark" aria-hidden="true"></span> Owner-reported device observations, not independent verification</p>
+      <div class="validation-stat-grid">
+        <article class="validation-stat" data-reveal style="--reveal-delay:0ms">
+          <p class="stat-number">51<span>/51</span></p>
+          <h3>Gateway regression · Termux</h3>
+          <p>Repeat run: 51 PASS, 0 FAIL. The first run had one intermittent failure with its test name not captured.</p>
+        </article>
+        <article class="validation-stat" data-reveal style="--reveal-delay:80ms">
+          <p class="stat-number">51<span>/51</span></p>
+          <h3>Gateway regression · Kali proot</h3>
+          <p>Recorded local mock-gateway regression: 51 PASS, 0 FAIL.</p>
+        </article>
+        <article class="validation-stat" data-reveal style="--reveal-delay:160ms">
+          <p class="stat-number">3<span>/3</span></p>
+          <h3>Python compilation · Termux</h3>
+          <p>Three compilation checks passed in the recorded Termux environment.</p>
+        </article>
+        <article class="validation-stat" data-reveal style="--reveal-delay:240ms">
+          <p class="stat-number">3<span>/3</span></p>
+          <h3>Python compilation · Kali proot</h3>
+          <p>Three compilation checks passed in the recorded Kali proot environment.</p>
+        </article>
+      </div>
+      <p class="validation-baseline">Baseline <code>584c93c</code> · 30 November 2026 · Android aarch64. These observations are not website CI results. Unresolved tests remain listed on the validation page.</p>
+      <a class="inline-arrow" href={sitePath('/validation/')}>Inspect all results and unresolved items <span aria-hidden="true">→</span></a>
+    </section>
   </div>
 </BaseLayout>
 
@@ -324,6 +356,20 @@ import { sitePath } from '../config/site.mjs';
   .inline-arrow:hover { transform:translateX(3px); }
   @media(prefers-color-scheme:light) { .compat-table thead th { background:rgba(0,128,0,.055); } }
   @media(prefers-reduced-motion:reduce) { .inline-arrow:hover { transform:none; } }
+
+
+  .owner-evidence-label { display:flex; align-items:center; gap:.65rem; margin:0 0 1rem; color:var(--muted); font-size:.8rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .evidence-mark { width:.55rem; height:.55rem; flex:none; border-radius:50%; background:var(--gold); box-shadow:0 0 .9rem rgba(255,215,0,.3); }
+  .validation-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; }
+  .validation-stat { min-width:0; padding:1.2rem; border:1px solid var(--border); border-radius:.9rem; background:linear-gradient(150deg,rgba(0,128,0,.07),transparent 60%),var(--surface); }
+  .stat-number { margin:0 0 .65rem; color:var(--link-dark); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:clamp(2.2rem,4vw,3.3rem); font-weight:800; line-height:1; letter-spacing:-.07em; }
+  .stat-number span { color:var(--muted); font-size:.58em; letter-spacing:-.04em; }
+  .validation-stat h3 { margin:0 0 .45rem; font-size:.95rem; line-height:1.35; }
+  .validation-stat p:last-child { margin:0; color:var(--muted); font-size:.82rem; line-height:1.6; }
+  .validation-baseline { margin:1rem 0; color:var(--muted); font-size:.82rem; }
+  .validation-baseline code { color:var(--text); }
+  @media(max-width:900px) { .validation-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:480px) { .validation-stat-grid { grid-template-columns:minmax(0,1fr); }.validation-stat { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:1rem; }.validation-stat .stat-number { grid-row:span 2; margin:0; }.validation-stat h3 { align-self:end; }.validation-stat p:last-child { align-self:start; } }
 
 </style>
 

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
+import { faqContent } from '../../lib/schema';
+const questions = faqContent.faq ?? [];
+const groups = [
+  { id: 'project-and-environments', title: 'Project and environments', items: questions.slice(0, 5) },
+  { id: 'gateway-and-inference', title: 'Gateway and inference', items: questions.slice(5, 8) },
+  { id: 'credentials-and-verification', title: 'Credentials and verification', items: questions.slice(8, 12) },
+  { id: 'skill-and-support', title: 'Skill and support', items: questions.slice(12, 15) }
+];
+const anchor = (question: string) => 'faq-' + question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const verifiedCommit = '2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
+const verifiedDate = '1 December 2026';
+---
+<BaseLayout pageKey="faq">
+  <article class="reference-page">
+    <p class="direct-answer">CLAUDE CODE TERMUX is an independent, open-source documentation and tooling project for a Claude Code workflow from Android. Termux is the primary shell and Kali NetHunter Rootless is optional. The local FreeLLMAPI gateway is a separate third-party project. This page explains the documented setup, its limits and safe ways to get help.</p>
+    <p class="eyebrow">Reference · Questions and answers</p>
+    <h1>FAQ: Claude Code on Android and Termux</h1>
+    <p class="lede">Short answers based on the software repository. UNVERIFIED and NOT ESTABLISHED labels describe evidence limits; they are not promises of compatibility.</p>
+
+    <nav class="faq-index panel" aria-label="Frequently asked question topics">
+      <h2>Browse by topic</h2>
+      <ul>
+        {groups.map(group => <li><a href={'#' + group.id}>{group.title}</a></li>)}
+      </ul>
+    </nav>
+
+    {groups.map(group => (
+      <section class="panel faq-group" id={group.id} aria-labelledby={group.id + '-title'}>
+        <h2 id={group.id + '-title'}>{group.title}</h2>
+        {group.items.map(item => (
+          <article class="faq-answer" id={anchor(item.question)}>
+            <h3><a href={'#' + anchor(item.question)}>{item.question}</a></h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/README.md">README.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/faq.md">docs/faq.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/architecture.md">docs/architecture.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/installation.md">docs/installation.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md">docs/verification.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/persistent-configuration.md">persistent-configuration.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/CONTRIBUTING.md">CONTRIBUTING.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/SECURITY.md">SECURITY.md</a>.
+    </p>
+    <nav class="page-links" aria-label="Related pages">
+      <a href={sitePath('/install/')}>Installation guide</a>
+      <a href={sitePath('/verify/')}>Verification guide</a>
+      <a href={sitePath('/security/')}>Security guidance</a>
+      <a href={sitePath('/troubleshooting/')}>Troubleshooting hub</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .reference-page { max-width: 68rem; margin: 0 auto; }
+  .reference-page h1 { max-width: 22ch; margin: .35rem 0 1rem; font-size: clamp(2.2rem,5vw,3.6rem); line-height: 1.05; letter-spacing: -.045em; }
+  .lede { max-width: 68ch; color: var(--muted); }
+  .panel { margin: 1.5rem 0; padding: clamp(1rem,2.8vw,1.6rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+  .faq-index ul { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; padding-left: 1.2rem; }
+  .faq-group h2 { margin-top: 0; font-size: 1.45rem; }
+  .faq-answer { padding: 1rem 0; border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
+  .faq-answer h3 { margin: 0 0 .55rem; font-size: 1.05rem; }
+  .faq-answer h3 a { color: var(--text); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+  .faq-answer p { margin: 0; max-width: 75ch; color: var(--muted); overflow-wrap: anywhere; }
+  .source-list { overflow-wrap: anywhere; line-height: 1.9; }
+  .verification-stamp { margin-top: 2rem; color: var(--muted); font-size: .88rem; }
+  @media (max-width: 420px) { .faq-index ul { display: grid; gap: .65rem; } }
+</style>

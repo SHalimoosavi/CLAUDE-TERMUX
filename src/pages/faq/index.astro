@@ -39,6 +39,12 @@ const verifiedDate = '1 December 2026';
       </section>
     ))}
 
+    <nav class="page-links" aria-label="Related pages">
+      <a href={sitePath('/install/')}>Installation guide</a>
+      <a href={sitePath('/verify/')}>Verification guide</a>
+      <a href={sitePath('/security/')}>Security guidance</a>
+      <a href={sitePath('/troubleshooting/')}>Troubleshooting hub</a>
+    </nav>
     <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
     <p class="source-list"><strong>Documented in:</strong>
       <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/README.md">README.md</a>,
@@ -50,12 +56,7 @@ const verifiedDate = '1 December 2026';
       <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/CONTRIBUTING.md">CONTRIBUTING.md</a>,
       <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/SECURITY.md">SECURITY.md</a>.
     </p>
-    <nav class="page-links" aria-label="Related pages">
-      <a href={sitePath('/install/')}>Installation guide</a>
-      <a href={sitePath('/verify/')}>Verification guide</a>
-      <a href={sitePath('/security/')}>Security guidance</a>
-      <a href={sitePath('/troubleshooting/')}>Troubleshooting hub</a>
-    </nav>
+
   </article>
 </BaseLayout>
 

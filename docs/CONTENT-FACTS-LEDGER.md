@@ -194,7 +194,7 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 
 ### 11. `model-available-inference-fails` — publish
 - Claims: available=true is catalogue state only, not a successful inference guarantee or suitability statement. The owner observed available entries returning 404, 429 and 502 on one gateway build. Some entries are safety/guard classifiers. Only a configured Messages request tests that specific model/route; broader feature compatibility is not established. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed. No provider/model recommendations.
-- Commands/checks: inspect the dashboard route/model configuration without exposing credentials; any live Messages test requires explicit informed consent and may consume quota. No model name or provider is recommended.
+- Commands/checks: the article's copy blocks check ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN and ANTHROPIC_MODEL as SET/UNSET only. A live Messages test is documented separately in /verify/ and requires explicit informed consent; it may consume quota. Never expose credentials. No model name or provider is recommended.
 - Exact script text: `Listed as available does not guarantee a request will succeed, and does not mean the model suits coding. Some entries are safety/guard classifiers.`
 - Sources: `docs/verification.md` — “Model catalogue: GET /v1/models” and “Messages API status mapping when ANTHROPIC_MODEL is set”; `scripts/lib/gateway.sh` — `gateway_check_catalogue`, `gateway_check_messages`; `skills/claude-code-termux/references/troubleshooting.md` — row “Catalogue says available but request fails”; `docs/security.md` — “Model-provider limits and compatibility” and “Privacy”.
 

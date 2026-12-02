@@ -50,6 +50,7 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
         <CopyCode id={command.id} label={command.label} environment={command.environment} code={command.code} />
       ))}
       <p class="status-meaning">{article.verify.meaning}</p>
+      <p class="status-meaning"><strong>Status guide:</strong> PASS means the named check met its documented condition. WARN means the result is unavailable or inconclusive, including a missing optional command. FAIL is used by the gateway checks for documented credential, route, provider/server or transport failures. A shell test returning non-zero is not automatically a project FAIL status.</p>
       <p><a class="inline-arrow" href={sitePath('/verify/')}>Read the verification guide <span aria-hidden="true">→</span></a></p>
     </section>
 

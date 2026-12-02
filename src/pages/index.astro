@@ -276,6 +276,19 @@ import { sitePath } from '../config/site.mjs';
         <a class="inline-arrow" href={sitePath('/verify/')}>Read verification and security boundaries <span aria-hidden="true">→</span></a>
       </div>
     </section>
+    <section class="home-builder-strip" aria-labelledby="builder-title" data-reveal>
+      <div class="builder-monogram" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 5 54 18v28L32 59 10 46V18z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 39V25l12 9 12-9v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="13" r="2" fill="#FFD700"/></svg></div>
+      <div class="builder-copy">
+        <p class="eyebrow">Built and maintained by</p>
+        <h2 id="builder-title">Syed Ali Hasan Moosavi</h2>
+        <p class="builder-role">Project builder &amp; maintainer</p>
+        <p>I build from evidence outward: inspect the source, make focused changes, verify what can be verified, and keep unknowns visible.</p>
+      </div>
+      <div class="builder-links">
+        <a href={sitePath('/developer/')}>Developer profile <span aria-hidden="true">↗</span></a>
+        <a href={sitePath('/showcase/')}>Project showcase <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -439,6 +452,22 @@ import { sitePath } from '../config/site.mjs';
   .security-link-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; margin-top:1rem; padding:1rem 1.2rem; border-left:3px solid var(--gold); background:rgba(255,215,0,.04); }
   .security-link-row p { margin:0; color:var(--muted); font-size:.86rem; }
   @media(max-width:800px) { .security-grid { grid-template-columns:minmax(0,1fr); }.security-card { display:grid; grid-template-columns:2.4rem minmax(0,1fr); column-gap:.8rem; }.security-index { grid-row:span 2; margin:0; padding-top:.1rem; }.security-card h3 { align-self:end; }.security-card p { align-self:start; } }
+
+
+  .home-builder-strip { display:grid; grid-template-columns:5rem minmax(0,1fr) auto; align-items:center; gap:1.25rem; margin-block:clamp(4rem,8vw,7rem); padding:clamp(1.2rem,3vw,2rem); border:1px solid var(--border); border-radius:1.1rem; background:linear-gradient(115deg,rgba(0,128,0,.1),transparent 55%),var(--surface); }
+  .builder-monogram { display:grid; place-items:center; width:4.6rem; height:4.6rem; border:1px solid rgba(0,128,0,.5); border-radius:1rem; background:rgba(0,128,0,.08); color:var(--link-dark); }
+  .builder-monogram svg { width:3.8rem; height:3.8rem; }
+  .builder-copy { min-width:0; }
+  .builder-copy .eyebrow { margin:0 0 .35rem; font-size:.68rem; }
+  .builder-copy h2 { margin:0; font-size:clamp(1.25rem,2.4vw,1.8rem); letter-spacing:-.03em; }
+  .builder-role { margin:.2rem 0 .45rem!important; color:var(--link-dark)!important; font-size:.82rem!important; font-weight:750; }
+  .builder-copy p:last-child { max-width:60ch; margin:0; color:var(--muted); font-size:.88rem; }
+  .builder-links { display:grid; gap:.5rem; }
+  .builder-links a { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:44px; padding:.55rem .8rem; border:1px solid var(--border); border-radius:.55rem; color:var(--text); font-size:.83rem; font-weight:750; text-decoration:none; white-space:nowrap; transition:transform .2s ease,opacity .2s ease; }
+  .builder-links a:hover { transform:translateX(3px); opacity:.85; }
+  @media(max-width:680px) { .home-builder-strip { grid-template-columns:3.8rem minmax(0,1fr); }.builder-monogram { width:3.5rem;height:3.5rem; }.builder-monogram svg { width:3rem;height:3rem; }.builder-links { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); }.builder-links a { white-space:normal; } }
+  @media(max-width:390px) { .builder-links { grid-template-columns:minmax(0,1fr); } }
+  @media(prefers-reduced-motion:reduce) { .builder-links a { transition:none!important; }.builder-links a:hover { transform:none; } }
 
 </style>
 

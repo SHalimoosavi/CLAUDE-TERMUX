@@ -162,3 +162,46 @@ Troubleshooting format: exact documented error or symptom → likely cause (labe
 
 ### Phase 4A publication gate
 Publish articles 1–6 only. Their symptoms, interpretation, safe checks and next steps are documented. Reserve 7–12 for Phase 4B and do not link them from the Phase 4A hub. No OWNER CONFIRMATION is currently required for articles 1–6. If a later claim would require an undocumented environment assumption or error string, stop and record a targeted question in docs/OWNER-CONFIRMATIONS.md rather than guessing.
+
+
+## Phase 4B publication assessment — six requested articles
+
+**Rechecked software source:** `SHalimoosavi/Claude-Code-Termux` main at `2729797d9da26c5dd1d2e11b4dfdd0b520433de8` (1 December 2026, 15:32:24 UTC). No source changes since the Phase 4A baseline. The following publication decisions are limited to the documented references and scripts.
+
+### 7. `gateway-connection-refused` — publish
+- Claims: the gateway may not be running, may have exited, or may not be reachable from the client's environment. Connection refusal, DNS, TLS and timeout are transport failures. The effective bind address remains UNVERIFIED; a client URL is not evidence of the listener address.
+- Commands/checks: inspect the gateway terminal where it was started and confirm the configured client URL/environment without displaying credentials; if a live check is needed, explain consent and use the documented verification script only after explicit consent.
+- Exact script text: `Messages API request failed: connection refused, DNS, TLS, or timeout error.` (Messages transport failure; not a quoted raw curl error.)
+- Sources: `skills/claude-code-termux/references/troubleshooting.md` — row “Gateway connection refused/no response”; `docs/verification.md` — “Gateway checks” and “Messages API status mapping when ANTHROPIC_MODEL is set”; `scripts/lib/gateway.sh` — `gateway_request`, `gateway_check_messages`; `skills/claude-code-termux/references/freellmapi-setup.md` — “Stop, restart, and diagnose” and “Bind address”.
+
+### 8. `gateway-http-errors` — publish
+- Claims: with ANTHROPIC_MODEL SET, 401/403 are credential rejection FAIL; 404 is model-not-found or route-unavailable FAIL; 429 is reachable/rate-limited WARN; 5xx (including owner-observed 502) is gateway/provider FAIL. With ANTHROPIC_MODEL UNSET, route-only 400 is WARN and proves only that the route responded; it does not validate the token or prove inference. Route-only probes never PASS. Interpret only these documented mappings.
+- Commands/checks: SET/UNSET presence checks only; do not print headers, response bodies or credentials. Live configured inference is opt-in and may consume quota.
+- Exact script messages: `Gateway rejected credentials (HTTP 401).`; `Model not found or route unavailable (HTTP 404).`; `Messages API is reachable but rate-limited (HTTP 429).`; `Gateway/provider error (HTTP 502).`; route-only 400: `Messages API route returned HTTP 400. This route-only probe cannot confirm that the token is valid; only a 2xx model request can.`
+- Sources: `docs/verification.md` — “Messages API status mapping when ANTHROPIC_MODEL is set” and “Route-only probe when ANTHROPIC_MODEL is unset”; `scripts/lib/gateway.sh` — `gateway_check_messages`, `gateway_check_route_only`; `skills/claude-code-termux/references/troubleshooting.md` — rows “HTTP 401”, “HTTP 404”, “HTTP 429”, “HTTP 502”.
+
+### 9. `gateway-timeout` — publish
+- Claims: connection/DNS/TLS/timeout are transport FAIL. The shared request helper sets a 3-second connect timeout; catalogue and route-only requests use 15 seconds; configured Messages uses 20 seconds by default and permits the documented GATEWAY_MESSAGE_TIMEOUT override. Do not disable bounds or flood the endpoint. Bind address remains UNVERIFIED.
+- Commands/checks: inspect gateway process/terminal and run bounded verification only after reading consent requirements; never use listener-address assumptions.
+- Exact script text: `Messages API request failed: connection refused, DNS, TLS, or timeout error.` (The script groups timeout with other transport failures; it does not emit a timeout-only message.)
+- Sources: `scripts/lib/gateway.sh` — `gateway_request`, `gateway_check_catalogue`, `gateway_check_messages`, `gateway_check_route_only`; `docs/verification.md` — “Gateway checks” and “Messages API status mapping when ANTHROPIC_MODEL is set”; `skills/claude-code-termux/references/troubleshooting.md` — row “Request times out”.
+
+### 10. `github-cli-auth` — publish
+- Claims: gh auth status confirms account authentication only; it does not grant access to every repository. Repository access also depends on account role, token scope/fine-grained repository selection, organization SSO and repository rules. Termux and Kali have separate homes and gh authentication state.
+- Commands/checks: `gh auth status`; `gh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission`. Never use `gh auth token` or `--show-token`; never request or display a token.
+- Exact error: no universal repository-denied message is documented; use “no quoted message documented”.
+- Sources: `skills/claude-code-termux/references/github-cli-setup.md` — “Scopes and permissions are not interchangeable”, “Discover a repository and inspect permissions”, “Troubleshoot authentication safely”; `docs/security.md` — “GitHub authentication and permissions”.
+
+### 11. `model-available-inference-fails` — publish
+- Claims: available=true is catalogue state only, not a successful inference guarantee or suitability statement. The owner observed available entries returning 404, 429 and 502 on one gateway build. Some entries are safety/guard classifiers. Only a configured Messages request tests that specific model/route; broader feature compatibility is not established. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed. No provider/model recommendations.
+- Commands/checks: the article's copy blocks check ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN and ANTHROPIC_MODEL as SET/UNSET only. A live Messages test is documented separately in /verify/ and requires explicit informed consent; it may consume quota. Never expose credentials. No model name or provider is recommended.
+- Exact script text: `Listed as available does not guarantee a request will succeed, and does not mean the model suits coding. Some entries are safety/guard classifiers.`
+- Sources: `docs/verification.md` — “Model catalogue: GET /v1/models” and “Messages API status mapping when ANTHROPIC_MODEL is set”; `scripts/lib/gateway.sh` — `gateway_check_catalogue`, `gateway_check_messages`; `skills/claude-code-termux/references/troubleshooting.md` — row “Catalogue says available but request fails”; `docs/security.md` — “Model-provider limits and compatibility” and “Privacy”.
+
+### 12. `credential-set-unset-check` — publish
+- Claims: project scripts report ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN and optional ANTHROPIC_MODEL as SET/UNSET only. SET does not prove validity. Never print, echo, cat, dump, screenshot or request a secret value or credential file. Persistent configuration uses hidden input and a private file; the docs warn that command arguments can expose secrets through shell history, terminal scrollback, process listings and logs. Security guidance says commands run with the process's permissions can read its process environment; pattern-based deny rules are not a security boundary. Scripts use umask 077 and private temporary auth-header files with EXIT/INT/TERM cleanup; forced kill/device crash may bypass traps.
+- Commands/checks: exact safe presence check from `CLAUDE.md`: `[ -n "${ANTHROPIC_AUTH_TOKEN:-}" ] && echo SET || echo UNSET`; `scripts/diagnose.sh` checks the three variables using SET/UNSET only. No command may print a secret value.
+- Exact output: `SET` or `UNSET` only; no secret-bearing error string is documented.
+- Sources: `CLAUDE.md` — “safe token-presence rule” and “verification consent”; `docs/security.md` — “Credentials and environment files”, “Claude Code project guardrails”, “Safe support and troubleshooting”; `skills/claude-code-termux/references/persistent-configuration.md` — “Create a private environment file” and “Load it from your shell startup file”; `docs/verification.md` — “Credentials and temporary files”; `scripts/diagnose.sh` — “Environment variables (presence only; values are never displayed)”; `scripts/lib/gateway.sh` — `gateway_prepare_auth` and cleanup traps.
+
+**Publication decision:** all six articles 7–12 are supported by current repository documentation and scripts. No owner confirmation is required for these six. Keep the gateway bind address UNVERIFIED, keep FreeLLMAPI wording exactly as already published (“This project has **NOT audited FreeLLMAPI's dependencies**”), and do not turn the route-only 400 into an inference success claim.

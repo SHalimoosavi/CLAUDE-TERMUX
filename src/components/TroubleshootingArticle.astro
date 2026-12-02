@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyCode from './CopyCode.astro';
 import { sitePath } from '../config/site.mjs';
-import type { TroubleshootingArticle } from '../lib/troubleshooting';
+import { troubleshootingArticles, type TroubleshootingArticle } from '../lib/troubleshooting';
 const { article } = Astro.props as { article: TroubleshootingArticle };
 const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
 ---
@@ -57,11 +57,12 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
     <section class="article-panel" aria-labelledby="still-fails-title">
       <h2 id="still-fails-title">If it still fails</h2>
       <p>Keep the original error context, check the active environment again, and avoid deleting configuration or reinstalling packages as a first response. Do not share credentials or unreviewed diagnostic output.</p>
+      <h3>Related fixes</h3>
       <ul class="next-links">
         <li><a href={sitePath('/troubleshooting/')}>Return to the troubleshooting hub</a></li>
         <li><a href={sitePath('/architecture/')}>Review the architecture and environment boundaries</a></li>
         {article.related.map((slug) => (
-          <li><a href={sitePath('/troubleshooting/' + slug + '/')}>Related: {slug.replaceAll('-', ' ')}</a></li>
+          <li><a href={sitePath('/troubleshooting/' + slug + '/')}>{troubleshootingArticles[slug]?.title ?? slug.replaceAll('-', ' ')}</a></li>
         ))}
         <li><a href={issueUrl}>Report a reproducible issue on GitHub</a></li>
       </ul>
@@ -93,7 +94,7 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
       <a href={sitePath('/verify/')}>Verify</a>
       <a href={sitePath('/install/')}>Install</a>
       <a href={sitePath('/architecture/')}>Architecture</a>
-      {article.related.map((slug) => <a href={sitePath('/troubleshooting/' + slug + '/')}>{slug.replaceAll('-', ' ')}</a>)}
+      {article.related.map((slug) => <a href={sitePath('/troubleshooting/' + slug + '/')}>{troubleshootingArticles[slug]?.title ?? slug.replaceAll('-', ' ')}</a>)}
     </nav>
   </article>
 </BaseLayout>
@@ -104,7 +105,9 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
   :global(.command-sample) { min-width:0; max-width:100%; }
   :global(.command-sample pre) { min-width:0; max-width:100%; box-sizing:border-box; }
   @media(max-width:480px) {
-    :global(.command-sample pre) { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+    :global(.troubleshooting-article .command-sample pre),
+    :global(.troubleshooting-article .command-sample pre code) { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+    :global(.troubleshooting-article .command-sample pre) { overflow-x:hidden; }
     .source-panel a { overflow-wrap:anywhere; }
   }
   .troubleshooting-article h1 { max-width: 19ch; margin: .35rem 0 1rem; font-size: clamp(2rem,5vw,3.5rem); line-height:1.08; letter-spacing:-.045em; }
@@ -123,7 +126,7 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
   .faq-item { padding:.9rem 0; border-top:1px solid var(--border); }
   .faq-item:first-of-type { border-top:0; }
   .faq-item h3 { margin:0 0 .4rem; font-size:1rem; }
-  .faq-item p { margin:0; color:var(--muted); }
+  .faq-item p { margin:0; color:var(--muted); overflow-wrap:anywhere; }
   .article-footer-links { display:flex; flex-wrap:wrap; gap:.55rem 1rem; margin:1.5rem 0 2rem; padding:1rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
   .article-footer-links a { min-height:2rem; display:inline-flex; align-items:center; font-weight:700; }
   @media(max-width:480px) { .article-footer-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }.article-footer-links a { overflow-wrap:anywhere; } }

@@ -39,9 +39,9 @@ import { troubleshootingArticles, troubleshootingGroups } from '../../lib/troubl
     </section>
 
     {troubleshootingGroups.map((group) => (
-      <section class="hub-group" aria-labelledby={'group-' + group.title.toLowerCase().replaceAll(' ','-')}>
+      <section class="hub-group" aria-labelledby={'group-' + group.title.toLowerCase().replaceAll(' ','-').replaceAll('/','-')}>
         <div class="group-heading">
-          <h2 id={'group-' + group.title.toLowerCase().replaceAll(' ','-')}>{group.title}</h2>
+          <h2 id={'group-' + group.title.toLowerCase().replaceAll(' ','-').replaceAll('/','-')}>{group.title}</h2>
           <p>{group.description}</p>
         </div>
         <div class="article-list">

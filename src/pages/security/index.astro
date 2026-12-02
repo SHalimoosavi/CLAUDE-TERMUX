@@ -16,7 +16,7 @@ const verifiedDate = '1 December 2026';
       <p>Treat the unified gateway API token, provider API keys, GitHub authentication credentials, passwords, private keys and any credential embedded in a URL or configuration value as secrets. Never commit them, include them in screenshots or transcripts, paste them into chat, or put them in command-line arguments.</p>
       <p>The documented persistent configuration keeps the unified client key in a private file outside the repository: <code>$HOME/.config/claude-code-termux/gateway.env</code> in the Kali/Linux home. The reference uses hidden input, creates the file with mode <code>600</code>, and reports variable presence only as <strong>SET</strong> or <strong>UNSET</strong>. Provider credentials are separate and are entered in the FreeLLMAPI dashboard.</p>
       <p>Never print secret values, dump the environment, display credential files or request headers. Inspect staged changes before committing. If a credential may have been exposed, revoke or rotate it at the issuing service first; deleting a local file does not invalidate a leaked credential.</p>
-      <p><strong>Safe presence check:</strong> report only whether a variable is set. Do not replace this with a command that prints the value.</p>
+      <p><strong>[KALI LINUX] Safe presence check:</strong> report only whether the variable is set. Do not replace this with a command that prints the value.</p>
       <pre><code>[ -n "${ANTHROPIC_AUTH_TOKEN:-}" ] && echo SET || echo UNSET</code></pre>
     </section>
 

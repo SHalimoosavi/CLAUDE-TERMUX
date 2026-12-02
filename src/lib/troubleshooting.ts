@@ -56,8 +56,8 @@ steps:[
 ]},
 {text:'If either nodejs or nodejs-lts is already installed and working, keep it unless you have a specific reason to switch. Do not run the alternate package install as a routine update.',commands:[]},
 {text:'Only if neither Node.js package is installed, use the documented reference package. Install npm only if it is absent. Review the package manager proposal and cancel if it would replace a runtime you intend to keep.',commands:[
-{id:'nlt-install',label:'Install the reference package only when neither is installed',environment:'TERMUX',code:'pkg update\npkg install nodejs-lts'},
-{id:'nlt-npm',label:'Install npm only when it is not installed',environment:'TERMUX',code:'pkg install npm'}
+{id:'nlt-install',label:'Install the reference package only when neither is installed',environment:'TERMUX',code:"if ! pkg list-installed | grep -qE '^(nodejs|nodejs-lts)/'; then\n  pkg update\n  pkg install nodejs-lts\nelse\n  printf 'SKIP: a Node.js package is already installed.\\n'\nfi"},
+{id:'nlt-npm',label:'Install npm only when it is not installed',environment:'TERMUX',code:"if ! pkg list-installed | grep -q '^npm/'; then\n  pkg install npm\nelse\n  printf 'SKIP: npm is already installed.\\n'\nfi"}
 ]}
 ],
 verify:{text:'Repeat the installed-package check and version check. Confirm one of the mutually exclusive Node.js packages is installed and that the version command resolves. Compare FreeLLMAPI’s pinned engine range in its setup reference if you are preparing that separate project.',commands:[
@@ -81,7 +81,7 @@ cause:'Termux does not use a conventional Linux filesystem layout. Its package p
 causeSource:source(termux,'Termux filesystem differences'),
 steps:[
 {text:'Inspect the temporary-directory variable and test whether the provided locations exist and are writable.',commands:[
-{id:'tmp-check',label:'Check Termux temporary directories',environment:'TERMUX',code:'printf \'TMPDIR=%s\\n\' "$TMPDIR"\ntest -d "$TMPDIR" && test -w "$TMPDIR"\ntest -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"'}
+{id:'tmp-check',label:'Check Termux temporary directories',environment:'TERMUX',code:'printf \'TMPDIR=%s\\n\' "$TMPDIR"\nif test -d "$TMPDIR" && test -w "$TMPDIR"; then printf "TMPDIR is writable\\n"; else printf "TMPDIR is unavailable or not writable\\n"; fi\nif test -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"; then printf "PREFIX/tmp is writable\\n"; else printf "PREFIX/tmp is unavailable or not writable\\n"; fi'}
 ]},
 {text:'Where the affected application supports a configurable temporary directory, configure it to use $TMPDIR or $PREFIX/tmp. Consult that application’s own documentation for its setting; this repository does not prescribe a universal application-specific flag.',commands:[]},
 {text:'Do not create, chmod or otherwise modify Android system directories to make /tmp writable.',commands:[]}

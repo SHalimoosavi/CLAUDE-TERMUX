@@ -2,7 +2,7 @@ import puppeteer from 'puppeteer-core';
 
 const origin='http://127.0.0.1:4173';
 const base='/CLAUDE-TERMUX';
-const pages=['/','/developer/','/showcase/','/install/','/verify/','/architecture/','/validation/','/troubleshooting/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/404.html'];
+const pages=['/','/developer/','/showcase/','/install/','/verify/','/architecture/','/validation/','/faq/','/security/','/skill/','/troubleshooting/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/404.html'];
 const executablePath=process.env.CHROME_PATH||process.env.CHROMIUM_PATH||'/usr/bin/google-chrome';
 const browser=await puppeteer.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const errors=[];
@@ -30,7 +30,7 @@ try{
       if(result.overflow)errors.push('home '+width+'px '+scheme+': horizontal overflow '+result.scrollWidth+'px at '+result.innerWidth+'px');
     }
   }
-  const copyPages=['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/'];
+  const copyPages=['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/skill/'];
   for(const route of copyPages){
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
     await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});

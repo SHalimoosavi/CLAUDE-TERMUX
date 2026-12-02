@@ -161,6 +161,43 @@ import { sitePath } from '../config/site.mjs';
         <a class="button" href={sitePath('/architecture/')}>Explore the full architecture <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <section class="home-section compatibility-section" aria-labelledby="compatibility-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Compatibility, stated carefully</p>
+        <h2 id="compatibility-title">Works on / compatibility</h2>
+        <p>These are bounded observations from one owner-reported Android aarch64 device—not a universal support matrix or independent verification.</p>
+      </div>
+      <div class="compat-table-wrap" data-reveal>
+        <table class="compat-table">
+          <caption>Owner-reported device observations · baseline 584c93c · 30 November 2026</caption>
+          <thead><tr><th scope="col">Environment or check</th><th scope="col">Status</th><th scope="col">What the record actually says</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Termux · primary shell</th>
+              <td><span class="status-badge pass">PASS</span></td>
+              <td>Gateway regression repeat 51 PASS, 0 FAIL; Python compilation 3/3; Bash syntax and IPv4 loopback smoke test passed. Claude Code and gateway setup were not run in Termux.</td>
+            </tr>
+            <tr>
+              <th scope="row">Kali NetHunter Rootless · proot</th>
+              <td><span class="status-badge pass">PASS</span> <span class="status-badge warn">WARN</span></td>
+              <td>Gateway regression 51 PASS, 0 FAIL; installation verification 12 PASS, 1 WARN; diagnostics 1 PASS, 1 WARN; Python compilation 3/3. One Claude Code request returned CLAUDE_GATEWAY_OK.</td>
+            </tr>
+            <tr>
+              <th scope="row">Native Claude Code in Termux</th>
+              <td><span class="status-badge unverified">UNVERIFIED</span></td>
+              <td>Not installed or tested in the recorded Termux environment; this project does not recommend this path.</td>
+            </tr>
+            <tr>
+              <th scope="row">Effective gateway bind address</th>
+              <td><span class="status-badge untested">UNTESTED</span></td>
+              <td>The effective listener/bind address was not established. A client URL does not prove the actual listener address.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compat-note">PASS applies only to the named check. A route-only HTTP 400 is a WARN, not proof of token validity or successful upstream inference. Catalogue availability does not guarantee a successful model request.</p>
+      <a class="inline-arrow" href={sitePath('/validation/')}>Read the complete validation record <span aria-hidden="true">→</span></a>
+    </section>
   </div>
 </BaseLayout>
 
@@ -272,6 +309,21 @@ import { sitePath } from '../config/site.mjs';
   .motion-ready .architecture-card.is-visible { opacity:1; transform:translateY(0); }
   @media(max-width:620px) { .architecture-equivalent { grid-template-columns:minmax(0,1fr); }.architecture-equivalent h3 { grid-column:auto; }.architecture-equivalent .button { justify-self:start;white-space:normal; } }
   @media(prefers-reduced-motion:reduce) { .architecture-card.is-visible .architecture-pulse { animation:none!important;opacity:0!important; }.motion-ready .architecture-card { opacity:1!important;transform:none!important;transition:none!important; }.architecture-equivalent .button:hover { transform:none; } }
+
+
+  .compat-table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:1rem; background:var(--surface); overscroll-behavior-inline:contain; }
+  .compat-table { width:100%; min-width:43rem; border-collapse:collapse; text-align:left; font-size:.86rem; line-height:1.55; }
+  .compat-table caption { padding:1rem 1.1rem; color:var(--muted); text-align:left; font-size:.78rem; }
+  .compat-table th,.compat-table td { padding:.9rem 1rem; border-top:1px solid var(--border); vertical-align:top; }
+  .compat-table thead th { background:rgba(0,128,0,.07); color:var(--text); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; }
+  .compat-table tbody th { width:13rem; color:var(--text); font-weight:750; }
+  .compat-table tbody td { color:var(--muted); }
+  .compat-table .status-badge { margin:.1rem .2rem .1rem 0; }
+  .compat-note { margin:1rem 0; color:var(--muted); font-size:.84rem; }
+  .inline-arrow { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; color:var(--link-dark); font-weight:800; text-decoration:none; }
+  .inline-arrow:hover { transform:translateX(3px); }
+  @media(prefers-color-scheme:light) { .compat-table thead th { background:rgba(0,128,0,.055); } }
+  @media(prefers-reduced-motion:reduce) { .inline-arrow:hover { transform:none; } }
 
 </style>
 

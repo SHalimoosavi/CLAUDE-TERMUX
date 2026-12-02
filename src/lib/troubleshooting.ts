@@ -236,6 +236,27 @@ faq:[
 documentedIn:[source('scripts/lib/gateway.sh','gateway_request; gateway_check_catalogue; gateway_check_messages; gateway_check_route_only'),source(verify,'Gateway checks; Messages API status mapping when ANTHROPIC_MODEL is set'),source(t,'Troubleshooting table — Request times out')],
 limits:'The timeout message groups multiple transport conditions and does not identify a unique cause. The effective gateway bind address remains UNVERIFIED. FreeLLMAPI is third-party; this project reviewed source only and has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
 },
+'github-cli-auth':{
+slug:'github-cli-auth',key:'github-cli-auth',title:'GitHub CLI authenticated but repository access is denied',
+answer:'GitHub CLI authentication and repository permission are different checks. gh auth status identifies the account authenticated in the current environment; it does not grant access to every repository. Check the target repository’s viewerPermission and the documented account, token-selection, SSO and repository-rule conditions before changing scopes or asking an administrator for access.',
+applies:'Termux and Kali Linux',symptom:'gh auth status succeeds, but a repository operation reports that the authenticated account cannot access or write to the intended repository.',
+cause:'The GitHub CLI reference states that authentication identifies the account but does not grant repository access. Access also depends on the account’s repository role, token scope or fine-grained repository selection, organization SSO and repository rules. Termux and Kali have separate homes and gh authentication state.',causeSource:source(gh,'Scopes and permissions are not interchangeable'),
+steps:[
+{text:'Check authentication in the same environment where the failing GitHub operation runs. Termux and Kali have separate local gh configuration and may be logged into different accounts.',commands:[{id:'gha-status-termux',label:'Check GitHub CLI authentication in Termux',environment:'TERMUX',code:'gh auth status'},{id:'gha-status-kali',label:'Check GitHub CLI authentication in Kali',environment:'KALI LINUX',code:'gh auth status'}]},
+{text:'If authentication is active but repository access is denied, inspect the target repository’s viewerPermission. Replace OWNER/REPOSITORY with the intended repository; do not include a token or credential in the command.',commands:[{id:'gha-permission-termux',label:'Inspect repository role in Termux',environment:'TERMUX',code:'gh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission'},{id:'gha-permission-kali',label:'Inspect repository role in Kali',environment:'KALI LINUX',code:'gh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission'}]},
+{text:'Check the account role, fine-grained token repository selection, organization SSO and repository rules. If the role lacks the required access, ask a repository administrator for that specific permission. Do not request broad scopes as a workaround.',commands:[]}
+],
+verify:{text:'Run gh auth status and then gh repo view for the exact target repository. Review viewerPermission rather than treating an authenticated account as proof of read/write access.',commands:[{id:'gha-verify',label:'Verify authentication and repository permission',environment:'TERMUX OR KALI LINUX',code:'gh auth status\ngh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission'}],meaning:'gh auth status confirms only the account authentication state in this environment. viewerPermission reports the account’s repository role. A read-only role does not establish push permission; organization SSO and repository rules may also apply. Never share unreviewed command output.'},
+related:['credential-set-unset-check','command-not-found','gateway-connection-refused'],
+faq:[
+{question:'Does gh auth status succeeding mean I can push?',answer:'No. It confirms authentication only. Repository role, token scope or fine-grained repository selection, organization SSO and repository rules also affect access.'},
+{question:'How do I check my repository role?',answer:'Use gh repo view OWNER/REPOSITORY --json nameWithOwner,defaultBranchRef,viewerPermission for the intended repository.'},
+{question:'Should I add every available token scope?',answer:'No. The reference says to request only the scopes needed for your own operations and add a scope only when a specific operation reports that it is required.'},
+{question:'Can Termux and Kali use the same gh login automatically?',answer:'No. They have separate home directories and local gh configuration. Authenticate in each environment that needs GitHub access.'}
+],
+documentedIn:[source(gh,'Authenticate in each environment'),source(gh,'Scopes and permissions are not interchangeable'),source(gh,'Discover a repository and inspect permissions'),source(gh,'Troubleshoot authentication safely'),source('docs/security.md','GitHub authentication and permissions')],
+limits:'The guide does not define a universal repository-denied error string. No token value is needed or requested; never use gh auth token or --show-token. Authentication and repository permission must be evaluated separately.'
+},
 };
 export const troubleshootingGroups=[
 {title:'Install and PATH',description:'Commands, executable lookup and package selection.',slugs:['command-not-found','nodejs-lts-conflict']},

@@ -41,7 +41,7 @@ faq:[
 {question:'Is native Claude Code in Termux supported?',answer:'Native Claude Code in Termux remains UNVERIFIED and is not recommended by this project. The owner-reported CLI path is Kali NetHunter proot.'}
 ],
 documentedIn:[source(t,'PATH and tool lookup'),source(kali,'Tool versions are environment-specific'),source('scripts/preflight.sh','Command availability')],
-limits:'The ~/.local/bin location is owner-observed Kali evidence, not a universal install path. Native Claude Code in Termux remains UNVERIFIED and is not recommended.'
+limits:'The ~/.local/bin location is owner-observed Kali evidence, not a universal install path. Native Claude Code in Termux remains UNVERIFIED and is not recommended.',statusBadges:['UNVERIFIED']
 },
 'nodejs-lts-conflict':{
 slug:'nodejs-lts-conflict',key:'nodejsLtsConflict',title:'Termux nodejs and nodejs-lts package conflict',
@@ -71,7 +71,7 @@ faq:[
 {question:'Should I switch a working Node.js installation?',answer:'No, not merely to match the reference. The docs say to keep an existing working installation unless you have a specific reason to change it.'}
 ],
 documentedIn:[source(termux,'Update package metadata and install base tools'),source(t,'Node.js/npm version changed after package install'),source('skills/claude-code-termux/references/freellmapi-setup.md','Install and start the local development build')],
-limits:'The owner tested nodejs-lts on one Termux device. Node.js 26 was NOT TESTED by this project; do not generalize the observed package versions.'
+limits:'The owner tested nodejs-lts on one Termux device. Node.js 26 was NOT TESTED by this project; do not generalize the observed package versions.',statusBadges:['NOT TESTED']
 },
 'tmp-permission-denied':{
 slug:'tmp-permission-denied',key:'tmpPermissionDenied',title:'Permission denied when writing to /tmp in Termux',
@@ -173,7 +173,7 @@ faq:[
 {question:'Can diagnose.sh safely check the gateway?',answer:'It can send authenticated gateway requests when the required variables are configured. Read docs/verification.md first and obtain informed consent before running it.'}
 ],
 documentedIn:[source(kali,'Proot and Android host behavior'),source(t,'ss returns permission denied in Kali'),source('scripts/diagnose.sh','No listener scan was attempted'),source(verify,'Gateway checks')],
-limits:'The ss permission observation is owner-reported for Kali proot. The effective gateway listener/bind address remains UNVERIFIED.'
+limits:'The ss permission observation is owner-reported for Kali proot. The effective gateway listener/bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
 }
 };
 export const troubleshootingGroups=[

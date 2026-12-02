@@ -175,6 +175,26 @@ faq:[
 documentedIn:[source(kali,'Proot and Android host behavior'),source(t,'Troubleshooting table — ss returns permission denied in Kali'),source('scripts/diagnose.sh','No listener scan was attempted'),source(verify,'Gateway checks')],
 limits:'The ss permission observation is owner-reported for Kali proot. The effective gateway listener/bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
 }
+'gateway-connection-refused':{
+slug:'gateway-connection-refused',key:'gateway-connection-refused',title:'Gateway connection refused or no response',
+answer:'When a gateway request is refused or cannot reach the service, treat it as a transport failure—not proof of a particular bind address. The gateway may have stopped, exited, or be unreachable from the client environment. Check the process terminal and configured client environment first; the effective listener address remains UNVERIFIED.',
+applies:'Termux and Kali Linux (client-side checks)',symptom:'A configured gateway request cannot connect, is refused, or returns no usable response from the client environment.',
+cause:'The troubleshooting reference lists three possibilities: the gateway may not be running, may have exited, or may not be reachable from the client environment. Connection refusal is grouped with DNS, TLS and timeout transport failures. A client URL does not establish the process listener address.',causeSource:source(t,'Troubleshooting table — Gateway connection refused/no response'),
+steps:[
+{text:'Check the terminal/session where FreeLLMAPI was started and review its current process output. Do not infer the bind address from the client URL, and do not scan listeners as a substitute for the documented checks.',commands:[]},
+{text:'Confirm the client environment and its SET/UNSET configuration without printing values. Read the verification guide before any gateway request; the scripts send an authenticated catalogue request and a Messages route/model request when configured.',commands:[{id:'gcr-verify-termux',label:'Run gateway verification after informed consent',environment:'TERMUX',code:'bash scripts/verify-installation.sh'},{id:'gcr-verify-kali',label:'Run gateway verification after informed consent',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}]},
+{text:'If the gateway process has stopped, follow the pinned FreeLLMAPI setup reference to restart the reviewed checkout. Confirm its revision and review startup output first; do not run it as root or invent a service command.',commands:[]}
+],
+verify:{text:'After reading the consent warning in docs/verification.md, run the documented verification script in the environment where Claude Code is configured. It reports transport failures without printing the response body or credential.',commands:[{id:'gcr-check',label:'Run the documented gateway verification',environment:'KALI LINUX',code:'bash scripts/verify-installation.sh'}],meaning:'PASS applies only to the individual documented check. A connection/DNS/TLS/timeout result is FAIL (transport failure); a skipped prerequisite is WARN. The script result does not establish the effective listener bind address, which remains UNVERIFIED.'},
+related:['gateway-http-errors','gateway-timeout','credential-set-unset-check'],
+faq:[
+{question:'Does connection refused prove the gateway is stopped?',answer:'No. The repository lists a stopped or exited gateway and an environment reachability problem as possible explanations. The symptom alone does not distinguish them.'},
+{question:'Can I use the client URL to confirm the listening address?',answer:'No. The project explicitly says the effective listener address remains UNVERIFIED and a client URL does not prove the process bind address.'},
+{question:'Should I run the live verification script immediately?',answer:'Read docs/verification.md first. The configured checks send an authenticated GET /v1/models and a Messages request; obtain informed consent before running them.'}
+],
+documentedIn:[source(t,'Troubleshooting table — Gateway connection refused/no response'),source(verify,'Gateway checks; Messages API status mapping when ANTHROPIC_MODEL is set'),source('scripts/lib/gateway.sh','gateway_request; gateway_check_messages'),source('skills/claude-code-termux/references/freellmapi-setup.md','Stop, restart, and diagnose; Bind address')],
+limits:'The effective gateway bind address on the owner device remains UNVERIFIED. FreeLLMAPI is third-party; this project reviewed the pinned source only and has NOT audited its dependencies. Provider availability, quotas, privacy and compatibility vary; free inference is not guaranteed.',statusBadges:['UNVERIFIED']
+},
 };
 export const troubleshootingGroups=[
 {title:'Install and PATH',description:'Commands, executable lookup and package selection.',slugs:['command-not-found','nodejs-lts-conflict']},

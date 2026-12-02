@@ -1,4 +1,4 @@
-export type Environment = 'TERMUX' | 'KALI LINUX';
+export type Environment = 'TERMUX' | 'KALI LINUX' | 'TERMUX OR KALI LINUX';
 export interface CommandBlock { id:string; label:string; environment:Environment; code:string }
 export interface TroubleshootingArticle {
   slug:string; key:string; title:string; answer:string; applies:string;
@@ -8,7 +8,7 @@ export interface TroubleshootingArticle {
   related:string[];
   faq:{question:string;answer:string}[];
   documentedIn:{label:string;url:string}[];
-  limits:string;
+  limits:string; statusBadges?:string[];
 }
 const source=(path:string,section:string)=>({label:path+' — '+section,url:'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/'+path});
 const t='skills/claude-code-termux/references/troubleshooting.md';

@@ -18,7 +18,7 @@ const verifiedDate = '1 December 2026';
       <p>Never print secret values, dump the environment, display credential files or request headers. Inspect staged changes before committing. If a credential may have been exposed, revoke or rotate it at the issuing service first; deleting a local file does not invalidate a leaked credential.</p>
       <p><strong>[KALI LINUX] Safe presence check:</strong> report only whether the variable is set. Do not replace this with a command that prints the value.</p>
       <pre><code># [KALI LINUX]
-[ -n "&#36;&#123;ANTHROPIC_AUTH_TOKEN:-&#125;" ] && echo SET || echo UNSET</code></pre>
+[ -n "&#36;&#123;ANTHROPIC_AUTH_TOKEN:-&#125;" ] &amp;&amp; echo SET || echo UNSET</code></pre>
     </section>
 
     <section class="panel">

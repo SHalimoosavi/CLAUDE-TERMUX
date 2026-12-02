@@ -22,3 +22,9 @@
 
 ## Limitations
 Google and Bing ignore the keywords meta tag. No ranking, answer-engine visibility, GEO outcome or AI citation is guaranteed. Original evidence-based content is the substantive advantage. Planned pages remain unpublished until their phase.
+
+## Phase 5A owner confirmation record
+
+- [x] Phase 5A source baseline rechecked: software repository main is unchanged at 2729797d9da26c5dd1d2e11b4dfdd0b520433de8 (1 December 2026, 15:32:24 UTC).
+- [ ] Website repository has no LICENSE file at the Phase 5A base commit. Per owner instruction, do not create a website LICENSE in Phase 5A or Phase 5B; the /license/ page reproduces the separate software repository's MIT LICENSE and clearly scopes it to that software repository.
+- [ ] Any new claim not documented in the pinned software source must be confirmed by the owner before publication; omit it until confirmed.

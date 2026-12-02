@@ -289,6 +289,35 @@ import { sitePath } from '../config/site.mjs';
         <a href={sitePath('/showcase/')}>Project showcase <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <section class="home-section home-faq" aria-labelledby="home-faq-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Straight answers</p>
+        <h2 id="home-faq-title">Frequently asked questions</h2>
+        <p>What the toolkit does, what it does not promise, and where the evidence stops.</p>
+      </div>
+      <div class="faq-grid" data-reveal>
+        <article class="faq-item">
+          <h3>What is CLAUDE CODE TERMUX?</h3>
+          <p>It is an open-source toolkit of documentation, read-only verification scripts and a reusable Claude Code skill for configuring and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. FreeLLMAPI is a separate upstream gateway, not bundled.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is it an official Anthropic product?</h3>
+          <p>No. It is an independent community project and is not affiliated with, endorsed by, or supported by Anthropic.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does the workflow require Kali?</h3>
+          <p>No. Termux is the primary shell and Kali NetHunter Rootless is optional. The owner-reported Claude Code CLI path is Kali proot; native Claude Code in Termux remains UNVERIFIED and is not recommended.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is native Claude Code in Termux supported?</h3>
+          <p>That path remains UNVERIFIED. It was not installed or tested in the recorded Termux environment, and this project does not recommend it.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is free inference guaranteed?</h3>
+          <p>No. Provider availability, quotas, privacy, retention and compatibility are not guaranteed. A catalogue entry marked available does not guarantee successful inference.</p>
+        </article>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -468,6 +497,14 @@ import { sitePath } from '../config/site.mjs';
   @media(max-width:680px) { .home-builder-strip { grid-template-columns:3.8rem minmax(0,1fr); }.builder-monogram { width:3.5rem;height:3.5rem; }.builder-monogram svg { width:3rem;height:3rem; }.builder-links { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); }.builder-links a { white-space:normal; } }
   @media(max-width:390px) { .builder-links { grid-template-columns:minmax(0,1fr); } }
   @media(prefers-reduced-motion:reduce) { .builder-links a { transition:none!important; }.builder-links a:hover { transform:none; } }
+
+
+  .faq-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+  .faq-item { min-width:0; padding:1.2rem 1.3rem; border:1px solid var(--border); border-radius:.85rem; background:var(--surface); }
+  .faq-item h3 { margin:0 0 .5rem; font-size:1rem; line-height:1.35; }
+  .faq-item p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.65; }
+  .faq-item:last-child { grid-column:1/-1; }
+  @media(max-width:620px) { .faq-grid { grid-template-columns:minmax(0,1fr); }.faq-item:last-child { grid-column:auto; } }
 
 </style>
 

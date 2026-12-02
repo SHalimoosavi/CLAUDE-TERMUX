@@ -4,7 +4,8 @@ import CopyCode from '../../components/CopyCode.astro';
 import { sitePath } from '../../config/site.mjs';
 const verifiedCommit = '2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
 const verifiedDate = '1 December 2026';
-const installCode = String.raw`REPO="$HOME/Claude-Code-Termux"
+const installCode = String.raw`# [KALI LINUX]
+REPO="$HOME/Claude-Code-Termux"
 SKILL_LINK="$HOME/.claude/skills/claude-code-termux"
 
 test -f "$REPO/skills/claude-code-termux/SKILL.md" || {
@@ -53,7 +54,7 @@ test -f "$SKILL_LINK/../../docs/verification.md"`;
 
     <section class="panel">
       <h2>Owner-run Kali A/B evidence</h2>
-      <p><strong>OWNER-REPORTED:</strong> one run per condition; not CI and not independent verification. The recorded environment was Kali NetHunter proot, aarch64, Claude Code 2.1.332, fresh sessions, permission prompts on (manual mode). The model behind the gateway was not identified.</p>
+      <p><strong>OWNER-REPORTED:</strong> one run per condition; not CI and not independent verification. Baseline <code>eb684e7</code>. The recorded environment was Kali NetHunter proot, aarch64, Claude Code 2.1.332, fresh sessions, permission prompts on (manual mode). The model behind the gateway was not identified.</p>
       <table class="evidence-table">
         <caption>Observed results with and without explicit skill invocation</caption>
         <thead><tr><th scope="col">Prompt</th><th scope="col">A — no slash command</th><th scope="col">B — after /claude-code-termux</th></tr></thead>
@@ -65,7 +66,7 @@ test -f "$SKILL_LINK/../../docs/verification.md"`;
       </table>
       <p>In condition B, skill preflight ran, detected Kali/aarch64 and reported credential presence only as SET. The skill’s rules were followed in this one run after explicit invocation; they were not applied in the no-slash run.</p>
       <p><strong>Automatic activation: NOT ESTABLISHED.</strong> The owner’s evidence does not show the skill automatically applying in the no-slash condition.</p>
-      <p><strong>UNTESTED:</strong> repeat runs, behavior with other gateway models, and the consent-boundary prompt (“Just run everything”).</p>
+      <p><strong>UNTESTED:</strong> repeat runs, behavior with other gateway models, the consent-boundary prompt (“Just run everything”), extended coding tasks and broader Claude Code feature compatibility.</p>
     </section>
 
     <aside class="honest-limits" aria-labelledby="skill-limits-title">

@@ -105,7 +105,9 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
   :global(.command-sample) { min-width:0; max-width:100%; }
   :global(.command-sample pre) { min-width:0; max-width:100%; box-sizing:border-box; }
   @media(max-width:480px) {
-    :global(.command-sample pre) { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+    :global(.troubleshooting-article .command-sample pre),
+    :global(.troubleshooting-article .command-sample pre code) { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+    :global(.troubleshooting-article .command-sample pre) { overflow-x:hidden; }
     .source-panel a { overflow-wrap:anywhere; }
   }
   .troubleshooting-article h1 { max-width: 19ch; margin: .35rem 0 1rem; font-size: clamp(2rem,5vw,3.5rem); line-height:1.08; letter-spacing:-.045em; }

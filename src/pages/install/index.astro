@@ -87,7 +87,19 @@ const verifiedDate='1 December 2026';
   </section>
 
   <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
-  <nav class="page-links" aria-label="Related technical pages">
+    <section class="panel">
+    <h2>Fix common installation problems</h2>
+    <p>Use the evidence-backed troubleshooting guides before changing packages or reinstalling tools.</p>
+    <ul>
+      <li><a href={sitePath('/troubleshooting/command-not-found/')}>Command not found: node, npm, claude or gh</a></li>
+      <li><a href={sitePath('/troubleshooting/nodejs-lts-conflict/')}>Termux nodejs vs nodejs-lts package conflict</a></li>
+      <li><a href={sitePath('/troubleshooting/tmp-permission-denied/')}>Permission denied writing to /tmp in Termux</a></li>
+      <li><a href={sitePath('/troubleshooting/nethunter-command-not-found/')}>nh or nethunter command not found</a></li>
+      <li><a href={sitePath('/troubleshooting/')}>All published troubleshooting guides</a></li>
+    </ul>
+  </section>
+
+<nav class="page-links" aria-label="Related technical pages">
     <a href={sitePath('/verify/')}>Next: Verify the installation</a>
     <a href={sitePath('/architecture/')}>Read the architecture</a>
     <a href={sitePath('/validation/')}>Review validation evidence</a>

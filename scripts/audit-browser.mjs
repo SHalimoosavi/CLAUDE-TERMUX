@@ -2,7 +2,7 @@ import puppeteer from 'puppeteer-core';
 
 const origin='http://127.0.0.1:4173';
 const base='/CLAUDE-TERMUX';
-const pages=['/','/developer/','/showcase/','/install/','/verify/','/architecture/','/validation/','/404.html'];
+const pages=['/','/developer/','/showcase/','/install/','/verify/','/architecture/','/validation/','/troubleshooting/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/404.html'];
 const executablePath=process.env.CHROME_PATH||process.env.CHROMIUM_PATH||'/usr/bin/google-chrome';
 const browser=await puppeteer.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const errors=[];
@@ -30,7 +30,8 @@ try{
       if(result.overflow)errors.push('home '+width+'px '+scheme+': horizontal overflow '+result.scrollWidth+'px at '+result.innerWidth+'px');
     }
   }
-  for(const route of ['/install/','/verify/']){
+  const copyPages=['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/'];
+  for(const route of copyPages){
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
     await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});
     await page.goto(origin+base+route,{waitUntil:'load',timeout:15000});
@@ -49,10 +50,12 @@ try{
   }
   const noJs=await browser.newPage();
   await noJs.setJavaScriptEnabled(false);
-  await noJs.goto(origin+base+'/install/',{waitUntil:'load',timeout:15000});
-  const fallback=await noJs.evaluate(()=>({blocks:document.querySelectorAll('.command-sample pre code').length,visibleButtons:[...document.querySelectorAll('[data-copy-button]')].filter(x=>!x.hidden).length}));
-  if(fallback.blocks===0)errors.push('no-JS fallback: command text missing');
-  if(fallback.visibleButtons!==0)errors.push('no-JS fallback: copy button shown without JavaScript');
+  for(const route of ['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/']) {
+    await noJs.goto(origin+base+route,{waitUntil:'load',timeout:15000});
+    const fallback=await noJs.evaluate(()=>({blocks:document.querySelectorAll('.command-sample pre code').length,visibleButtons:[...document.querySelectorAll('[data-copy-button]')].filter(x=>!x.hidden).length}));
+    if(fallback.blocks===0)errors.push(route+' no-JS fallback: command text missing');
+    if(fallback.visibleButtons!==0)errors.push(route+' no-JS fallback: copy button shown without JavaScript');
+  }
   await noJs.goto(origin+base+'/',{waitUntil:'load',timeout:15000});
   const homeFallback=await noJs.evaluate(()=>({
     h1:document.querySelectorAll('h1').length,

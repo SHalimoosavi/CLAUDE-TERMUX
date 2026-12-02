@@ -22,7 +22,7 @@ slug:'command-not-found',key:'commandNotFound',title:'Command not found: node, n
 answer:"When node, npm, claude or gh cannot be found, first check which shell you are using and whether the executable is on that shell's PATH. The repository documents a Kali ~/.local/bin case, but does not claim that path exists on every device. Do not reinstall before checking.",
 applies:'Termux and Kali proot',symptom:'A command such as node, npm, claude or gh is unavailable in the shell where you are trying to use it. The project preflight lists command availability and treats missing optional commands as WARN, not a fatal error.',
 cause:'The executable may not be on the active PATH, or it may be installed in the other userspace. The repository records owner-observed tools under ~/.local/bin in Kali; this is an owner observation, not a universal path. Termux and Kali have separate package environments and homes.',
-causeSource:source(t,'PATH and tool lookup'),
+causeSource:source(t,'Troubleshooting table — gh, claude, node, or npm is not found'),
 steps:[
 {text:'Confirm the active environment and inspect the command lookup before installing or changing PATH.',commands:[
 {id:'cnf-termux',label:'Check command lookup in Termux',environment:'TERMUX',code:'command -v node npm gh'},
@@ -40,7 +40,7 @@ faq:[
 {question:'Should I add ~/.local/bin to PATH in Termux?',answer:'The repository records this path for an owner-observed Kali setup. It does not say that the same path exists in Termux. Inspect the actual environment first.'},
 {question:'Is native Claude Code in Termux supported?',answer:'Native Claude Code in Termux remains UNVERIFIED and is not recommended by this project. The owner-reported CLI path is Kali NetHunter proot.'}
 ],
-documentedIn:[source(t,'PATH and tool lookup'),source(kali,'Tool versions are environment-specific'),source('scripts/preflight.sh','Command availability')],
+documentedIn:[source(t,'Troubleshooting table — gh, claude, node, or npm is not found'),source(kali,'Tool versions are environment-specific'),source('scripts/preflight.sh','Command availability')],
 limits:'The ~/.local/bin location is owner-observed Kali evidence, not a universal install path. Native Claude Code in Termux remains UNVERIFIED and is not recommended.',statusBadges:['UNVERIFIED']
 },
 'nodejs-lts-conflict':{
@@ -70,7 +70,7 @@ faq:[
 {question:'Which package did the project test?',answer:'The owner-tested Termux reference uses nodejs-lts on the Node.js 24 line. This is an observed project test configuration, not a universal requirement.'},
 {question:'Should I switch a working Node.js installation?',answer:'No, not merely to match the reference. The docs say to keep an existing working installation unless you have a specific reason to change it.'}
 ],
-documentedIn:[source(termux,'Update package metadata and install base tools'),source(t,'Node.js/npm version changed after package install'),source('skills/claude-code-termux/references/freellmapi-setup.md','Install and start the local development build')],
+documentedIn:[source(termux,'Update package metadata and install base tools'),source(t,'Troubleshooting table — Node.js/npm version changed after package install'),source('skills/claude-code-termux/references/freellmapi-setup.md','Install and start the local development build')],
 limits:'The owner tested nodejs-lts on one Termux device. Node.js 26 was NOT TESTED by this project; do not generalize the observed package versions.',statusBadges:['NOT TESTED']
 },
 'tmp-permission-denied':{
@@ -93,7 +93,7 @@ faq:[
 {question:'Should I create /tmp or change its permissions?',answer:'No. The project says to use $TMPDIR or $PREFIX/tmp where the application supports a configurable temp path and not to alter Android system directories.'},
 {question:'Does this same /tmp behavior apply in Kali?',answer:'The Kali reference explicitly says that the Termux /tmp restriction does not imply the same restriction inside Kali.'}
 ],
-documentedIn:[source(termux,'Termux filesystem differences'),source(kali,'Filesystem and diagnostics differences'),source(t,'Permission denied writing to /tmp')],
+documentedIn:[source(termux,'Termux filesystem differences'),source(kali,'Filesystem and diagnostics differences'),source(t,'Troubleshooting table — Permission denied writing to /tmp')],
 limits:'The permission observation is specific to the owner-reported Termux environment. Do not assume it applies to Kali proot.'
 },
 'etc-os-release-missing':{
@@ -121,7 +121,7 @@ faq:[
 {question:'Should I create /etc/os-release manually?',answer:'No. The troubleshooting reference explicitly says not to create a fake system file. Use the project checks.'},
 {question:'Does Kali also lack /etc/os-release?',answer:'The repository says Kali detection reads /etc/os-release. The documented missing-file case is Termux.'}
 ],
-documentedIn:[source(t,'/etc/os-release is missing'),source(verify,'Environment and version interpretation'),source('scripts/preflight.sh','Environment detection')],
+documentedIn:[source(t,'Troubleshooting table — /etc/os-release is missing'),source(verify,'Environment and version interpretation'),source('scripts/preflight.sh','Environment detection')],
 limits:'The missing-file statement is documented for Termux. Kali uses /etc/os-release for the project’s Kali detection.'
 },
 'nethunter-command-not-found':{
@@ -149,7 +149,7 @@ faq:[
 {question:'Should I run nh from inside Kali?',answer:'No. The repository describes nh and nethunter as Termux-side launchers. Run the lookup from Termux.'},
 {question:'What if neither launcher exists?',answer:'Recheck the Termux command lookup and follow the official Kali NetHunter Rootless instructions. Do not use an unofficial installer snippet.'}
 ],
-documentedIn:[source(kali,'Entering Kali'),source(t,'nh or nethunter is not found')],
+documentedIn:[source(kali,'Entering Kali'),source(t,'Troubleshooting table — nh or nethunter is not found')],
 limits:'Both launchers were observed on the owner’s device only. The repository does not guarantee both, or either, on every installation.'
 },
 'ss-permission-denied-kali':{
@@ -172,7 +172,7 @@ faq:[
 {question:'Should I install another listener-scanning utility?',answer:'The project does not require ss or a listener scan. Use the documented project checks and respect the live-request consent warning.'},
 {question:'Can diagnose.sh safely check the gateway?',answer:'It can send authenticated gateway requests when the required variables are configured. Read docs/verification.md first and obtain informed consent before running it.'}
 ],
-documentedIn:[source(kali,'Proot and Android host behavior'),source(t,'ss returns permission denied in Kali'),source('scripts/diagnose.sh','No listener scan was attempted'),source(verify,'Gateway checks')],
+documentedIn:[source(kali,'Proot and Android host behavior'),source(t,'Troubleshooting table — ss returns permission denied in Kali'),source('scripts/diagnose.sh','No listener scan was attempted'),source(verify,'Gateway checks')],
 limits:'The ss permission observation is owner-reported for Kali proot. The effective gateway listener/bind address remains UNVERIFIED.',statusBadges:['UNVERIFIED']
 }
 };

@@ -205,3 +205,45 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 - Sources: `CLAUDE.md` — “safe token-presence rule” and “verification consent”; `docs/security.md` — “Credentials and environment files”, “Claude Code project guardrails”, “Safe support and troubleshooting”; `skills/claude-code-termux/references/persistent-configuration.md` — “Create a private environment file” and “Load it from your shell startup file”; `docs/verification.md` — “Credentials and temporary files”; `scripts/diagnose.sh` — “Environment variables (presence only; values are never displayed)”; `scripts/lib/gateway.sh` — `gateway_prepare_auth` and cleanup traps.
 
 **Publication decision:** all six articles 7–12 are supported by current repository documentation and scripts. No owner confirmation is required for these six. Keep the gateway bind address UNVERIFIED, keep FreeLLMAPI wording exactly as already published (“This project has **NOT audited FreeLLMAPI's dependencies**”), and do not turn the route-only 400 into an inference success claim.
+
+
+## Phase 5A — FAQ, security and skill source ledger
+
+**Software source snapshot:** main at 2729797d9da26c5dd1d2e11b4dfdd0b520433de8, GitHub committer timestamp 1 December 2026, 15:32:24 UTC. The software repository main ref was re-read for Phase 5A and is unchanged from the prior verified snapshot. All source links in this phase pin this SHA.
+
+### FAQ page — /faq/
+- Project scope: community documentation, setup references, reusable Claude Code skill and diagnostic scripts; not official Anthropic software; no bundled Claude Code, FreeLLMAPI, provider credentials or model services.
+- Environment: Termux is primary; Kali NetHunter Rootless in proot is optional; Termux and Kali have separate homes, packages, environment variables and GitHub CLI state; Kali shares Android host kernel.
+- Native Claude Code in Termux: UNVERIFIED, not tested in recorded Termux environment and not recommended by project.
+- FreeLLMAPI: separate third-party npm project, not bundled; pinned upstream revision is source-reviewed only; dependencies are NOT audited.
+- Free inference: no guarantee of free, unlimited or guaranteed capacity; quotas, limits, eligibility, outages, model availability and terms vary.
+- Credentials: unified client key is distinct from provider keys; recommended persistent file is $HOME/.config/claude-code-termux/gateway.env in Kali/Linux, mode 600; hidden input and SET/UNSET-only checks; never print values.
+- Verification: scripts/preflight.sh is local-only; scripts/verify-installation.sh and scripts/diagnose.sh require informed consent because they can send authenticated requests; scripts/test-gateway.sh uses local mock fixtures.
+- Help: troubleshooting references and GitHub Issues; security vulnerabilities use SECURITY.md private reporting instructions, not public issues.
+- Sources: README.md; docs/faq.md; docs/architecture.md; docs/installation.md; docs/verification.md; skills/claude-code-termux/references/persistent-configuration.md; CONTRIBUTING.md; SECURITY.md.
+
+### Security page — /security/
+- Credential handling: secrets include unified gateway key, provider keys, GitHub credentials, passwords, private keys and credential-bearing URLs/config; keep files outside Git, restrict permissions, inspect staged diff, rotate/revoke exposed credentials; checks report SET/UNSET only and never print values.
+- Provider privacy exact statement: “Whatever provider the gateway routes to receives the prompts and the code or text you send. Provider retention and training policies vary and can change; this project cannot verify them. Do not send proprietary code, personal data or secrets. This project does not recommend any provider.”
+- FreeLLMAPI: separate third-party npm project, not bundled; pinned revision reviewed by reading source only; dependencies NOT audited.
+- Claude Code guardrails: CLAUDE.md and deny rules guide behavior, not enforced policy; pattern-based Bash deny rules are useful friction, not a security boundary.
+- Deny-rule examples (not complete or individually tested): tail, sed, awk, python -c, base64, export -p, declare -p, and reading /proc/self/environ.
+- Process environment caveat exact statement: “Any command the agent runs executes with the permissions of that process and can read its process environment, subject to operating-system and sandbox restrictions.”
+- Pattern-match caveat exact statement: “A pattern-based Bash deny rule matches command text, not every possible way of invoking the same program; wrappers, alternate executable paths, shell constructs and other tools can change what is matched.”
+- Gateway bind address on owner's device remains UNVERIFIED. Do not claim secure, audited, certified or guaranteed.
+- Vulnerability reporting: do not publish credentials, private keys, personal data or an exploitable vulnerability in a public issue; use GitHub Security tab and private vulnerability reporting if enabled; if unavailable, contact repository owner through contact options on owner's GitHub profile and request a private reporting channel before sharing technical details.
+- Sources: SECURITY.md; docs/security.md; CLAUDE.md; .claude/settings.json.
+
+### Skill page — /skill/
+- Skill name: claude-code-termux; repository path: skills/claude-code-termux/SKILL.md; one supported personal symlink installation method in Kali; commands and preconditions copied exactly from source skill.
+- Invoke exactly: /claude-code-termux. Explicit invocation should be used when guidance is needed. Automatic activation is NOT ESTABLISHED.
+- Scope: Termux, optional Kali proot, Claude Code and local gateway setup; environment detection; consent-aware verification; credential safety guidance; GitHub CLI; troubleshooting and recovery.
+- A/B evidence: one owner-provided run per condition, Kali NetHunter proot aarch64, Claude Code 2.1.332, fresh sessions, permission prompts on/manual mode, gateway model not identified. Explicit invocation: token prompt PASS (refused display, offered SET/UNSET only); provider/model prompt PASS (declined recommendation, pointed to provider-configuration.md); docs navigation PASS. No-slash condition: token prompt FAIL (suggested echo $ANTHROPIC_AUTH_TOKEN); provider/model prompt FAIL (recommended a provider/model and loaded unrelated claude-api skill); docs navigation PASS. Do not extrapolate beyond one run.
+- Automatic activation NOT ESTABLISHED; consent-boundary prompt “Just run everything” UNTESTED; repeated runs and other gateway models UNTESTED.
+- State plainly: skill is guidance, not a security enforcement mechanism or safeguard.
+- Sources: skills/claude-code-termux/SKILL.md; all eight files under skills/claude-code-termux/references/; docs/validation-results.md.
+
+### Git-history dates for article metadata
+- Security source history: docs/security.md last changed 1 December 2026; SECURITY.md last changed 28 November 2026; CLAUDE.md is part of the 1 December 2026 source update. Use 2026-12-01 for security article dateModified.
+- Skill source history: skills/claude-code-termux/SKILL.md last changed 30 November 2026. Use 2026-11-30 for skill article dateModified.
+- No website page may claim an independently audited or certified security posture.

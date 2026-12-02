@@ -52,6 +52,57 @@ import { sitePath } from '../config/site.mjs';
         <p class="terminal-caption"><span class="caption-pin" aria-hidden="true"></span> Illustrative preview, not a live session.</p>
       </div>
     </section>
+    <section class="home-section capability-section" aria-labelledby="capabilities-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">A practical toolkit, not a black box</p>
+        <h2 id="capabilities-title">What it does</h2>
+        <p>Small, inspectable tools for understanding the shell, checking the setup and keeping the boundaries between components clear.</p>
+      </div>
+      <div class="capability-grid">
+        <article class="capability-card" data-reveal style="--reveal-delay:0ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 9h16M7 7.2h.1M10 7.2h.1M8 12l2 2-2 2m4 0h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Read-only preflight</h3>
+          <p>Identify the environment, architecture, home directory, shell and available commands. Credential variables are shown as SET or UNSET only.</p>
+          <span class="capability-meta">scripts/preflight.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:70ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.1-2.8 7.4-7 9.2-4.2-1.8-7-5.1-7-9.2V6zM8.5 12.2l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Installation verification</h3>
+          <p>Check required and optional tools, optional GitHub CLI authentication and the configured gateway without installing software or changing settings.</p>
+          <span class="capability-meta">scripts/verify-installation.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:140ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5h16M6 15V9m4 6V5m4 10v-4m4 4V7M5 5.5h.1M10 3.5h.1M15 8.5h.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <h3>Sanitized diagnostics</h3>
+          <p>Summarize environment, tool versions and gateway status. No token values are printed and no listener scan is attempted.</p>
+          <span class="capability-meta">scripts/diagnose.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:210ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4zM8 10l2 2-2 2m5 0h3M7 3.5v3m10-3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Gateway regression checks</h3>
+          <p>Run a local mock-loopback regression suite to exercise gateway-check behavior without contacting a real provider.</p>
+          <span class="capability-meta">scripts/test-gateway.sh</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:280ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 8h17M7 6h.1m3 0h.1M8 12h8m-8 3h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <h3>Environment boundaries</h3>
+          <p>Explain Termux as the primary shell and Kali NetHunter Rootless as an optional, separate proot userspace sharing the Android host kernel.</p>
+          <span class="capability-meta">Architecture and install guides</span>
+        </article>
+        <article class="capability-card" data-reveal style="--reveal-delay:350ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v13H5zM8 9l2.2 2L8 13m4.5 0H16M8 3v2.5m8-2.5v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Reusable Claude Code skill</h3>
+          <p>Provide workflow guidance and repository references. Explicit invocation may be needed; the skill is not a credential-security boundary.</p>
+          <span class="capability-meta">Reusable project skill</span>
+        </article>
+        <article class="capability-card capability-card-wide" data-reveal style="--reveal-delay:420ms">
+          <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.3 10.8 7.3-3.6m-7.3 6 7.3 3.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <h3>Provider and gateway boundaries</h3>
+          <p>Document how Claude Code, the separately installed FreeLLMAPI gateway and external providers fit together—without claiming the gateway is bundled, its bind address is verified, or provider availability is guaranteed.</p>
+          <span class="capability-meta">Separate upstream components · explicit trust boundaries</span>
+        </article>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -123,6 +174,27 @@ import { sitePath } from '../config/site.mjs';
     .terminal-command { transform:none!important; }
     .hero-actions .button,.hero-actions .text-link { transition:none!important; }
   }
+
+  .home-section { margin-block:clamp(4rem,8vw,7rem); }
+  .section-heading { max-width:48rem; margin-bottom:1.5rem; }
+  .section-heading .eyebrow { margin-bottom:.6rem; }
+  .section-heading h2 { margin:.1rem 0 .65rem; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; }
+  .section-heading > p:last-child { max-width:62ch; margin:0; color:var(--muted); }
+  .capability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .capability-card { position:relative; min-width:0; min-height:14rem; padding:1.35rem; border:1px solid var(--border); border-radius:1rem; background:linear-gradient(145deg,rgba(0,128,0,.055),transparent 48%),var(--surface); box-shadow:0 .7rem 2rem rgba(0,0,0,.06); transition:transform .22s ease,opacity .22s ease; }
+  .capability-card:hover { transform:translateY(-3px); }
+  .capability-card h3 { margin:.85rem 0 .45rem; font-size:1.08rem; letter-spacing:-.015em; }
+  .capability-card p { margin:0; color:var(--muted); font-size:.91rem; line-height:1.65; }
+  .capability-icon { display:grid; place-items:center; width:2.7rem; height:2.7rem; border:1px solid rgba(0,128,0,.42); border-radius:.8rem; background:rgba(0,128,0,.1); color:var(--link-dark); }
+  .capability-icon svg { width:1.45rem; height:1.45rem; }
+  .capability-meta { display:block; margin-top:1rem; color:var(--muted); font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.68rem; overflow-wrap:anywhere; }
+  .capability-card-wide { grid-column:span 2; }
+  .motion-ready [data-reveal] { opacity:0; transform:translateY(14px); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1); transition-delay:var(--reveal-delay,0ms); }
+  .motion-ready [data-reveal].is-visible { opacity:1; transform:translateY(0); }
+  @media(max-width:900px) { .capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.capability-card-wide { grid-column:span 2; } }
+  @media(max-width:560px) { .capability-grid { grid-template-columns:minmax(0,1fr); }.capability-card-wide { grid-column:auto; }.capability-card { min-height:0; } }
+  @media(prefers-reduced-motion:reduce) { .capability-card { transition:none!important; }.motion-ready [data-reveal] { opacity:1!important; transform:none!important; transition:none!important; } }
+
 </style>
 
 <script is:inline>

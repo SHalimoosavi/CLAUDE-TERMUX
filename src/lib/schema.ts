@@ -37,7 +37,7 @@ home:[
 faq:[
 {question:'What is CLAUDE CODE TERMUX?',answer:'It is an open-source toolkit of documentation, read-only verification scripts and a reusable Claude Code skill for configuring and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. It does not bundle Claude Code, FreeLLMAPI or provider/model services.'},
 {question:'Is it an official Anthropic product?',answer:'No. It is an independent community project and is not affiliated with, endorsed by, or supported by Anthropic.'},
-{question:'Do I need Kali NetHunter?',answer:'No. Termux is the primary Android shell environment. Kali NetHunter Rootless in proot is optional; it is a separate userspace that shares the Android host kernel.'},
+{question:'Do I need Kali NetHunter?',answer:'No. Termux is the primary shell and Kali NetHunter Rootless is optional. The owner-reported Claude Code CLI path is Kali proot; native Claude Code in Termux remains UNVERIFIED and is not recommended.'},
 {question:'Are Termux and Kali the same environment?',answer:'No. They have separate homes, package installations, environment variables and GitHub CLI authentication state. Kali proot shares the Android host kernel.'},
 {question:'Is native Claude Code in Termux supported?',answer:'That path remains UNVERIFIED. It was not installed or tested in the recorded Termux environment, and this project does not recommend it.'},
 {question:'What is FreeLLMAPI?',answer:'FreeLLMAPI is a separate third-party npm project that can act as the local gateway in this workflow. It is not bundled with this repository; its pinned revision was reviewed by reading source only, and this project has NOT audited its dependencies.'},

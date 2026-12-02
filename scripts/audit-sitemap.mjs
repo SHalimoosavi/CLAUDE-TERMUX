@@ -1,10 +1,17 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {publishedPages,canonicalUrl} from '../src/lib/seo.ts';
 import {basePath,siteUrl} from '../src/config/site.mjs';
 
 const xml=await readFile('dist/sitemap.xml','utf8');
 const robots=await readFile('dist/robots.txt','utf8');
 const errors=[];
+const encodedHyphen=String.fromCharCode(37)+'2D';
+let sourceMatches='';
+try{sourceMatches=execFileSync('git',['grep','-n',encodedHyphen,'--','.'],{encoding:'utf8'});}catch(error){if(error.status!==1)throw error;}
+if(sourceMatches.trim())errors.push('encoded hyphen sequence remains in tracked repository files: '+sourceMatches.trim());
+async function scanBuiltOutput(directory){for(const entry of await readdir(directory,{withFileTypes:true})){const path=directory+'/'+entry.name;if(entry.isDirectory())await scanBuiltOutput(path);else if((await readFile(path)).includes(Buffer.from(encodedHyphen)))errors.push('encoded hyphen sequence remains in built output: '+path);}}
+await scanBuiltOutput('dist');
 const trimmed=xml.trim();
 if(!trimmed.startsWith('<?xml version="1.0" encoding="UTF-8"?>'))errors.push('missing XML declaration');
 if(!trimmed.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')||!trimmed.endsWith('</urlset>'))errors.push('invalid sitemap urlset wrapper');
@@ -22,4 +29,4 @@ for(const url of expected)if(!locs.includes(url))errors.push('missing published 
 const sitemapLine='Sitemap: '+siteUrl+basePath+'/sitemap.xml';
 if(!robots.split('\n').includes(sitemapLine))errors.push('robots.txt does not reference the absolute sitemap URL');
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
-console.log('Sitemap audit passed: '+locs.length+' unique published canonical URLs; absolute '+siteUrl+basePath+' URLs; robots.txt reference present.');
+console.log('Sitemap audit passed: '+locs.length+' unique published canonical URLs; absolute '+siteUrl+basePath+' URLs; robots.txt reference present; no encoded hyphen remains in tracked files or built output.');

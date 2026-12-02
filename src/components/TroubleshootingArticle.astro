@@ -15,6 +15,7 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
     <section class="article-panel applies-panel" aria-labelledby="applies-title">
       <h2 id="applies-title">Applies to</h2>
       <span class="environment-badge">{article.applies}</span>
+      {article.statusBadges?.map((badge) => <span class={badge === 'UNVERIFIED' ? 'status-badge unverified' : 'status-badge untested'}>{badge}</span>)}
     </section>
 
     <section class="article-panel" aria-labelledby="symptom-title">

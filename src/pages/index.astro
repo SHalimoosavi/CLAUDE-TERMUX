@@ -117,8 +117,8 @@ import { sitePath } from '../config/site.mjs';
             <linearGradient id="home-arch-line" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#008000"/><stop offset="1" stop-color="#C0C0C0"/></linearGradient>
             <marker id="home-arch-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 7 3 0 6" fill="none" stroke="#7acb88" stroke-width="1.2"/></marker>
           </defs>
-          <g fill="none" stroke="url(#home-arch-line)" stroke-width="2" marker-end="url(#home-arch-arrow)">
-            <path d="M230 88V128"/><path d="M230 210V250"/><path d="M230 332V372"/><path d="M230 454V494"/><path d="M230 576V616"/>
+          <g class="architecture-connectors" fill="none" stroke="url(#home-arch-line)" stroke-width="2" marker-end="url(#home-arch-arrow)">
+            <path d="M230 88V128" stroke-dasharray="7 5"/><path d="M230 210V250" stroke-dasharray="7 5"/><path d="M230 332V372" stroke-dasharray="7 5"/><path d="M230 454V494" stroke-dasharray="7 5"/><path d="M230 576V616" stroke-dasharray="7 5"/>
           </g>
           <g class="architecture-pulse" aria-hidden="true"><circle cx="230" cy="95" r="4" fill="#FFD700"/></g>
           <g class="architecture-pulse pulse-two" aria-hidden="true"><circle cx="230" cy="217" r="4" fill="#FFD700"/></g>
@@ -436,12 +436,14 @@ import { sitePath } from '../config/site.mjs';
   .architecture-equivalent .button:hover { transform:translateY(-2px); }
   .architecture-pulse { opacity:0; transform:translateY(0); transform-box:fill-box; transform-origin:center; }
   .architecture-pulse.pulse-two { animation-delay:.22s!important; }.architecture-pulse.pulse-three { animation-delay:.44s!important; }.architecture-pulse.pulse-four { animation-delay:.66s!important; }.architecture-pulse.pulse-five { animation-delay:.88s!important; }
+  .architecture-card.is-visible .architecture-connectors path { animation:architecture-dash 1.35s linear 3; }
+  @keyframes architecture-dash { from { stroke-dashoffset:24; } to { stroke-dashoffset:0; } }
   @keyframes architecture-flow { 0%{opacity:0;transform:translateY(0)} 20%{opacity:1} 100%{opacity:0;transform:translateY(30px)} }
   .architecture-card.is-visible .architecture-pulse { animation:architecture-flow 1.35s ease-out 3; }
   .motion-ready .architecture-card { opacity:0; transform:translateY(14px); transition:opacity .65s ease,transform .65s ease; }
   .motion-ready .architecture-card.is-visible { opacity:1; transform:translateY(0); }
   @media(max-width:620px) { .architecture-equivalent { grid-template-columns:minmax(0,1fr); }.architecture-equivalent h3 { grid-column:auto; }.architecture-equivalent .button { justify-self:start;white-space:normal; } }
-  @media(prefers-reduced-motion:reduce) { .architecture-card.is-visible .architecture-pulse { animation:none!important;opacity:0!important; }.motion-ready .architecture-card { opacity:1!important;transform:none!important;transition:none!important; }.architecture-equivalent .button:hover { transform:none; } }
+  @media(prefers-reduced-motion:reduce) { .architecture-card.is-visible .architecture-connectors path { animation:none!important;stroke-dashoffset:0!important; }.architecture-card.is-visible .architecture-pulse { animation:none!important;opacity:0!important; }.motion-ready .architecture-card { opacity:1!important;transform:none!important;transition:none!important; }.architecture-equivalent .button:hover { transform:none; } }
 
 
   .compat-table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:1rem; background:var(--surface); overscroll-behavior-inline:contain; }

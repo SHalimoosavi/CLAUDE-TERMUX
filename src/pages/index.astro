@@ -103,6 +103,64 @@ import { sitePath } from '../config/site.mjs';
         </article>
       </div>
     </section>
+    <section class="home-section architecture-preview" aria-labelledby="architecture-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">The request path</p>
+        <h2 id="architecture-title">A clear chain of responsibility</h2>
+        <p>Separate environments and upstream services are shown as separate components. Not every layer is installed on every device.</p>
+      </div>
+      <div class="architecture-card" data-reveal>
+        <svg class="home-architecture-svg" viewBox="0 0 460 760" role="img" aria-labelledby="home-arch-title home-arch-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="home-arch-title">Android to external provider workflow</title>
+          <desc id="home-arch-desc">Android hosts Termux. Optional Kali NetHunter Rootless runs as a separate proot userspace sharing the Android kernel. The documented owner-reported Claude Code CLI path runs in Kali. It communicates with a separately installed FreeLLMAPI gateway, which routes requests to external provider services. The effective gateway bind address is unverified.</desc>
+          <defs>
+            <linearGradient id="home-arch-line" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#008000"/><stop offset="1" stop-color="#C0C0C0"/></linearGradient>
+            <marker id="home-arch-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 7 3 0 6" fill="none" stroke="#7acb88" stroke-width="1.2"/></marker>
+          </defs>
+          <g fill="none" stroke="url(#home-arch-line)" stroke-width="2" marker-end="url(#home-arch-arrow)">
+            <path d="M230 88V128"/><path d="M230 210V250"/><path d="M230 332V372"/><path d="M230 454V494"/><path d="M230 576V616"/>
+          </g>
+          <g class="architecture-pulse" aria-hidden="true"><circle cx="230" cy="95" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-two" aria-hidden="true"><circle cx="230" cy="217" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-three" aria-hidden="true"><circle cx="230" cy="339" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-four" aria-hidden="true"><circle cx="230" cy="461" r="4" fill="#FFD700"/></g>
+          <g class="architecture-pulse pulse-five" aria-hidden="true"><circle cx="230" cy="583" r="4" fill="#FFD700"/></g>
+          <g>
+            <rect x="24" y="18" width="412" height="70" rx="13" fill="#12321d" stroke="#36a45a" stroke-width="1.5"/>
+            <text x="230" y="48" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Android device</text>
+            <text x="230" y="70" text-anchor="middle" fill="#c3d2c4" font-size="14">Host OS · kernel · app sandbox</text>
+            <rect x="24" y="140" width="412" height="70" rx="13" fill="#12321d" stroke="#36a45a" stroke-width="1.5"/>
+            <text x="230" y="170" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Termux app + shell</text>
+            <text x="230" y="192" text-anchor="middle" fill="#c3d2c4" font-size="14">Primary Android userspace</text>
+            <rect x="24" y="262" width="412" height="70" rx="13" fill="#242724" stroke="#C0C0C0" stroke-width="1.5" stroke-dasharray="7 5"/>
+            <text x="230" y="292" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Optional Kali NetHunter Rootless</text>
+            <text x="230" y="314" text-anchor="middle" fill="#d0d0d0" font-size="14">Separate proot userspace · shared host kernel</text>
+            <rect x="24" y="384" width="412" height="70" rx="13" fill="#12321d" stroke="#36a45a" stroke-width="1.5"/>
+            <text x="230" y="414" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">Claude Code CLI</text>
+            <text x="230" y="436" text-anchor="middle" fill="#c3d2c4" font-size="14">Client · owner-reported path in Kali proot</text>
+            <rect x="24" y="506" width="412" height="70" rx="13" fill="#342719" stroke="#bd8d43" stroke-width="1.5"/>
+            <text x="230" y="536" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">FreeLLMAPI gateway</text>
+            <text x="230" y="558" text-anchor="middle" fill="#ead8b8" font-size="14">Separate upstream install · local service</text>
+            <rect x="24" y="628" width="412" height="70" rx="13" fill="#242724" stroke="#C0C0C0" stroke-width="1.5"/>
+            <text x="230" y="658" text-anchor="middle" fill="#F2F2F2" font-size="19" font-weight="700">External provider services</text>
+            <text x="230" y="680" text-anchor="middle" fill="#d0d0d0" font-size="14">Third-party policies · capacity · routing</text>
+          </g>
+        </svg>
+        <p class="architecture-footnote"><span class="status-badge unverified">UNVERIFIED</span> The effective gateway bind address is not established. A client URL is not proof of the listener address.</p>
+      </div>
+      <div class="architecture-equivalent" data-reveal>
+        <h3>Text equivalent</h3>
+        <ol>
+          <li><strong>Android</strong> hosts the Termux app and application sandbox.</li>
+          <li><strong>Termux</strong> is the primary shell and package environment.</li>
+          <li><strong>Optional Kali NetHunter Rootless</strong> is a separate proot userspace and shares the Android host kernel.</li>
+          <li><strong>Claude Code CLI</strong> is the client; the owner-reported working path is Kali proot. Native Termux installation remains UNVERIFIED.</li>
+          <li><strong>FreeLLMAPI</strong> is a separately installed upstream gateway, not bundled with this toolkit.</li>
+          <li><strong>External providers</strong> receive routed prompts and request data; their availability and policies vary.</li>
+        </ol>
+        <a class="button" href={sitePath('/architecture/')}>Explore the full architecture <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -194,6 +252,26 @@ import { sitePath } from '../config/site.mjs';
   @media(max-width:900px) { .capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.capability-card-wide { grid-column:span 2; } }
   @media(max-width:560px) { .capability-grid { grid-template-columns:minmax(0,1fr); }.capability-card-wide { grid-column:auto; }.capability-card { min-height:0; } }
   @media(prefers-reduced-motion:reduce) { .capability-card { transition:none!important; }.motion-ready [data-reveal] { opacity:1!important; transform:none!important; transition:none!important; } }
+
+
+  .architecture-card { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; padding:clamp(1rem,3vw,2rem); border:1px solid var(--border); border-radius:1.1rem; background:linear-gradient(145deg,rgba(0,128,0,.06),transparent 55%),var(--surface); }
+  .home-architecture-svg { display:block; width:min(100%,29rem); height:auto; overflow:visible; }
+  .architecture-footnote { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.65rem; max-width:52ch; margin:1rem auto 0; color:var(--muted); font-size:.83rem; text-align:center; }
+  .architecture-equivalent { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:1rem 2rem; margin-top:1.3rem; padding:1.3rem 1.5rem; border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .architecture-equivalent h3 { grid-column:1/-1; margin:0; font-size:1.05rem; }
+  .architecture-equivalent ol { display:grid; gap:.45rem; margin:0; padding-left:1.3rem; color:var(--muted); font-size:.9rem; }
+  .architecture-equivalent li { padding-left:.15rem; }
+  .architecture-equivalent li strong { color:var(--text); }
+  .architecture-equivalent .button { min-height:44px; align-self:end; padding:.65rem .9rem; border:1px solid var(--border); border-radius:.6rem; color:var(--text); font-weight:750; text-decoration:none; white-space:nowrap; }
+  .architecture-equivalent .button:hover { transform:translateY(-2px); }
+  .architecture-pulse { opacity:0; transform:translateY(0); transform-box:fill-box; transform-origin:center; }
+  .architecture-pulse.pulse-two { animation-delay:.22s!important; }.architecture-pulse.pulse-three { animation-delay:.44s!important; }.architecture-pulse.pulse-four { animation-delay:.66s!important; }.architecture-pulse.pulse-five { animation-delay:.88s!important; }
+  @keyframes architecture-flow { 0%{opacity:0;transform:translateY(0)} 20%{opacity:1} 100%{opacity:0;transform:translateY(30px)} }
+  .architecture-card.is-visible .architecture-pulse { animation:architecture-flow 1.35s ease-out 3; }
+  .motion-ready .architecture-card { opacity:0; transform:translateY(14px); transition:opacity .65s ease,transform .65s ease; }
+  .motion-ready .architecture-card.is-visible { opacity:1; transform:translateY(0); }
+  @media(max-width:620px) { .architecture-equivalent { grid-template-columns:minmax(0,1fr); }.architecture-equivalent h3 { grid-column:auto; }.architecture-equivalent .button { justify-self:start;white-space:normal; } }
+  @media(prefers-reduced-motion:reduce) { .architecture-card.is-visible .architecture-pulse { animation:none!important;opacity:0!important; }.motion-ready .architecture-card { opacity:1!important;transform:none!important;transition:none!important; }.architecture-equivalent .button:hover { transform:none; } }
 
 </style>
 

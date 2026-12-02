@@ -25,11 +25,11 @@ import { sitePath } from '../config/site.mjs';
         <h1 id="home-title">Your Android. Your Terminal. Your AI Development Workflow.</h1>
         <p class="direct-answer">CLAUDE CODE TERMUX is an open-source toolkit for configuring, verifying and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. Read-only checks, setup guidance and a reusable skill help make each environment and its limits inspectable.</p>
         <p class="notice"><strong>Independent project:</strong> CLAUDE CODE TERMUX is not affiliated with, endorsed by, or supported by Anthropic.</p>
-        <div class="hero-actions" aria-label="Primary links">
+        <nav class="hero-actions" aria-label="Primary links">
           <a class="button primary" href={sitePath('/install/')}>Install guide <span aria-hidden="true">↗</span></a>
           <a class="button" href="https://github.com/SHalimoosavi/Claude-Code-Termux">Source repository <span aria-hidden="true">↗</span></a>
           <a class="text-link" href={sitePath('/developer/')}>Meet the builder <span aria-hidden="true">→</span></a>
-        </div>
+        </nav>
         <p class="hero-footnote"><span class="status-dot" aria-hidden="true"></span> Documentation and verification tooling · no bundled gateway</p>
       </div>
 
@@ -40,7 +40,7 @@ import { sitePath } from '../config/site.mjs';
             <span>termux · shell preview</span>
             <span class="terminal-lock" aria-hidden="true">◇</span>
           </div>
-          <div class="terminal-body" aria-label="Illustrative terminal preview showing documented verification commands">
+          <div class="terminal-body" role="group" aria-label="Illustrative terminal preview showing documented verification commands">
             <p class="terminal-context"># from the software repository root</p>
             <p class="terminal-line line-one"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/preflight.sh</span></p>
             <p class="terminal-line line-two"><span class="terminal-prompt">$</span> <span class="terminal-command">bash scripts/verify-installation.sh</span></p>

@@ -301,6 +301,8 @@ limits:'A SET result does not validate a secret or establish inference. The scri
 };
 export const troubleshootingGroups=[
 {title:'Install and PATH',description:'Commands, executable lookup and package selection.',slugs:['command-not-found','nodejs-lts-conflict']},
-{title:'Termux and Kali environment',description:'Filesystem differences, launchers and proot diagnostics.',slugs:['tmp-permission-denied','etc-os-release-missing','nethunter-command-not-found','ss-permission-denied-kali']}
+{title:'Termux/Kali environment',description:'Filesystem differences, launchers and proot diagnostics.',slugs:['tmp-permission-denied','etc-os-release-missing','nethunter-command-not-found','ss-permission-denied-kali']},
+{title:'Gateway and models',description:'Connection, HTTP status, timeouts and catalogue-versus-inference checks.',slugs:['gateway-connection-refused','gateway-http-errors','gateway-timeout','model-available-inference-fails']},
+{title:'GitHub and credentials',description:'Repository access and secret-safe environment checks.',slugs:['github-cli-auth','credential-set-unset-check']}
 ];
 export const faqForArticle=(slug:string)=>troubleshootingArticles[slug]?.faq??[];

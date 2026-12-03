@@ -64,6 +64,7 @@ export const docsSourceGroups:{title:string;items:{path:string;description:strin
 {path:'docs/architecture.md',description:'Component responsibilities, environment boundaries and trust boundaries.'},
 {path:'docs/device-validation.md',description:'Owner-run Termux and Kali validation protocol and evidence template.'},
 {path:'docs/validation-results.md',description:'Owner-provided device observations and explicitly untested items.'},
+{path:'docs/faq.md',description:'Repository-maintained frequently asked questions about setup, verification and project limits.'},
 {path:'skills/claude-code-termux/references/provider-configuration.md',description:'Provider-neutral configuration guidance and credential boundaries.'}
 ]},
 {title:'Fix problems',items:[

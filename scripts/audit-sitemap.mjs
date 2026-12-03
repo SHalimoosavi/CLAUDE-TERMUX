@@ -1,4 +1,5 @@
 import {readFile,readdir} from 'node:fs/promises';
+import {extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {publishedPages,canonicalUrl} from '../src/lib/seo.ts';
 import {basePath,siteUrl} from '../src/config/site.mjs';
@@ -8,9 +9,19 @@ const robots=await readFile('dist/robots.txt','utf8');
 const errors=[];
 const encodedHyphen=String.fromCharCode(37)+'2D';
 let sourceMatches='';
-try{sourceMatches=execFileSync('git',['grep','-n',encodedHyphen,'--','.'],{encoding:'utf8'});}catch(error){if(error.status!==1)throw error;}
+try{sourceMatches=execFileSync('git',['grep','-n','-I',encodedHyphen,'--','.'],{encoding:'utf8'});}catch(error){if(error.status!==1)throw error;}
 if(sourceMatches.trim())errors.push('encoded hyphen sequence remains in tracked repository files: '+sourceMatches.trim());
-async function scanBuiltOutput(directory){for(const entry of await readdir(directory,{withFileTypes:true})){const path=directory+'/'+entry.name;if(entry.isDirectory())await scanBuiltOutput(path);else if((await readFile(path)).includes(Buffer.from(encodedHyphen)))errors.push('encoded hyphen sequence remains in built output: '+path);}}
+const textExtensions=new Set(['.html','.xml','.txt','.json','.webmanifest','.css','.js','.mjs','.svg','.map']);
+async function scanBuiltOutput(directory){
+  for(const entry of await readdir(directory,{withFileTypes:true})){
+    const path=directory+'/'+entry.name;
+    if(entry.isDirectory())await scanBuiltOutput(path);
+    else if(textExtensions.has(extname(entry.name).toLowerCase())){
+      const content=await readFile(path,'utf8');
+      if(content.includes(encodedHyphen))errors.push('encoded hyphen sequence remains in built text output: '+path);
+    }
+  }
+}
 await scanBuiltOutput('dist');
 const trimmed=xml.trim();
 if(!trimmed.startsWith('<?xml version="1.0" encoding="UTF-8"?>'))errors.push('missing XML declaration');
@@ -29,4 +40,4 @@ for(const url of expected)if(!locs.includes(url))errors.push('missing published 
 const sitemapLine='Sitemap: '+siteUrl+basePath+'/sitemap.xml';
 if(!robots.split('\n').includes(sitemapLine))errors.push('robots.txt does not reference the absolute sitemap URL');
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
-console.log('Sitemap audit passed: '+locs.length+' unique published canonical URLs; absolute '+siteUrl+basePath+' URLs; robots.txt reference present; no encoded hyphen remains in tracked files or built output.');
+console.log('Sitemap audit passed: '+locs.length+' unique published canonical URLs; absolute '+siteUrl+basePath+' URLs; robots.txt reference present; no encoded hyphen remains in tracked text files or built text output.');

@@ -8,4 +8,23 @@ for(const width of [480,738]){
     .webp({quality:63,effort:6,smartSubsample:true})
     .toFile(`public/assets/developer-portrait-${width}.webp`);
 }
+
+const mediaPreviewSources=[
+  'demo-preflight-termux-poster.webp',
+  'demo-preflight-kali-poster.webp',
+  'demo-credentials-kali-poster.webp',
+  'shot-preflight-termux.webp',
+  'shot-preflight-kali.webp',
+  'shot-credentials-kali.webp'
+];
+for(const filename of mediaPreviewSources){
+  const source=`public/media/${filename}`;
+  const output=source.replace(/\.webp$/,'-360.webp');
+  const result=await sharp(source)
+    .resize({width:360,withoutEnlargement:true})
+    .webp({quality:78,effort:6,smartSubsample:true})
+    .toFile(output);
+  console.log(`Generated ${output}: ${result.width}x${result.height}, ${result.size} bytes`);
+}
+
 console.log('Generated three 1200x630 OG images, PNG favicon set and 480/738px optimized founder portrait variants.');

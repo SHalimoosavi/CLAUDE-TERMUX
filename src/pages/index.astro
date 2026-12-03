@@ -70,11 +70,10 @@ const homeFaq = faqContent.home ?? [];
             <details class="video-player">
               <summary>
                 <img src="https://raw.githubusercontent.com/SHalimoosavi/CLAUDE-TERMUX/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/freellmapi-local-gateway-poster.webp" width="720" height="1560" loading="lazy" decoding="async" alt="Poster frame from the FreeLLMAPI local gateway dashboard recording" />
-                <span class="video-play-label"><span aria-hidden="true">▶</span> Play recording</span>
+                <span class="video-play-label"><span aria-hidden="true">▶</span> Open player</span>
               </summary>
               <video controls playsinline preload="none" width="886" height="1920" aria-label="FreeLLMAPI local gateway development server and dashboard recording">
                 <source src="https://raw.githubusercontent.com/SHalimoosavi/CLAUDE-TERMUX/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/freellmapi-local-gateway-demo.mp4" type="video/mp4" />
-                Your browser cannot play this recording inline. Use the download link below.
               </video>
             </details>
           </div>
@@ -89,11 +88,10 @@ const homeFaq = faqContent.home ?? [];
             <details class="video-player">
               <summary>
                 <img src="https://raw.githubusercontent.com/SHalimoosavi/CLAUDE-TERMUX/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/claude-code-prompt-execution-poster.webp" width="720" height="1560" loading="lazy" decoding="async" alt="Poster frame from the Claude Code skill and consent-flow recording" />
-                <span class="video-play-label"><span aria-hidden="true">▶</span> Play recording</span>
+                <span class="video-play-label"><span aria-hidden="true">▶</span> Open player</span>
               </summary>
               <video controls playsinline preload="none" width="888" height="1920" aria-label="Claude Code Termux skill, preflight and consent prompt recording">
                 <source src="https://raw.githubusercontent.com/SHalimoosavi/CLAUDE-TERMUX/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/claude-code-prompt-execution-demo.mp4" type="video/mp4" />
-                Your browser cannot play this recording inline. Use the download link below.
               </video>
             </details>
           </div>
@@ -631,11 +629,11 @@ const homeFaq = faqContent.home ?? [];
   .video-player { width:100%; }
   .video-player summary { position:relative; display:grid; place-items:center; min-height:16rem; cursor:pointer; list-style:none; }
   .video-player summary::-webkit-details-marker { display:none; }
-  .video-player summary img { display:block; width:auto; max-width:100%; max-height:35rem; aspect-ratio:9/16; object-fit:contain; }
+  .video-player summary img { display:block; width:auto; max-width:100%; max-height:35rem; aspect-ratio:6/13; object-fit:contain; }
   .video-play-label { position:absolute; left:50%; bottom:1rem; display:inline-flex; align-items:center; gap:.55rem; transform:translateX(-50%); padding:.65rem 1rem; border:1px solid rgba(255,255,255,.35); border-radius:99px; background:rgba(5,10,6,.88); color:#fff; font-size:.82rem; font-weight:800; white-space:nowrap; }
   .video-player summary:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
   .video-player[open] summary { display:none; }
-  .video-player video { display:block; width:auto; height:auto; max-width:100%; max-height:35rem; margin-inline:auto; aspect-ratio:9/16; object-fit:contain; background:#050705; }
+  .video-player video { display:block; width:auto; height:auto; max-width:100%; max-height:35rem; margin-inline:auto; aspect-ratio:6/13; object-fit:contain; background:#050705; }
   .video-evidence-note { margin:.85rem 0; color:var(--muted); font-size:.82rem; line-height:1.6; }
   .video-download-link { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; color:var(--link-dark); font-weight:800; text-decoration-thickness:1px; text-underline-offset:.22em; }
   .video-showcase-footnote { max-width:78ch; margin:1rem 0 .75rem; color:var(--muted); font-size:.82rem; }

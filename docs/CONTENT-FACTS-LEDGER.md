@@ -287,7 +287,7 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 
 ## Phase 6 — maintainer-recorded media evidence
 
-**Website branch:** `phase-6-media`, based on website main after PR #17 (`b5f1f51140c015b9d164b0c439b01d978211b382`). The nine media files were copied from the verified `add-media-1` tree by reusing the same Git blob objects; no media was re-encoded.
+**Website branch:** `phase-6-media`, based on website main after PR #17 (`b5f1f51140c015b9d164b0c439b01d978211b382`). The nine source media files were copied from the verified `add-media-1` tree by reusing the same Git blob objects. Source videos, posters and screenshots remain byte-identical. The build additionally generates 360px responsive WebP previews from the original poster and screenshot images; originals remain untouched.
 
 ### Termux preflight — `demo-preflight-termux.mp4`
 - Pages: home (`/`) and installation (`/install/`), in the Termux section.
@@ -317,10 +317,10 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 - Recorded result: both variables were SET on the maintainer's device at capture time. SET confirms only non-empty presence; it does not validate credentials, gateway success or inference.
 
 ### Shared media presentation and evidence limits
-- The reusable `src/components/MediaDemo.astro` component provides native HTML video controls, `muted`, `loop`, `playsinline`, `preload="none"`, base-path-aware media URLs, poster dimensions, a linked lazy-loaded screenshot, visible screenshot alt text, the exact command transcript and the standard maintainer caption.
+- The reusable `src/components/MediaDemo.astro` component provides native HTML video controls, `muted`, `loop`, `playsinline`, `preload="none"`, base-path-aware MP4 and responsive poster URLs, intrinsic video dimensions, a linked lazy-loaded 360px screenshot preview that opens the unchanged original screenshot, visible screenshot alt text, the exact command transcript and the standard maintainer caption.
 - Standard caption on all clips: “Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices.”
-- The videos are genuine maintainer-provided Android recordings. The files were not re-encoded or altered during website integration.
+- The videos are genuine maintainer-provided Android recordings and were not re-encoded or altered. The nine imported source files remain byte-identical; only additional 360px responsive WebP preview derivatives are generated at build time for poster and screenshot display.
 - The recorded SET/UNSET states describe this device only. They are not universal behavior.
 - These clips do not establish native Claude Code in Termux, a successful gateway request, provider availability, or successful model inference. Keep all existing UNTESTED, UNVERIFIED and NOT ESTABLISHED labels and the Anthropic non-affiliation notice.
 - No VideoObject schema, third-party script, CDN embed, title/description/canonical change, or workflow change was made.
-- File sizes and intrinsic dimensions are listed in `docs/MEDIA-ASSETS.md`.
+- Source-file and generated-preview sizes and intrinsic dimensions are listed in `docs/MEDIA-ASSETS.md`.

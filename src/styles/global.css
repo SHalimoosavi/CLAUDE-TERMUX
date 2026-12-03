@@ -35,3 +35,5 @@
 @media(prefers-color-scheme:light){.status-badge.pass{color:#006B20}.status-badge.warn{color:#765500}.status-badge.fail{color:#9a2020}.status-badge.owner-reported{color:#75420d}}
 
 .panel code{overflow-wrap:anywhere}
+
+.source-list{overflow-wrap:anywhere;line-height:1.9}

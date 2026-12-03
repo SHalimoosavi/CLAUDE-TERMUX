@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyCode from '../components/CopyCode.astro';
 import { sitePath } from '../config/site.mjs';
+import { faqContent } from '../lib/schema';
+const homeFaq = faqContent.home ?? [];
 ---
 
 <BaseLayout pageKey="home">
@@ -94,6 +96,7 @@ import { sitePath } from '../config/site.mjs';
           <h3>Reusable Claude Code skill</h3>
           <p>Provide workflow guidance and repository references. Explicit invocation may be needed; the skill is not a credential-security boundary.</p>
           <span class="capability-meta">Reusable project skill</span>
+          <a class="capability-link" href={sitePath('/skill/')}>Read the skill guide <span aria-hidden="true">→</span></a>
         </article>
         <article class="capability-card capability-card-wide" data-reveal style="--reveal-delay:420ms">
           <span class="capability-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.3 10.8 7.3-3.6m-7.3 6 7.3 3.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
@@ -268,7 +271,7 @@ import { sitePath } from '../config/site.mjs';
         <article class="security-card" data-reveal style="--reveal-delay:180ms">
           <span class="security-index">03</span>
           <h3>UNTESTED stays UNTESTED</h3>
-          <p>Native Claude Code in Termux remains UNVERIFIED. The effective gateway bind address remains UNTESTED. Missing evidence is not presented as a pass.</p>
+          <p>Native Claude Code in Termux remains UNVERIFIED. The effective gateway bind address remains UNVERIFIED. Missing evidence is not presented as a pass.</p>
         </article>
       </div>
       <div class="security-link-row">
@@ -296,27 +299,14 @@ import { sitePath } from '../config/site.mjs';
         <p>What the toolkit does, what it does not promise, and where the evidence stops.</p>
       </div>
       <div class="faq-grid" data-reveal>
-        <article class="faq-item">
-          <h3>What is CLAUDE CODE TERMUX?</h3>
-          <p>It is an open-source toolkit of documentation, read-only verification scripts and a reusable Claude Code skill for configuring and understanding a Claude Code workflow from Android. Termux is the primary shell; Kali NetHunter Rootless is optional. FreeLLMAPI is a separate upstream gateway, not bundled.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Is it an official Anthropic product?</h3>
-          <p>No. It is an independent community project and is not affiliated with, endorsed by, or supported by Anthropic.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Does the workflow require Kali?</h3>
-          <p>No. Termux is the primary shell and Kali NetHunter Rootless is optional. The owner-reported Claude Code CLI path is Kali proot; native Claude Code in Termux remains UNVERIFIED and is not recommended.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Is native Claude Code in Termux supported?</h3>
-          <p>That path remains UNVERIFIED. It was not installed or tested in the recorded Termux environment, and this project does not recommend it.</p>
-        </article>
-        <article class="faq-item">
-          <h3>Is free inference guaranteed?</h3>
-          <p>No. Provider availability, quotas, privacy, retention and compatibility are not guaranteed. A catalogue entry marked available does not guarantee successful inference.</p>
-        </article>
+        {homeFaq.map(item => (
+          <article class="faq-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
       </div>
+      <p class="home-faq-link"><a class="inline-arrow" href={sitePath('/faq/')}>Read all frequently asked questions <span aria-hidden="true">→</span></a></p>
     </section>
     <section class="home-section troubleshooting-cta" aria-labelledby="troubleshooting-cta-title" data-reveal>
       <div>
@@ -337,8 +327,12 @@ import { sitePath } from '../config/site.mjs';
         <a class="button primary" href="https://github.com/SHalimoosavi/Claude-Code-Termux">GitHub source <span aria-hidden="true">↗</span></a>
         <a class="button" href={sitePath('/install/')}>Install guide <span aria-hidden="true">↗</span></a>
         <a class="button" href={sitePath('/developer/')}>Developer <span aria-hidden="true">↗</span></a>
+        <a class="button" href={sitePath('/faq/')}>FAQ <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+    <p class="verification-stamp">Last verified against software repo commit <code>2729797d9da26c5dd1d2e11b4dfdd0b520433de8</code> on 1 December 2026.</p>
+    <p class="source-list"><strong>Documented in:</strong> <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/README.md">README.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/faq.md">docs/faq.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/architecture.md">docs/architecture.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/installation.md">docs/installation.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/security.md">docs/security.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/SKILL.md">skills/claude-code-termux/SKILL.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/validation-results.md">docs/validation-results.md</a>.</p>
   </div>
 </BaseLayout>
 

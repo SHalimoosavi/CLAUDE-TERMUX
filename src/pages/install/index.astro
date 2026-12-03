@@ -86,7 +86,7 @@ const verifiedDate='1 December 2026';
     <p><strong>Deny-rule limitation:</strong> Deny rules are pattern-based, not a guarantee. Bash patterns match command text and can be bypassed by alternate command forms, wrappers, absolute executable paths, shell constructs or other tools. Examples of uncovered ways to inspect or transform data include <code>tail</code>, <code>sed</code>, <code>awk</code>, <code>python -c</code>, <code>base64</code>, <code>export -p</code>, <code>declare -p</code> and <code>/proc/self/environ</code>; these are reminders, not a complete or individually tested bypass list. Commands the agent runs can read their process environment subject to OS and sandbox restrictions. Use default permission prompts, never approve commands you do not understand, and do not rely on deny rules or <code>CLAUDE.md</code> alone to protect credentials.</p>
   </section>
 
-  <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+
     <section class="panel">
     <h2>Fix common installation problems</h2>
     <p>Use the evidence-backed troubleshooting guides before changing packages or reinstalling tools.</p>
@@ -107,8 +107,12 @@ const verifiedDate='1 December 2026';
 <nav class="page-links" aria-label="Related technical pages">
     <a href={sitePath('/verify/')}>Next: Verify the installation</a>
     <a href={sitePath('/architecture/')}>Read the architecture</a>
+    <a href={sitePath('/security/')}>Security and privacy guidance</a>
     <a href={sitePath('/validation/')}>Review validation evidence</a>
     <a href={sitePath('/')}>Project home</a>
     <a href={sitePath('/developer/')}>Developer profile</a>
   </nav>
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+  <p class="source-list"><strong>Documented in:</strong> <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/README.md">README.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/installation.md">docs/installation.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/termux-installation.md">skills/claude-code-termux/references/termux-installation.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md">skills/claude-code-termux/references/linux-environment.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/claude-code-setup.md">skills/claude-code-termux/references/claude-code-setup.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/freellmapi-setup.md">skills/claude-code-termux/references/freellmapi-setup.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/persistent-configuration.md">skills/claude-code-termux/references/persistent-configuration.md</a>.</p>
+
 </BaseLayout>

@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import { sitePath } from '../../config/site.mjs';
+const verifiedCommit = '9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
+const verifiedDate = '3 December 2026';
+const sourceBase = 'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/';
+const termuxChecks = `bash <<'EOF'
+# [TERMUX]
+set -e
+find scripts -type f -name '*.sh' -exec bash -n {} +
+if command -v shellcheck >/dev/null 2>&1; then
+  find scripts -type f -name '*.sh' -exec shellcheck --severity=style {} +
+else
+  printf '%s\\n' 'NOT RUN: ShellCheck is not installed'
+fi
+find scripts -type f -name '*.py' -exec python3 -m py_compile {} +
+bash scripts/test-gateway.sh
+python3 scripts/lint_assets.py assets
+EOF`;
+const kaliChecks = `bash <<'EOF'
+# [KALI LINUX]
+set -e
+find scripts -type f -name '*.sh' -exec bash -n {} +
+if command -v shellcheck >/dev/null 2>&1; then
+  find scripts -type f -name '*.sh' -exec shellcheck --severity=style {} +
+else
+  printf '%s\\n' 'NOT RUN: ShellCheck is not installed'
+fi
+find scripts -type f -name '*.py' -exec python3 -m py_compile {} +
+bash scripts/test-gateway.sh
+python3 scripts/lint_assets.py assets
+EOF`;
+---
+<BaseLayout pageKey="contribute">
+  <article class="contribute-page">
+    <p class="direct-answer">Contributions to Claude Code Termux should be small, reproducible and backed by evidence. Start with a focused issue or documentation correction, run the repository's local checks in the environment you use, protect private information, and submit a reviewable pull request. Termux and Kali instructions are separate and must stay labelled.</p>
+    <p class="eyebrow">Contribute · Evidence before assumption</p>
+    <h1>Contribute to Claude Code Termux</h1>
+    <p class="lede">The project welcomes documentation corrections, real validation evidence from other devices, reproducible bug reports and focused improvements to existing diagnostic or verification scripts.</p>
+
+    <section class="panel">
+      <h2>Report an issue</h2>
+      <p>Open a report in the <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/issues">software repository Issues</a>. Include:</p>
+      <ul>
+        <li>The environment: Android/device details where relevant, Termux or Kali, and architecture.</li>
+        <li>Relevant tool versions, such as Bash, Python, Git, curl, Node.js and Claude Code.</li>
+        <li>Exact reproduction steps and the observed result.</li>
+        <li>Relevant script output and exit status, reviewed and redacted before posting.</li>
+        <li>The expected result and the actual result.</li>
+      </ul>
+      <p>Do not paste raw environment dumps or unreviewed logs. Report credential state only as <strong>SET</strong> or <strong>UNSET</strong>. Redact IP addresses, usernames, personal paths, tokens, provider keys, session identifiers and other private information. Suspected vulnerabilities or credential exposure must not go in public issues; follow the private process in <a href={sourceBase + 'SECURITY.md'}>SECURITY.md</a>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Run the repository's local checks</h2>
+      <p>Run these from the software repository root. They do not require live provider credentials or a running gateway. The gateway regression suite uses a local loopback mock server.</p>
+      <h3>Termux</h3>
+      <CopyCode id="contribute-termux-checks" label="Run the documented local checks" environment="[TERMUX]" code={termuxChecks} />
+      <h3>Kali Linux</h3>
+      <CopyCode id="contribute-kali-checks" label="Run the documented local checks" environment="[KALI LINUX]" code={kaliChecks} />
+      <ul>
+        <li><code>bash -n</code> parses shell scripts; it does not execute them.</li>
+        <li>ShellCheck uses the repository CI severity setting, <code>--severity=style</code>. If it is unavailable locally, record <strong>NOT RUN</strong>; CI still needs to pass.</li>
+        <li><code>python3 -m py_compile</code> compiles Python files under <code>scripts/</code>; it does not test runtime behavior.</li>
+        <li><code>scripts/test-gateway.sh</code> exercises status mapping and related behavior against local synthetic fixtures. It does not contact a real provider.</li>
+        <li><code>scripts/lint_assets.py assets</code> applies the SVG policy. CI also runs XML validation with <code>xmllint</code>.</li>
+      </ul>
+      <p>Do not report a check as passing unless you ran it and observed its result. Live gateway checks are not part of this local block. Read <a href={sourceBase + 'docs/verification.md'}>docs/verification.md</a> and obtain explicit consent before any live request.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Project and coding rules</h2>
+      <ul>
+        <li><strong>Evidence over assumption.</strong> Separate source inspection, automated checks, owner-reported observations and device-tested results. One device result is not universal support.</li>
+        <li><strong>Consent before live requests.</strong> Explain the exact gateway requests and possible quota impact first. Local mock tests are not live provider tests.</li>
+        <li><strong>No provider or model recommendations.</strong> Do not rank, select or recommend them.</li>
+        <li><strong>No capacity promises.</strong> Do not promise free, unlimited or guaranteed capacity, uptime, quotas or availability.</li>
+        <li><strong>Credential values stay private.</strong> Report presence only as SET or UNSET. Never print or request secret values.</li>
+        <li><strong>Safe shell blocks.</strong> Pasted shell blocks must not call <code>exit</code> in the user's interactive shell. Use a child Bash process or guarded conditionals.</li>
+        <li><strong>No fabricated evidence.</strong> Mark unperformed checks NOT RUN, UNTESTED or UNVERIFIED as appropriate. Logs and screenshots must be genuine and reviewed for private data.</li>
+        <li><strong>Focused changes.</strong> Reuse repository helpers, synthetic fixtures and existing status semantics. Keep scripts read-only unless a narrowly scoped change requires otherwise and its side effects are documented.</li>
+        <li><strong>Command labels.</strong> Label every pasted command block with its actual context: [TERMUX], [KALI LINUX], [CLAUDE CODE] or [WEB DASHBOARD]. Do not mix Termux and Kali commands.</li>
+        <li><strong>SVG assets.</strong> Follow the repository's size, title, script, external-resource and reduced-motion rules. CI lint does not replace checking actual rendering.</li>
+      </ul>
+      <p>Do not remove UNTESTED or UNVERIFIED labels because a test is planned or a similar check passed elsewhere. Update documentation and evidence together.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Open a pull request</h2>
+      <ol>
+        <li>Keep the change small and focused; explain the problem and the reason for the change.</li>
+        <li>Run the relevant local checks and confirm CI is green before requesting review.</li>
+        <li>Include no secrets, populated environment files, private keys, tokens or personal data.</li>
+        <li>Label every command block with its execution context.</li>
+        <li>Back factual claims with reproducible evidence, or mark them UNVERIFIED / UNTESTED.</li>
+        <li>Never fabricate test results, device observations, screenshots or CI status.</li>
+        <li>Review the complete diff and confirm every relative documentation link resolves.</li>
+      </ol>
+      <p>Open the pull request on GitHub and describe its scope and evidence so reviewers can assess security boundaries, consent, credential handling, Termux/Kali distinctions, shell portability and claim accuracy.</p>
+      <nav class="repo-links" aria-label="Repository contribution links">
+        <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/issues">Issues</a>
+        <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/pulls">Pull requests</a>
+        <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/actions">Actions</a>
+        <a href={sourceBase + 'SECURITY.md'}>Security policy</a>
+      </nav>
+    </section>
+
+    <section class="panel">
+      <h2>License and AI assistance</h2>
+      <p>Contributions are governed by the software repository's <a href={sitePath('/license/')}>MIT License</a>. Read the source <a href={sourceBase + 'LICENSE'}>LICENSE file</a> before contributing.</p>
+      <p>This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device. See the <a href={sourceBase + 'docs/validation-results.md'}>device validation record</a>. <strong>UNTESTED</strong> and <strong>UNVERIFIED</strong> labels are deliberate: they distinguish missing evidence from a confirmed result; they are not claims that a feature works.</p>
+      <p><strong>Community project, not affiliated with Anthropic.</strong></p>
+    </section>
+
+    <nav class="page-links" aria-label="Related pages">
+      <a href={sitePath('/docs/')}>Documentation index</a>
+      <a href={sitePath('/security/')}>Security guidance</a>
+      <a href={sitePath('/license/')}>License</a>
+    </nav>
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href={sourceBase + 'CONTRIBUTING.md'}>CONTRIBUTING.md</a>,
+      <a href={sourceBase + 'docs/contribution-guide.md'}>docs/contribution-guide.md</a>,
+      <a href={sourceBase + 'README.md'}>README.md</a>,
+      <a href={sourceBase + 'docs/verification.md'}>docs/verification.md</a>,
+      <a href={sourceBase + 'SECURITY.md'}>SECURITY.md</a>,
+      <a href={sourceBase + 'LICENSE'}>LICENSE</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .contribute-page { max-width: 70rem; margin: 0 auto; }
+  .contribute-page h1 { margin: .35rem 0 1rem; font-size: clamp(2.25rem,5vw,3.7rem); line-height: 1.05; letter-spacing: -.045em; }
+  .lede { max-width: 75ch; color: var(--muted); }
+  .panel { margin: 1.5rem 0; padding: clamp(1rem,2.8vw,1.6rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+  .panel h2 { margin-top: 0; font-size: 1.4rem; }
+  .panel h3 { margin: 1.4rem 0 .6rem; font-size: 1.05rem; }
+  .panel p,.panel li { line-height: 1.7; overflow-wrap: anywhere; }
+  .panel ul,.panel ol { display: grid; gap: .55rem; padding-left: 1.35rem; }
+  .repo-links { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1rem; }
+  .repo-links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 750; }
+  .source-list { line-height: 1.9; overflow-wrap: anywhere; }
+  .verification-stamp { margin-top: 2rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+</style>

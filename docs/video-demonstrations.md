@@ -1,21 +1,44 @@
-Video Demonstrations
+# Video demonstrations
 
-This page provides practical demonstrations of the Claude Code on Android setup using Termux, Kali NetHunter Rootless, and a locally configured FreeLLMAPI gateway.
+These maintainer recordings document two distinct parts of the Android workflow. They are snapshots of one device and one recording session, not general compatibility guarantees.
 
-1. FreeLLMAPI Local Gateway
+## FreeLLMAPI local gateway
 
-Demonstrates launching and accessing the locally running FreeLLMAPI gateway, checking model availability, and preparing the Claude Code connection.
+**Recording:** [freellmapi-local-gateway-demo.mp4](media/videos/freellmapi-local-gateway-demo.mp4)  
+**Poster:** [freellmapi-local-gateway-poster.webp](media/videos/freellmapi-local-gateway-poster.webp)  
+**Duration:** 40.399 seconds · **Frame size:** 886 × 1920 · **Video:** HEVC Main, 30 fps · **Audio:** none
 
-Video: "FreeLLMAPI Local Gateway Demonstration" (media/videos/freellmapi-local-gateway-demo.mp4)
+The recording shows the FreeLLMAPI local development command, Vite reporting that the development server is ready, and the dashboard's Models view opened in a browser on the Android device.
 
-2. Claude Code Prompt Execution
+**Evidence boundary:** this recording shows a local development server and dashboard interface. It does not demonstrate a successful Claude Code Messages request, upstream provider inference, model suitability, or persistent service availability.
 
-Demonstrates launching Claude Code through the configured local gateway and submitting a prompt for execution.
+## Claude Code skill and consent flow
 
-Video: "Claude Code Prompt Execution Demonstration" (media/videos/claude-code-prompt-execution-demo.mp4)
+**Recording:** [claude-code-prompt-execution-demo.mp4](media/videos/claude-code-prompt-execution-demo.mp4)  
+**Poster:** [claude-code-prompt-execution-poster.webp](media/videos/claude-code-prompt-execution-poster.webp)  
+**Duration:** 69.219 seconds · **Frame size:** 888 × 1920 · **Video:** HEVC Main, 30 fps · **Audio:** silent AAC-LC
 
-Verification Notes
+The recording shows the `/claude-code-termux` skill being invoked, preflight checks displayed, and a consent request presented before `verify-installation.sh` and `diagnose.sh`.
 
-These recordings demonstrate the specific environment and workflow captured in the videos. They should not be interpreted as proof that every listed provider or model is currently available or operational.
+**Evidence boundary:** the recording ends at the consent request. It does not show the owner approving that request, either script completing, or a user prompt task finishing. The filename is retained for provenance; it must not be interpreted as proof of completed prompt execution.
 
-Refer to the installation, verification, and troubleshooting documentation for the complete setup instructions and current validation procedures.
+## Playback and preservation
+
+- Both MP4 files were copied byte-for-byte from the owner-provided recordings; they were not re-encoded.
+- Both files use HEVC video. Browser support varies; if inline playback is unavailable, open or download the original MP4 from the repository.
+- Video playback in a browser or standalone player was not independently tested during packaging.
+- Full video-stream decoding was checked with FFmpeg and completed without decode errors. This is not the same as testing browser playback.
+- The FreeLLMAPI recording contains variable-frame-rate / non-monotonic timestamp warnings. All frames decoded.
+- Posters are 720 × 1560 WebP images derived from frames in their corresponding recordings and resized without other visual edits.
+
+## Security and privacy review
+
+A sampled OCR and manual frame review found no credential values. The visible variable names `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_BASE_URL` are not credential values. OCR and sampling are not exhaustive.
+
+The recordings retain the phone status bar, the Kali username `kali`, and a local commit hash. The FreeLLMAPI recording also shows a Chrome new-tab screen with shortcut names and a third-party GitHub feed card, plus text-selection handles over the Vite URL. These original frames were not altered. Review these details before redistributing the recordings elsewhere.
+
+## Scope
+
+The recordings demonstrate only what is visible in the captured sessions. They do not prove that every provider or model is available, that a catalogue entry will pass a later inference request, that native Claude Code works in Termux, or that the same results will occur on another device.
+
+For setup and verification instructions, see the installation, verification, security, and troubleshooting guides in this repository.

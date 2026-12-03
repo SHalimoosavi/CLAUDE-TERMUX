@@ -28,10 +28,10 @@ const posterUrl = sitePath('/media/' + poster);
 const screenshotUrl = sitePath('/media/' + screenshot);
 ---
 <figure class="media-demo">
-  <figcaption class="media-demo-heading">
+  <div class="media-demo-heading">
     <strong>{title}</strong>
     <span>What you are seeing: {whatYouSee}</span>
-  </figcaption>
+  </div>
   <video
     muted
     loop
@@ -41,14 +41,13 @@ const screenshotUrl = sitePath('/media/' + screenshot);
     poster={posterUrl}
     width={width}
     height={height}
-    style={`aspect-ratio: ${width} / ${height}`}
     aria-label={title}
     title={title}
   >
     <source src={videoUrl} type="video/mp4" />
     Your browser does not support HTML video. Use the screenshot below.
   </video>
-  <p class="media-demo-caption">{caption}</p>
+  <figcaption class="media-demo-caption">{caption}</figcaption>
   <CopyCode
     id={commandId}
     label={'Commands shown in this recording: ' + title}

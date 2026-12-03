@@ -1,6 +1,6 @@
 # Media assets
 
-All files are self-hosted under `public/media/`. Sizes are exact Git tree byte counts from the imported `add-media-1` blobs. Dimensions are intrinsic pixel dimensions; no files were re-encoded during integration.
+All nine source files are self-hosted under `public/media/`. Their sizes are exact Git tree byte counts from the imported `add-media-1` blobs, and their contents remain unchanged. The build also generates six 360px responsive WebP preview derivatives from the original poster and screenshot files; the source assets are never overwritten. Generated preview sizes are printed by `scripts/generate-assets.mjs` in CI.
 
 | File | Size (bytes) | Dimensions | Page placement |
 |---|---:|---:|---|
@@ -37,3 +37,17 @@ Every clip uses this visible caption:
 The Termux preflight's UNSET and Kali preflight's SET states reflect how this particular device was configured when recorded; they are not universal defaults. SET indicates non-empty presence only. None of these recordings proves native Claude Code in Termux, gateway success, provider availability or inference. Keep UNTESTED, UNVERIFIED and NOT ESTABLISHED labels. CLAUDE CODE TERMUX remains an independent community project and is not affiliated with Anthropic.
 
 The reusable component uses native HTML video controls and no JavaScript playback dependency. Video is not autoplayed and uses `preload="none"`; screenshots are linked and lazy-loaded with intrinsic dimensions. No VideoObject schema or third-party media service is used.
+
+## Generated responsive previews
+
+The following six build-time files are derived from the unchanged poster and screenshot originals. Each is 360px wide; heights preserve the source aspect ratio. They are used for in-page video posters and screenshot previews. The linked screenshot still opens the full-size original.
+
+| Generated file | Size (bytes) | Dimensions | Page placement |
+|---|---:|---:|---|
+| `demo-preflight-termux-poster-360.webp` | Reported by build log | 360 × 390 | `/`, `/install/` |
+| `demo-preflight-kali-poster-360.webp` | Reported by build log | 360 × 390 | `/install/`, `/verify/` |
+| `demo-credentials-kali-poster-360.webp` | Reported by build log | 360 × 171 | `/verify/`, `/troubleshooting/credential-set-unset-check/` |
+| `shot-preflight-termux-360.webp` | Reported by build log | 360 × 390 | `/`, `/install/` |
+| `shot-preflight-kali-360.webp` | Reported by build log | 360 × 390 | `/install/`, `/verify/` |
+| `shot-credentials-kali-360.webp` | Reported by build log | 360 × 171 | `/verify/`, `/troubleshooting/credential-set-unset-check/` |
+

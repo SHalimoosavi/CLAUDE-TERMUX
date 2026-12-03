@@ -24,4 +24,19 @@ for(const filename of mediaPreviewSources){
   console.log(`Generated ${output}: ${result.width}x${result.height}, ${result.size} bytes`);
 }
 
-console.log('Generated three 1200x630 OG images, PNG favicon set and 480/738px optimized founder portrait variants.');
+const videoPosterSources=[
+  'freellmapi-local-gateway-poster.webp',
+  'claude-code-prompt-execution-poster.webp'
+];
+await mkdir('public/media',{recursive:true});
+for(const filename of videoPosterSources){
+  const source=`docs/media/videos/${filename}`;
+  const output=`public/media/${filename.replace(/-poster\\.webp$/,'-poster-360.webp')}`;
+  const result=await sharp(source)
+    .resize({width:360,withoutEnlargement:true})
+    .webp({quality:68,effort:6,smartSubsample:true})
+    .toFile(output);
+  console.log(`Generated ${output}: ${result.width}x${result.height}, ${result.size} bytes`);
+}
+
+console.log('Generated three 1200x630 OG images, PNG favicon set, optimized founder portraits and responsive video posters.');

@@ -41,13 +41,19 @@ features:make('Features | CLAUDE CODE TERMUX','Review the toolkit capabilities d
 
 };
 
-export const docsPageGroups:{title:string;keys:PageKey[]}[]=[
+const docsPageGroupDefinitions:{title:string;keys:PageKey[]}[]=[
 {title:'Get started',keys:['home','install','architecture']},
 {title:'Verify and trust',keys:['verify','validation','faq','security','skill']},
 {title:'Fix problems',keys:['troubleshooting','command-not-found','nodejs-lts-conflict','tmp-permission-denied','etc-os-release-missing','nethunter-command-not-found','ss-permission-denied-kali','gateway-connection-refused','gateway-http-errors','gateway-timeout','github-cli-auth','model-available-inference-fails','credential-set-unset-check']},
 {title:'Contribute',keys:['docs','contribute','changelog','license']},
 {title:'About the builder',keys:['developer','showcase']}
 ];
+const registryPublishedPageKeys=(Object.entries(seoPages) as [PageKey,SeoEntry][]).filter(([key,page])=>page.status==='published'&&key!=='notFound').map(([key])=>key);
+const assignedPageKeys=new Set(docsPageGroupDefinitions.flatMap(group=>group.keys));
+export const docsPageGroups=[
+...docsPageGroupDefinitions.map(group=>({title:group.title,keys:registryPublishedPageKeys.filter(key=>group.keys.includes(key))})),
+{title:'About the builder',keys:registryPublishedPageKeys.filter(key=>!assignedPageKeys.has(key))}
+].filter(group=>group.keys.length>0);
 export const docsSourceGroups:{title:string;items:{path:string;description:string}[]}[]=[
 {title:'Source documents — Get started',items:[
 {path:'README.md',description:'Project overview, quick start, workflow boundaries and links to the detailed references.'},

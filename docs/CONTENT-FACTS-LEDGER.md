@@ -16,7 +16,7 @@ Claims must be traceable to the software repository or explicitly labelled owner
 - Commit timestamp: 1 December 2026, 15:32:24 UTC (GitHub commit timestamp).
 - Re-read in full or targeted source sections before page authoring: `docs/installation.md`, `docs/verification.md`, `docs/architecture.md`, `docs/validation-results.md`, `docs/device-validation.md`, `docs/security.md`, `docs/faq.md`, `README.md`, `scripts/preflight.sh`, `scripts/verify-installation.sh`, `scripts/diagnose.sh`, `scripts/lib/gateway.sh`, and skill references `termux-installation.md`, `linux-environment.md`, `claude-code-setup.md`, `freellmapi-setup.md`, `provider-configuration.md`, `persistent-configuration.md`, `github-cli-setup.md`, `troubleshooting.md`.
 - `docs/device-validation.md` is a test protocol/template; it is not evidence that the maintainer ran device tests.
-- Last-verified labels on Phase 3 pages refer to this exact source commit and commit date, not the website build date.
+- At the original Phase 3 publication, its last-verified labels referred to this source snapshot and commit date, not the website build date. Those displayed source-verification stamps were refreshed in Phase 5B to the current verified software main commit `9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc` (3 December 2026).
 
 
 ## PR #20 security, privacy and provenance facts

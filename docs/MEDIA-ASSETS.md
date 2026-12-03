@@ -1,6 +1,6 @@
 # Media assets
 
-All nine source files are self-hosted under `public/media/`. Their sizes are exact Git tree byte counts from the imported `add-media-1` blobs, and their contents remain unchanged. The build also generates six 360px responsive WebP preview derivatives from the original poster and screenshot files; the source assets are never overwritten. Generated preview sizes are printed by `scripts/generate-assets.mjs` in CI.
+All nine source files are self-hosted under `public/media/`. Their sizes are exact Git tree byte counts from the imported `add-media-1` blobs, and their contents remain unchanged. The build generates three 290px WebP derivatives from the unchanged screenshot originals. Each derivative is reused as its clip's video poster and lazy-loaded screenshot, so the component requests one image resource per clip instead of separate poster and screenshot files. Generated preview sizes are printed by `scripts/generate-assets.mjs` in CI.
 
 | File | Size (bytes) | Dimensions | Page placement |
 |---|---:|---:|---|
@@ -38,16 +38,14 @@ The Termux preflight's UNSET and Kali preflight's SET states reflect how this pa
 
 The reusable component uses native HTML video controls and no JavaScript playback dependency. Video is not autoplayed and uses `preload="none"`; screenshots are linked and lazy-loaded with intrinsic dimensions. No VideoObject schema or third-party media service is used.
 
-## Generated responsive previews
+## Generated display-sized previews
 
-The following six build-time files are derived from the unchanged poster and screenshot originals. Each is 360px wide; heights preserve the source aspect ratio. They are used for in-page video posters and screenshot previews. The linked screenshot still opens the full-size original.
+The build creates one 290px-wide WebP derivative from each unchanged screenshot original. The same derivative is used for the corresponding video poster and linked lazy-loaded screenshot. This shares one URL and avoids a second image download. The original poster and screenshot files remain committed unchanged; the linked screenshot opens the full-size original. Width and proportional height attributes reserve layout space, and the image remains constrained by its container at narrow viewports.
 
 | Generated file | Size (bytes) | Dimensions | Page placement |
 |---|---:|---:|---|
-| `demo-preflight-termux-poster-360.webp` | Reported by build log | 360 × 390 | `/`, `/install/` |
-| `demo-preflight-kali-poster-360.webp` | Reported by build log | 360 × 390 | `/install/`, `/verify/` |
-| `demo-credentials-kali-poster-360.webp` | Reported by build log | 360 × 171 | `/verify/`, `/troubleshooting/credential-set-unset-check/` |
-| `shot-preflight-termux-360.webp` | Reported by build log | 360 × 390 | `/`, `/install/` |
-| `shot-preflight-kali-360.webp` | Reported by build log | 360 × 390 | `/install/`, `/verify/` |
-| `shot-credentials-kali-360.webp` | Reported by build log | 360 × 171 | `/verify/`, `/troubleshooting/credential-set-unset-check/` |
+| `shot-preflight-termux-290.webp` | Reported by build log | 290 × 314 | `/`, `/install/` |
+| `shot-preflight-kali-290.webp` | Reported by build log | 290 × 314 | `/install/`, `/verify/` |
+| `shot-credentials-kali-290.webp` | Reported by build log | 290 × 137 | `/verify/`, `/troubleshooting/credential-set-unset-check/` |
 
+The video poster URL is not lazy-loaded: it is the visible video preview. The linked screenshot uses `loading="lazy"` and `decoding="async"`; because it shares the poster URL, it reuses the same cached image when brought into view. Video playback remains user-controlled with native controls and `preload="none"`.

@@ -19,16 +19,15 @@ interface Props {
 }
 
 const {
-  video, poster, screenshot, width, height, screenshotWidth, screenshotHeight,
+  video, screenshot, width, height, screenshotWidth, screenshotHeight,
   alt, title, caption, commands, environment, whatYouSee
 } = Astro.props as Props;
 const commandId = 'media-' + video.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const videoUrl = sitePath('/media/' + video);
-const posterUrl = sitePath('/media/' + poster.replace(/\.webp$/i, '-360.webp'));
 const screenshotUrl = sitePath('/media/' + screenshot);
-const screenshotPreviewUrl = sitePath('/media/' + screenshot.replace(/\.webp$/i, '-360.webp'));
-const screenshotPreviewWidth = 360;
-const screenshotPreviewHeight = Math.round(360 * screenshotHeight / screenshotWidth);
+const screenshotPreviewUrl = sitePath('/media/' + screenshot.replace(/\.webp$/i, '-290.webp'));
+const screenshotPreviewWidth = 290;
+const screenshotPreviewHeight = Math.round(screenshotPreviewWidth * screenshotHeight / screenshotWidth);
 ---
 <figure class="media-demo">
   <div class="media-demo-heading">
@@ -41,7 +40,7 @@ const screenshotPreviewHeight = Math.round(360 * screenshotHeight / screenshotWi
     playsinline
     preload="none"
     controls
-    poster={posterUrl}
+    poster={screenshotPreviewUrl}
     width={width}
     height={height}
     aria-label={title}
@@ -59,6 +58,8 @@ const screenshotPreviewHeight = Math.round(360 * screenshotHeight / screenshotWi
     <a href={screenshotUrl} aria-label={'Open full-size screenshot: ' + alt}>
       <img
         src={screenshotPreviewUrl}
+        srcset={`${screenshotPreviewUrl} ${screenshotPreviewWidth}w`}
+        sizes="(max-width: 360px) calc(100vw - 58px), 290px"
         width={screenshotPreviewWidth}
         height={screenshotPreviewHeight}
         loading="lazy"

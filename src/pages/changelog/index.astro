@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
+const verifiedCommit = '9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
+const verifiedDate = '3 December 2026';
+const sourceUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/CHANGELOG.md';
+const changes = [
+  'Recorded owner-provided Kali skill A/B results; documented explicit skill invocation and clarified that the skill is guidance, not a credential-safety safeguard.',
+  'Recorded owner-provided ShellCheck 0.11.0 results and clarified the official Termux/Claude Code platform position.'
+];
+const merged = [
+  'PR #1 — Phase 1: security foundation and verified environment evidence: added secret/artifact ignore rules, the repository security policy, and security guidance for credentials, trust boundaries, network exposure, and safe diagnostics.',
+  'PR #2 — Phase 2: Termux/Kali diagnostics, gateway status checks and consolidated CI: added environment preflight, gateway verification and diagnostics, shared gateway helpers, synthetic fixtures and regression tests, verification/status documentation, and the shell/Python quality workflow.',
+  'PR #3 — Phase 3a: Termux and Kali installation documentation: added the installation overview and Termux/Kali environment references.',
+  'PR #4 — Phase 3b: document gateway setup and credential safety: documented the pinned FreeLLMAPI setup, Claude Code gateway configuration, persistent credential handling, and provider-neutral dashboard configuration.',
+  'PR #5 — Phase 3b follow-up: document how to restrict the FreeLLMAPI bind with HOST=127.0.0.1 (effective bind on the owner\'s device UNVERIFIED): documented the upstream bind defaults, IPv4 fallback conditions, and the procedure for explicitly restricting the bind with HOST=127.0.0.1; the effective bind on the owner\'s device remains UNVERIFIED.',
+  'PR #6 — Phase 3c: GitHub CLI and troubleshooting documentation: added architecture and FAQ documentation, GitHub CLI setup guidance, and evidence-based troubleshooting.',
+  'PR #7 — Phase 4: add Termux environment support skill: added the claude-code-termux skill and its consent, credential-safety, verification, and workflow guidance.',
+  'PR #8 — Phase 4b: refine Termux/Kali detection and consent guidance: refined when the skill checks Termux-side launchers, clarified Kali/proot behavior, and strengthened gateway request consent and permission-mode guidance.',
+  'PR #9 — Phase 2B: add visual assets and SVG CI lint: added light/dark animated and static SVG diagrams, the SVG policy linter and negative fixtures, and CI asset/XML checks.',
+  'PR #10 — Phase 5a: rewrite README and add MIT license: replaced the initial README with the phone-first project overview, setup and verification guidance, limitations, and owner checklist; added the MIT license.',
+  'PR #11 — Phase 6a: add owner device validation protocol: added the Termux/Kali owner-run validation procedure and evidence log, and linked it from the README. Device checks remain owner-run; the document does not claim they passed.',
+  'PR #12 — Fix interactive-shell exits in device validation blocks: isolated pasted validation blocks in child Bash processes and guarded the foreground-server setup so failure handling does not close the interactive shell; retained the foreground server, Ctrl+C stop, and empty-directory-only cleanup.',
+  'PR #14 — Phase 6b: record owner device validation results: recorded owner-provided Kali and Termux validation results for baseline commit 584c93c; these are not CI or independent verification.'
+];
+---
+<BaseLayout pageKey="changelog">
+  <article class="changelog-page">
+    <p class="direct-answer">This page presents the software repository's published changelog at the reviewed source commit. The repository currently records changes under Unreleased and does not assign version numbers or release dates. GitHub Releases is also empty, so there is no published software release to announce.</p>
+    <p class="eyebrow">Project history · Source changelog</p>
+    <h1>Changelog</h1>
+    <p class="lede">The content below is rendered from the software repository's <a href={sourceUrl}>CHANGELOG.md</a>. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
+    <p class="release-status"><strong>No GitHub releases have been published yet.</strong></p>
+
+    <section class="release-section" aria-labelledby="unreleased-title">
+      <h2 id="unreleased-title">Unreleased</h2>
+      <ul>{changes.map(change => <li>{change}</li>)}</ul>
+      <h3>Merged pull requests</h3>
+      <ul>{merged.map(item => <li>{item}</li>)}</ul>
+    </section>
+
+    <p class="source-note">No website-specific change note is included here; this page reports the software repository changelog only.</p>
+    <nav class="page-links" aria-label="Related pages">
+      <a href={sitePath('/docs/')}>Documentation index</a>
+      <a href={sitePath('/contribute/')}>Contribute</a>
+      <a href={sitePath('/license/')}>License</a>
+    </nav>
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href={sourceUrl}>CHANGELOG.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/releases">software repository GitHub Releases</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .changelog-page { max-width: 70rem; margin: 0 auto; }
+  .changelog-page h1 { margin: .35rem 0 1rem; font-size: clamp(2.25rem,5vw,3.7rem); line-height: 1.05; letter-spacing: -.045em; }
+  .lede { max-width: 75ch; color: var(--muted); }
+  .release-status { padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
+  .release-section { margin: 2rem 0; }
+  .release-section h2 { font-size: 1.5rem; }
+  .release-section h3 { margin-top: 2rem; font-size: 1.2rem; }
+  .release-section ul { display: grid; gap: .8rem; padding-left: 1.35rem; }
+  .release-section li { line-height: 1.7; overflow-wrap: anywhere; }
+  .source-note { color: var(--muted); }
+  .source-list { line-height: 1.9; overflow-wrap: anywhere; }
+  .verification-stamp { margin-top: 2rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+</style>

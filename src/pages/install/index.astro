@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CopyCode from '../../components/CopyCode.astro';
+import MediaDemo from '../../components/MediaDemo.astro';
 import {sitePath} from '../../config/site.mjs';
 const verifiedCommit='9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
 const verifiedDate='3 December 2026';
@@ -30,6 +31,22 @@ const verifiedDate='3 December 2026';
     <p>Termux does not use a conventional Linux filesystem layout. Use <code>$TMPDIR</code> or <code>$PREFIX/tmp</code> for temporary files; the owner observed permission denied when writing to <code>/tmp</code>.</p>
   </section>
 
+  <MediaDemo
+      video="demo-preflight-termux.mp4"
+      poster="demo-preflight-termux-poster.webp"
+      screenshot="shot-preflight-termux.webp"
+      width={720}
+      height={780}
+      screenshotWidth={886}
+      screenshotHeight={960}
+      title="Termux preflight recording"
+      whatYouSee="the preflight script reporting environment, tool availability and credential presence."
+      alt="Termux terminal after running bash scripts/preflight.sh: Environment Termux on aarch64; curl, git, node, npm and gh found; claude reported as not found (WARN, optional); ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both UNSET."
+      caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
+      commands={['bash scripts/preflight.sh']}
+      environment="Termux"
+    />
+
   <section class="panel">
     <h2>3. Optional: enter Kali NetHunter Rootless</h2>
     <p>Kali is optional and runs as a proot Linux userspace under Termux. It has its own home directory and package installations, but shares the Android host kernel. First discover which launcher your installation provides:</p>
@@ -39,6 +56,22 @@ const verifiedDate='3 December 2026';
     <CopyCode id="kali-launch-nh" label="Enter Kali with nh" environment="TERMUX · only if nh exists" code={'nh'} />
     <p>After entering Kali, verify the shell and tool paths:</p>
     <CopyCode id="kali-verify" label="Verify Kali userspace" environment="KALI LINUX" code={'printf \'HOME=%s\\n\' "$HOME"\nuname -m\ncommand -v node\ncommand -v npm\ncommand -v git\nnode --version\nnpm --version\ngit --version'} />
+    <MediaDemo
+      video="demo-preflight-kali.mp4"
+      poster="demo-preflight-kali-poster.webp"
+      screenshot="shot-preflight-kali.webp"
+      width={720}
+      height={780}
+      screenshotWidth={886}
+      screenshotHeight={960}
+      title="Kali preflight recording"
+      whatYouSee="the preflight script reporting environment, tool availability and credential presence."
+      alt="Kali terminal after running bash scripts/preflight.sh: Environment Kali Linux on aarch64; curl, git, node, npm, claude and gh found; ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both SET, with values not displayed."
+      caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
+      commands={['bash scripts/preflight.sh']}
+      environment="Kali"
+    />
+    <p class="muted">The Termux preflight recording shows both variables as UNSET and the Kali preflight recording shows both as SET because of how this device was configured when recorded. These states are not universal defaults or expected values for every installation.</p>
     <p>Use the current <a href="https://www.kali.org/docs/nethunter/nethunter-rootless/">official Kali NetHunter Rootless guide</a> if Kali is not installed. Review its current installer source and instructions before proceeding; this project does not provide an unreviewed remote installer command.</p>
   </section>
 

@@ -31,12 +31,14 @@ const videoPosterSources=[
 await mkdir('public/media',{recursive:true});
 for(const filename of videoPosterSources){
   const source=`docs/media/videos/${filename}`;
-  const output=`public/media/${filename.replace('.webp','-360.webp')}`;
-  const result=await sharp(source)
-    .resize({width:360,withoutEnlargement:true})
-    .webp({quality:68,effort:6,smartSubsample:true})
-    .toFile(output);
-  console.log(`Generated ${output}: ${result.width}x${result.height}, ${result.size} bytes`);
+  for(const width of [229,480]){
+    const output=`public/media/${filename.replace('.webp',`-${width}.webp`)}`;
+    const result=await sharp(source)
+      .resize({width,withoutEnlargement:true})
+      .webp({quality:72,effort:6,smartSubsample:true})
+      .toFile(output);
+    console.log(`Generated ${output}: ${result.width}x${result.height}, ${result.size} bytes`);
+  }
 }
 
 console.log('Generated three 1200x630 OG images, PNG favicon set, optimized founder portraits and responsive video posters.');

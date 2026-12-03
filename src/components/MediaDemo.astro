@@ -47,8 +47,7 @@ const screenshotUrl = sitePath('/media/' + screenshot);
     <source src={videoUrl} type="video/mp4" />
     Your browser does not support HTML video. Use the screenshot below.
   </video>
-  <figcaption class="media-demo-caption">{caption}</figcaption>
-  <CopyCode
+    <CopyCode
     id={commandId}
     label={'Commands shown in this recording: ' + title}
     environment={environment.toUpperCase()}
@@ -67,6 +66,7 @@ const screenshotUrl = sitePath('/media/' + screenshot);
     </a>
     <p>Screenshot: {alt}</p>
   </div>
+  <figcaption class="media-demo-caption">{caption}</figcaption>
 </figure>
 
 <style>

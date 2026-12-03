@@ -56,9 +56,9 @@ EOF`;
       <h2 id="local-checks-title">Run the repository's local checks</h2>
       <p>Run these from the software repository root. They do not require live provider credentials or a running gateway. The gateway regression suite uses a local loopback mock server.</p>
       <h3>Termux</h3>
-      <CopyCode id="contribute-termux-checks" label="Run the documented local checks" environment="[TERMUX]" code={termuxChecks} />
+      <CopyCode id="contribute-termux-checks" label="Run the documented local checks in Termux" environment="[TERMUX]" code={termuxChecks} />
       <h3>Kali Linux</h3>
-      <CopyCode id="contribute-kali-checks" label="Run the documented local checks" environment="[KALI LINUX]" code={kaliChecks} />
+      <CopyCode id="contribute-kali-checks" label="Run the documented local checks in Kali Linux" environment="[KALI LINUX]" code={kaliChecks} />
       <ul>
         <li><code>bash -n</code> parses shell scripts; it does not execute them.</li>
         <li>ShellCheck uses the repository CI severity setting, <code>--severity=style</code>. If it is unavailable locally, record <strong>NOT RUN</strong>; CI still needs to pass.</li>

@@ -29,8 +29,6 @@ const verifiedDate='3 December 2026';
     <p>Verify the environment from Termux:</p>
     <CopyCode id="termux-verify" label="Verify Termux paths and versions" environment="TERMUX" code={'printf \'HOME=%s\\nPREFIX=%s\\nTMPDIR=%s\\n\' "$HOME" "$PREFIX" "$TMPDIR"\nuname -m\nnode --version\nnpm --version\ngit --version'} />
     <p>Termux does not use a conventional Linux filesystem layout. Use <code>$TMPDIR</code> or <code>$PREFIX/tmp</code> for temporary files; the owner observed permission denied when writing to <code>/tmp</code>.</p>
-  </section>
-
   <MediaDemo
       video="demo-preflight-termux.mp4"
       poster="demo-preflight-termux-poster.webp"
@@ -46,6 +44,8 @@ const verifiedDate='3 December 2026';
       commands={['bash scripts/preflight.sh']}
       environment="Termux"
     />
+  </section>
+
 
   <section class="panel">
     <h2>3. Optional: enter Kali NetHunter Rootless</h2>

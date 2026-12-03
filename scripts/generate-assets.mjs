@@ -16,7 +16,7 @@ const mediaPreviewSources=[
 ];
 for(const filename of mediaPreviewSources){
   const source=`public/media/${filename}`;
-  const output=source.replace(/\\.webp$/,'-290.webp');
+  const output=source.replace(/\.webp$/,'-290.webp');
   const result=await sharp(source)
     .resize({width:290,withoutEnlargement:true})
     .webp({quality:78,effort:6,smartSubsample:true})

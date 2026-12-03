@@ -49,7 +49,7 @@ export const docsPageGroups:{title:string;keys:PageKey[]}[]=[
 {title:'About the builder',keys:['developer','showcase']}
 ];
 export const docsSourceGroups:{title:string;items:{path:string;description:string}[]}[]=[
-{title:'Get started',items:[
+{title:'Source documents — Get started',items:[
 {path:'README.md',description:'Project overview, quick start, workflow boundaries and links to the detailed references.'},
 {path:'docs/installation.md',description:'Termux-first installation overview and optional Kali NetHunter Rootless setup.'},
 {path:'skills/claude-code-termux/references/termux-installation.md',description:'Termux app source, package selection, base tools and filesystem notes.'},
@@ -59,7 +59,7 @@ export const docsSourceGroups:{title:string;items:{path:string;description:strin
 {path:'skills/claude-code-termux/references/persistent-configuration.md',description:'Persistent configuration and presence-only credential handling.'},
 {path:'skills/claude-code-termux/SKILL.md',description:'Claude Code skill entry point, scope and invocation guidance.'}
 ]},
-{title:'Verify and trust',items:[
+{title:'Source documents — Verify and trust',items:[
 {path:'docs/verification.md',description:'Read-only checks, gateway status mapping and local regression-test scope.'},
 {path:'docs/architecture.md',description:'Component responsibilities, environment boundaries and trust boundaries.'},
 {path:'docs/device-validation.md',description:'Owner-run Termux and Kali validation protocol and evidence template.'},
@@ -67,17 +67,17 @@ export const docsSourceGroups:{title:string;items:{path:string;description:strin
 {path:'docs/faq.md',description:'Repository-maintained frequently asked questions about setup, verification and project limits.'},
 {path:'skills/claude-code-termux/references/provider-configuration.md',description:'Provider-neutral configuration guidance and credential boundaries.'}
 ]},
-{title:'Fix problems',items:[
+{title:'Source documents — Fix problems',items:[
 {path:'skills/claude-code-termux/references/troubleshooting.md',description:'Repository troubleshooting reference for documented setup and gateway errors.'},
 {path:'scripts/fixtures/README.md',description:'Documentation for synthetic regression fixtures.'}
 ]},
-{title:'Security',items:[
+{title:'Source documents — Security',items:[
 {path:'SECURITY.md',description:'Private vulnerability reporting and repository security policy.'},
 {path:'docs/security.md',description:'Credential, network exposure and diagnostic security guidance.'},
 {path:'CLAUDE.md',description:'Repository-level Claude Code instructions and their documented limits.'},
 {path:'skills/claude-code-termux/references/github-cli-setup.md',description:'GitHub CLI setup, authentication and safe access troubleshooting.'}
 ]},
-{title:'Contribute',items:[
+{title:'Source documents — Contribute',items:[
 {path:'CONTRIBUTING.md',description:'Contributor entry point, issue-report requirements and pull request checklist.'},
 {path:'docs/contribution-guide.md',description:'Project principles, local checks, coding rules, assets and review expectations.'},
 {path:'CHANGELOG.md',description:'Unreleased change history and merged pull request notes.'},

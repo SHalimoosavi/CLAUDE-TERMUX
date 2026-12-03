@@ -49,3 +49,21 @@ The build creates one 290px-wide WebP derivative from each unchanged screenshot 
 | `shot-credentials-kali-290.webp` | Reported by build log | 290 × 137 | `/verify/`, `/troubleshooting/credential-set-unset-check/` |
 
 The video poster URL is not lazy-loaded: it is the visible video preview. The linked screenshot uses `loading="lazy"` and `decoding="async"`; because it shares the poster URL, it reuses the same cached image when brought into view. Video playback remains user-controlled with native controls and `preload="none"`.
+
+## Documentation video attachments
+
+The following original recordings and posters are stored under `docs/media/videos/`. They are documentation attachments, not part of the nine-file `public/media/` website inventory above.
+
+| File | Size (bytes) | Dimensions / duration | Use |
+|---|---:|---|---|
+| `freellmapi-local-gateway-demo.mp4` | 8,012,964 | 886 × 1920 · 40.399 s · HEVC | Homepage demonstration and documentation |
+| `freellmapi-local-gateway-poster.webp` | 86,568 | 720 × 1560 | Homepage video poster |
+| `claude-code-prompt-execution-demo.mp4` | 14,452,694 | 888 × 1920 · 69.219 s · HEVC | Homepage demonstration and documentation |
+| `claude-code-prompt-execution-poster.webp` | 54,732 | 720 × 1560 | Homepage video poster |
+
+The MP4 files are preserved byte-for-byte and are not copied into `public/media/`. The homepage references the original files from the repository so the approximately 22.5 MB of video is not part of the static-site build output or an initial page asset bundle. The videos use HEVC, which is not supported by every browser; the homepage provides original-file links as a fallback. Playback is user initiated with `preload="none"`.
+
+The poster images were derived from frames in their corresponding videos and resized to 720 × 1560 WebP. Their visible content and the videos' evidence limits are documented in [video-demonstrations.md](video-demonstrations.md).
+
+**Accuracy note:** the FreeLLMAPI recording shows local development-server startup and the dashboard Models view. The Claude Code recording shows skill invocation, preflight output, and a consent request; it ends before the verification and diagnostic scripts run. Neither recording proves successful upstream inference or completed prompt execution.
+

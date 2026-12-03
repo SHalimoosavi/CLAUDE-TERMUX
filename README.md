@@ -8,6 +8,12 @@ Source for the CLAUDE CODE TERMUX documentation and knowledge hub.
 
 CLAUDE CODE TERMUX is an independent community project. It is not affiliated with, endorsed by, or supported by Anthropic.
 
+## Homepage demonstrations
+
+The homepage includes two maintainer-recorded demonstrations: the FreeLLMAPI local development dashboard and the Claude Code Termux skill/consent flow. The original MP4 files and their evidence notes are stored in `docs/media/videos/`; see [the video documentation](docs/video-demonstrations.md) and [media asset inventory](docs/MEDIA-ASSETS.md).
+
+The recordings use HEVC. Browser playback support varies, so the homepage also links to the original repository files for opening or downloading. The recordings are not proof of successful provider inference, completed script execution, or universal compatibility.
+
 ## Local development
 Requires Node.js 22 or later.
 

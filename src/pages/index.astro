@@ -55,6 +55,59 @@ const homeFaq = faqContent.home ?? [];
         <p class="terminal-caption"><span class="caption-pin" aria-hidden="true"></span> Illustrative preview, not a live session.</p>
       </div>
     </section>
+    <section class="home-section video-showcase" aria-labelledby="video-showcase-title">
+      <div class="section-heading">
+        <p class="eyebrow">Recorded on a real Android device</p>
+        <h2 id="video-showcase-title">See the workflow, not just the screenshots.</h2>
+        <p>Two maintainer recordings show separate parts of the setup. They are evidence of the captured screens only—not a guarantee of provider availability, successful inference, or universal device compatibility.</p>
+      </div>
+      <div class="video-showcase-grid">
+        <article class="video-showcase-card">
+          <div class="video-showcase-topline"><span class="video-index">01</span><span class="video-tag">Gateway interface</span></div>
+          <h3>FreeLLMAPI local gateway</h3>
+          <p class="video-summary">Watch the local development server start in Termux, then see the FreeLLMAPI dashboard open in a browser on the same device.</p>
+          <div class="video-frame">
+            <details class="video-player">
+              <summary>
+                <picture>
+                  <source media="(min-width: 700px)" srcset={sitePath('/media/freellmapi-local-gateway-poster-480.webp')} />
+                  <img src={sitePath('/media/freellmapi-local-gateway-poster-229.webp')} width="229" height="496" loading="lazy" decoding="async" alt="Poster frame from the FreeLLMAPI local gateway dashboard recording" />
+                </picture>
+                <span class="video-play-label"><span aria-hidden="true">▶</span> Open player</span>
+              </summary>
+              <video controls playsinline preload="none" width="886" height="1920" aria-label="FreeLLMAPI local gateway development server and dashboard recording">
+                <source src="https://raw.githubusercontent.com/SHalimoosavi/CLAUDE-TERMUX/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/freellmapi-local-gateway-demo.mp4" type="video/mp4" />
+              </video>
+            </details>
+          </div>
+          <p class="video-evidence-note">40 seconds · 886 × 1920 · HEVC video. Shows the Vite development server and dashboard Models view; it does not demonstrate a successful Claude Code request or provider inference.</p>
+          <a class="video-download-link" href="https://github.com/SHalimoosavi/CLAUDE-TERMUX/blob/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/freellmapi-local-gateway-demo.mp4?raw=1">Open or download the original recording <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="video-showcase-card">
+          <div class="video-showcase-topline"><span class="video-index">02</span><span class="video-tag">Claude Code skill</span></div>
+          <h3>Claude Code skill and consent flow</h3>
+          <p class="video-summary">See the <code>/claude-code-termux</code> skill invoked, the environment preflight displayed, and a consent request presented before the verification scripts.</p>
+          <div class="video-frame">
+            <details class="video-player">
+              <summary>
+                <picture>
+                  <source media="(min-width: 700px)" srcset={sitePath('/media/claude-code-prompt-execution-poster-480.webp')} />
+                  <img src={sitePath('/media/claude-code-prompt-execution-poster-229.webp')} width="229" height="496" loading="lazy" decoding="async" alt="Poster frame from the Claude Code skill and consent-flow recording" />
+                </picture>
+                <span class="video-play-label"><span aria-hidden="true">▶</span> Open player</span>
+              </summary>
+              <video controls playsinline preload="none" width="888" height="1920" aria-label="Claude Code Termux skill, preflight and consent prompt recording">
+                <source src="https://raw.githubusercontent.com/SHalimoosavi/CLAUDE-TERMUX/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/claude-code-prompt-execution-demo.mp4" type="video/mp4" />
+              </video>
+            </details>
+          </div>
+          <p class="video-evidence-note">69 seconds · 888 × 1920 · HEVC video. The recording ends at the consent request; it does not show the scripts completing or a prompt task finishing.</p>
+          <a class="video-download-link" href="https://github.com/SHalimoosavi/CLAUDE-TERMUX/blob/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos/claude-code-prompt-execution-demo.mp4?raw=1">Open or download the original recording <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="video-showcase-footnote">Original MP4 files are preserved without re-encoding. They use HEVC, which is not supported by every browser; use the original-file links if inline playback is unavailable. Video data is requested only when a visitor starts playback.</p>
+      <a class="inline-arrow" href="https://github.com/SHalimoosavi/CLAUDE-TERMUX/tree/31a94a78fc31effedd57a3874939a61cb1235e54/docs/media/videos">Browse the video files and technical notes <span aria-hidden="true">→</span></a>
+    </section>
     <section class="home-section media-preview" aria-labelledby="media-preview-title">
       <div class="section-heading">
         <p class="eyebrow">Real device recording</p>
@@ -570,6 +623,28 @@ const homeFaq = faqContent.home ?? [];
   .troubleshooting-cta .button { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; padding:.7rem 1rem; border-radius:.6rem; background:#006b20; color:#fff; font-weight:800; text-decoration:none; }
   @media(max-width:620px) { .troubleshooting-cta { grid-template-columns:minmax(0,1fr); }.troubleshooting-cta .button { justify-self:start; } }
 
+
+  .video-showcase-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; align-items:start; }
+  .video-showcase-card { min-width:0; padding:clamp(1rem,2.6vw,1.5rem); border:1px solid var(--border); border-radius:1.15rem; background:linear-gradient(155deg,rgba(0,128,0,.075),transparent 42%),var(--surface); box-shadow:0 1rem 2.5rem rgba(0,0,0,.08); }
+  .video-showcase-topline { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.9rem; }
+  .video-index { display:grid; place-items:center; width:2.2rem; height:2.2rem; border:1px solid rgba(0,128,0,.45); border-radius:.7rem; color:var(--link-dark); font-size:.8rem; font-weight:850; }
+  .video-tag { padding:.28rem .6rem; border:1px solid var(--border); border-radius:99px; color:var(--muted); font-size:.72rem; font-weight:750; letter-spacing:.04em; }
+  .video-showcase-card h3 { margin:0 0 .5rem; font-size:clamp(1.15rem,2vw,1.4rem); letter-spacing:-.025em; }
+  .video-summary { min-height:4.8em; margin:0 0 1rem; color:var(--muted); font-size:.92rem; }
+  .video-frame { display:grid; place-items:center; overflow:hidden; min-height:16rem; max-height:35rem; border:1px solid rgba(192,192,192,.18); border-radius:.85rem; background:#050705; }
+  .video-player { width:100%; }
+  .video-player summary { position:relative; display:grid; place-items:center; min-height:16rem; cursor:pointer; list-style:none; }
+  .video-player summary::-webkit-details-marker { display:none; }
+  .video-player summary img { display:block; width:auto; max-width:100%; max-height:35rem; aspect-ratio:6/13; object-fit:contain; }
+  .video-play-label { position:absolute; left:50%; bottom:1rem; display:inline-flex; align-items:center; gap:.55rem; transform:translateX(-50%); padding:.65rem 1rem; border:1px solid rgba(255,255,255,.35); border-radius:99px; background:rgba(5,10,6,.88); color:#fff; font-size:.82rem; font-weight:800; white-space:nowrap; }
+  .video-player summary:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .video-player[open] summary { display:none; }
+  .video-player video { display:block; width:auto; height:auto; max-width:100%; max-height:35rem; margin-inline:auto; aspect-ratio:6/13; object-fit:contain; background:#050705; }
+  .video-evidence-note { margin:.85rem 0; color:var(--muted); font-size:.82rem; line-height:1.6; }
+  .video-download-link { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; color:var(--link-dark); font-weight:800; text-decoration-thickness:1px; text-underline-offset:.22em; }
+  .video-showcase-footnote { max-width:78ch; margin:1rem 0 .75rem; color:var(--muted); font-size:.82rem; }
+  @media(max-width:720px) { .video-showcase-grid { grid-template-columns:minmax(0,1fr); }.video-summary { min-height:0; }.video-frame { max-height:31rem; }.video-player summary img,.video-player video { max-height:31rem; } }
+  @media(prefers-reduced-motion:reduce) { .video-showcase-card { scroll-behavior:auto; } }
 </style>
 
 <script is:inline>

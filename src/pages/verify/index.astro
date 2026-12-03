@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CopyCode from '../../components/CopyCode.astro';
+import MediaDemo from '../../components/MediaDemo.astro';
 import {sitePath} from '../../config/site.mjs';
 const verifiedCommit='9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
 const verifiedDate='3 December 2026';
@@ -44,6 +45,41 @@ const verifiedDate='3 December 2026';
   <section class="panel">
     <h2>Credential checks: SET/UNSET only</h2>
     <p>Never print a token, dump the environment, display the private environment file, or paste request headers into a diagnostic report. The documented checks below reveal only whether the two variables exist in the current Kali shell:</p>
+    <MediaDemo
+      video="demo-preflight-kali.mp4"
+      poster="demo-preflight-kali-poster.webp"
+      screenshot="shot-preflight-kali.webp"
+      width={720}
+      height={780}
+      screenshotWidth={886}
+      screenshotHeight={960}
+      title="Kali preflight: environment and credential presence"
+      whatYouSee="the preflight script reporting the Kali environment, available tools and SET/UNSET credential presence."
+      alt="Kali terminal after running bash scripts/preflight.sh: Environment Kali Linux on aarch64; curl, git, node, npm, claude and gh found; ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both SET, with values not displayed."
+      caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
+      commands={['bash scripts/preflight.sh']}
+      environment="Kali"
+    />
+    <MediaDemo
+      video="demo-credentials-kali.mp4"
+      poster="demo-credentials-kali-poster.webp"
+      screenshot="shot-credentials-kali.webp"
+      width={720}
+      height={342}
+      screenshotWidth={886}
+      screenshotHeight={420}
+      title="Kali credential presence check"
+      whatYouSee="the two-line check printing SET or UNSET for each variable without displaying the values."
+      alt="Kali terminal running the two-line presence check and printing ANTHROPIC_BASE_URL=SET and ANTHROPIC_AUTH_TOKEN=SET without displaying the values."
+      caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
+      commands={[
+        String.raw`if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf 'ANTHROPIC_BASE_URL=SET\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\n'; fi`,
+        String.raw`if [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\n'; fi`
+      ]}
+      environment="Kali"
+    />
+    <p class="muted">Both preflight variables and the credential-check results show SET because of how this device was configured when recorded. SET means only that a variable is non-empty; it does not validate a credential or prove gateway success or inference. These states are not universal defaults.</p>
+
     <CopyCode id="credential-presence" label="Check credential presence without exposing values" environment="TERMUX OR KALI LINUX" code={'if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf \'ANTHROPIC_BASE_URL=SET\\n\'; else printf \'ANTHROPIC_BASE_URL=UNSET\\n\'; fi\nif [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf \'ANTHROPIC_AUTH_TOKEN=SET\\n\'; else printf \'ANTHROPIC_AUTH_TOKEN=UNSET\\n\'; fi'} />
     <p>The same safety rule applies in Termux if you configure a gateway there: report presence only. The current project checks accept only loopback base URLs (<code>localhost</code>, <code>127.0.0.1</code> or bracketed <code>[::1]</code>) and refuse to send credentials to other hosts.</p>
     <p>Gateway checks run only when curl is available, the base URL is set and accepted as loopback, and the token is set. If a prerequisite is absent, the script reports a WARN and skips the request. The scripts create a private temporary authorization-header file and clean it up on normal exit and handled signals; a forced process kill or device crash can bypass shell cleanup traps.</p>

@@ -39,8 +39,8 @@ EOF`;
     <h1>Contribute to Claude Code Termux</h1>
     <p class="lede">The project welcomes documentation corrections, real validation evidence from other devices, reproducible bug reports and focused improvements to existing diagnostic or verification scripts.</p>
 
-    <section class="panel">
-      <h2>Report an issue</h2>
+    <section class="panel" aria-labelledby="report-issue-title">
+      <h2 id="report-issue-title">Report an issue</h2>
       <p>Open a report in the <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/issues">software repository Issues</a>. Include:</p>
       <ul>
         <li>The environment: Android/device details where relevant, Termux or Kali, and architecture.</li>
@@ -52,8 +52,8 @@ EOF`;
       <p>Do not paste raw environment dumps or unreviewed logs. Report credential state only as <strong>SET</strong> or <strong>UNSET</strong>. Redact IP addresses, usernames, personal paths, tokens, provider keys, session identifiers and other private information. Suspected vulnerabilities or credential exposure must not go in public issues; follow the private process in <a href={sourceBase + 'SECURITY.md'}>SECURITY.md</a>.</p>
     </section>
 
-    <section class="panel">
-      <h2>Run the repository's local checks</h2>
+    <section class="panel" aria-labelledby="local-checks-title">
+      <h2 id="local-checks-title">Run the repository's local checks</h2>
       <p>Run these from the software repository root. They do not require live provider credentials or a running gateway. The gateway regression suite uses a local loopback mock server.</p>
       <h3>Termux</h3>
       <CopyCode id="contribute-termux-checks" label="Run the documented local checks" environment="[TERMUX]" code={termuxChecks} />
@@ -69,8 +69,8 @@ EOF`;
       <p>Do not report a check as passing unless you ran it and observed its result. Live gateway checks are not part of this local block. Read <a href={sourceBase + 'docs/verification.md'}>docs/verification.md</a> and obtain explicit consent before any live request.</p>
     </section>
 
-    <section class="panel">
-      <h2>Project and coding rules</h2>
+    <section class="panel" aria-labelledby="coding-rules-title">
+      <h2 id="coding-rules-title">Project and coding rules</h2>
       <ul>
         <li><strong>Evidence over assumption.</strong> Separate source inspection, automated checks, owner-reported observations and device-tested results. One device result is not universal support.</li>
         <li><strong>Consent before live requests.</strong> Explain the exact gateway requests and possible quota impact first. Local mock tests are not live provider tests.</li>
@@ -86,8 +86,8 @@ EOF`;
       <p>Do not remove UNTESTED or UNVERIFIED labels because a test is planned or a similar check passed elsewhere. Update documentation and evidence together.</p>
     </section>
 
-    <section class="panel">
-      <h2>Open a pull request</h2>
+    <section class="panel" aria-labelledby="pull-request-title">
+      <h2 id="pull-request-title">Open a pull request</h2>
       <ol>
         <li>Keep the change small and focused; explain the problem and the reason for the change.</li>
         <li>Run the relevant local checks and confirm CI is green before requesting review.</li>
@@ -106,8 +106,8 @@ EOF`;
       </nav>
     </section>
 
-    <section class="panel">
-      <h2>License and AI assistance</h2>
+    <section class="panel" aria-labelledby="license-ai-title">
+      <h2 id="license-ai-title">License and AI assistance</h2>
       <p>Contributions are governed by the software repository's <a href={sitePath('/license/')}>MIT License</a>. Read the source <a href={sourceBase + 'LICENSE'}>LICENSE file</a> before contributing.</p>
       <p>This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device. See the <a href={sourceBase + 'docs/validation-results.md'}>device validation record</a>. <strong>UNTESTED</strong> and <strong>UNVERIFIED</strong> labels are deliberate: they distinguish missing evidence from a confirmed result; they are not claims that a feature works.</p>
       <p><strong>Community project, not affiliated with Anthropic.</strong></p>

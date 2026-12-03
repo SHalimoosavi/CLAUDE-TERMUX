@@ -50,10 +50,8 @@ const docsPageGroupDefinitions:{title:string;keys:PageKey[]}[]=[
 ];
 const registryPublishedPageKeys=(Object.entries(seoPages) as [PageKey,SeoEntry][]).filter(([key,page])=>page.status==='published'&&key!=='notFound').map(([key])=>key);
 const assignedPageKeys=new Set(docsPageGroupDefinitions.flatMap(group=>group.keys));
-export const docsPageGroups=[
-...docsPageGroupDefinitions.map(group=>({title:group.title,keys:registryPublishedPageKeys.filter(key=>group.keys.includes(key))})),
-{title:'About the builder',keys:registryPublishedPageKeys.filter(key=>!assignedPageKeys.has(key))}
-].filter(group=>group.keys.length>0);
+const unassignedPublishedPageKeys=registryPublishedPageKeys.filter(key=>!assignedPageKeys.has(key));
+export const docsPageGroups=docsPageGroupDefinitions.map(group=>({title:group.title,keys:[...registryPublishedPageKeys.filter(key=>group.keys.includes(key)),...(group.title==='About the builder'?unassignedPublishedPageKeys:[])]})).filter(group=>group.keys.length>0);
 export const docsSourceGroups:{title:string;items:{path:string;description:string}[]}[]=[
 {title:'Source documents — Get started',items:[
 {path:'README.md',description:'Project overview, quick start, workflow boundaries and links to the detailed references.'},

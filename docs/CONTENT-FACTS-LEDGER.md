@@ -90,7 +90,7 @@ Troubleshooting format: exact documented error or symptom → likely cause (labe
 
 ### 1. `command-not-found` — node, npm, claude or gh
 - Claims: executable may not be on active PATH. Owner observed tools under `~/.local/bin` in Kali only; do not assume this path elsewhere. Preflight treats missing commands as optional/informational WARN. Termux and Kali are separate environments.
-- Commands: `command -v gh claude node npm`; `printf '%s\\n' "$PATH"`; `ls -la "$HOME/.local/bin"` (Kali reference); `bash scripts/preflight.sh`.
+- Commands: `command -v gh claude node npm`; `printf '%s\n' "$PATH"`; `ls -la "$HOME/.local/bin"` (Kali reference); `bash scripts/preflight.sh`.
 - Exact error: repo does not quote shell-generated command-not-found output; describe symptom only.
 - Sources: [troubleshooting.md — Troubleshooting table row: gh, claude, node, or npm is not found](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [linux-environment.md — Tool versions](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md); [claude-code-setup.md — Install Claude Code and Termux platform status](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/claude-code-setup.md); [github-cli-setup.md — Install and verify](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/github-cli-setup.md); [preflight.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/preflight.sh).
 
@@ -102,19 +102,19 @@ Troubleshooting format: exact documented error or symptom → likely cause (labe
 
 ### 3. `tmp-permission-denied` — /tmp write permission
 - Claims: owner observed no write access to Termux /tmp. Use $TMPDIR or $PREFIX/tmp where configurable. Do not alter Android system directories. Termux observation does not establish the same restriction in Kali.
-- Commands: `printf 'TMPDIR=%s\\n' "$TMPDIR"`; `test -d "$TMPDIR" && test -w "$TMPDIR"`; `test -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"`.
+- Commands: `printf 'TMPDIR=%s\n' "$TMPDIR"`; `test -d "$TMPDIR" && test -w "$TMPDIR"`; `test -d "$PREFIX/tmp" && test -w "$PREFIX/tmp"`.
 - Exact error: “permission denied” is a symptom description only; no full shell/application line or errno is quoted.
 - Sources: [termux-installation.md — Termux filesystem differences](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/termux-installation.md); [linux-environment.md — Filesystem and diagnostics differences](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md).
 
 ### 4. `etc-os-release-missing` — /etc/os-release absent
 - Claims: owner confirmed Termux has no /etc/os-release. This is an observed filesystem difference, not a broken-installation diagnosis. Phase 2 scripts account for this and use Termux-specific indicators. Never create a fake system file.
-- Commands: `test -e /etc/os-release; printf 'exit=%s\\n' "$?"`; `bash scripts/preflight.sh`.
+- Commands: `test -e /etc/os-release; printf 'exit=%s\n' "$?"`; `bash scripts/preflight.sh`.
 - Exact error: none; documented check is a boolean existence test.
 - Sources: [troubleshooting.md — Troubleshooting table — /etc/os-release is missing](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md); [verification.md — Environment and version interpretation](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md); [preflight.sh](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/preflight.sh).
 
 ### 5. `nethunter-command-not-found` — nh or nethunter
 - Claims: launcher presence differs by installation. Both existed on owner's device in Termux $PREFIX/bin, not a universal guarantee. Official Kali NetHunter Rootless guide documents nh as abbreviation for nethunter. Check in Termux, use whichever exists; if neither exists, consult official Rootless instructions and avoid unofficial installer snippets.
-- Commands: `type -a nh nethunter`; conditional `nethunter` or `nh` in Termux; after entering Kali, `printf 'HOME=%s\\n' "$HOME"`, `id`, `uname -a`.
+- Commands: `type -a nh nethunter`; conditional `nethunter` or `nh` in Termux; after entering Kali, `printf 'HOME=%s\n' "$HOME"`, `id`, `uname -a`.
 - Exact error: repo does not quote shell-generated command-not-found output.
 - Sources: [linux-environment.md — Entering Kali](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/linux-environment.md); [troubleshooting.md — Troubleshooting table — nh or nethunter is not found](https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/troubleshooting.md).
 
@@ -310,8 +310,8 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 - Exact source: `skills/claude-code-termux/references/persistent-configuration.md`, section “Verify SET/UNSET only”, software source commit `9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc`.
 - Exact two-line transcript (the optional `stat` line in the reference is not part of this recording):
   ```bash
-  if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf 'ANTHROPIC_BASE_URL=SET\\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\\n'; fi
-  if [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\\n'; fi
+  if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf 'ANTHROPIC_BASE_URL=SET\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\n'; fi
+  if [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\n'; fi
   ```
 - Screenshot alt text: “Kali terminal running the two-line presence check and printing ANTHROPIC_BASE_URL=SET and ANTHROPIC_AUTH_TOKEN=SET without displaying the values.”
 - Recorded result: both variables were SET on the maintainer's device at capture time. SET confirms only non-empty presence; it does not validate credentials, gateway success or inference.

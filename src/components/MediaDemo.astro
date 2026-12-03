@@ -1,0 +1,87 @@
+---
+import CopyCode from './CopyCode.astro';
+import { sitePath } from '../config/site.mjs';
+
+interface Props {
+  video: string;
+  poster: string;
+  screenshot: string;
+  width: number;
+  height: number;
+  screenshotWidth: number;
+  screenshotHeight: number;
+  alt: string;
+  title: string;
+  caption: string;
+  commands: string[];
+  environment: 'Termux' | 'Kali';
+  whatYouSee: string;
+}
+
+const {
+  video, screenshot, width, height, screenshotWidth, screenshotHeight,
+  alt, title, caption, commands, environment, whatYouSee
+} = Astro.props as Props;
+const commandId = 'media-' + video.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+const videoUrl = sitePath('/media/' + video);
+const screenshotUrl = sitePath('/media/' + screenshot);
+const screenshotPreviewUrl = sitePath('/media/' + screenshot.replace(/\.webp$/i, '-290.webp'));
+const screenshotPreviewWidth = 290;
+const screenshotPreviewHeight = Math.round(screenshotPreviewWidth * screenshotHeight / screenshotWidth);
+---
+<figure class="media-demo">
+  <div class="media-demo-heading">
+    <strong>{title}</strong>
+    <span>What you are seeing: {whatYouSee}</span>
+  </div>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    controls
+    poster={screenshotPreviewUrl}
+    width={width}
+    height={height}
+    aria-label={title}
+    title={title}
+  >
+    <source src={videoUrl} type="video/mp4" />
+  </video>
+    <CopyCode
+    id={commandId}
+    label={'Commands shown in this recording: ' + title}
+    environment={environment.toUpperCase()}
+    code={commands.join('\n')}
+  />
+  <div class="media-demo-screenshot">
+    <a href={screenshotUrl} aria-label={'Open full-size screenshot: ' + alt}>
+      <img
+        src={screenshotPreviewUrl}
+        srcset={`${screenshotPreviewUrl} ${screenshotPreviewWidth}w`}
+        sizes="(max-width: 360px) calc(100vw - 58px), 290px"
+        width={screenshotPreviewWidth}
+        height={screenshotPreviewHeight}
+        loading="lazy"
+        decoding="async"
+        alt={alt}
+      />
+    </a>
+    <p>Screenshot: {alt}</p>
+  </div>
+  <figcaption class="media-demo-caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .media-demo{display:block;min-width:0;max-width:100%;margin:1.5rem 0;padding:clamp(.8rem,2.5vw,1.25rem);border:1px solid var(--border);border-radius:1rem;background:var(--surface)}
+  .media-demo-heading{display:grid;gap:.25rem;margin-bottom:.8rem}
+  .media-demo-heading strong{font-size:1.05rem}
+  .media-demo-heading span,.media-demo-caption,.media-demo-screenshot p{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+  .media-demo video{display:block;width:100%;max-width:100%;height:auto;background:#000;border-radius:.65rem}
+  .media-demo-caption{margin:.65rem 0 1rem}
+  .media-demo-screenshot{margin-top:1rem;min-width:0}
+  .media-demo-screenshot a{display:block;width:fit-content;max-width:100%}
+  .media-demo-screenshot img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:.65rem}
+  .media-demo-screenshot p{margin:.45rem 0 0}
+  @media(max-width:480px){.media-demo{padding:.75rem}.media-demo .command-sample pre,.media-demo .command-sample pre code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.media-demo .command-sample pre{overflow-x:hidden}}
+</style>

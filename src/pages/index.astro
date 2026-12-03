@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyCode from '../components/CopyCode.astro';
+import MediaDemo from '../components/MediaDemo.astro';
 import { sitePath } from '../config/site.mjs';
 import { faqContent } from '../lib/schema';
 const homeFaq = faqContent.home ?? [];
@@ -53,6 +54,28 @@ const homeFaq = faqContent.home ?? [];
         </div>
         <p class="terminal-caption"><span class="caption-pin" aria-hidden="true"></span> Illustrative preview, not a live session.</p>
       </div>
+    </section>
+    <section class="home-section media-preview" aria-labelledby="media-preview-title">
+      <div class="section-heading">
+        <p class="eyebrow">Real device recording</p>
+        <h2 id="media-preview-title">See it run</h2>
+        <p>A maintainer-recorded Termux preflight. This shows the local environment and command checks on one Android device; it is not a live session or a native Claude Code test in Termux.</p>
+      </div>
+      <MediaDemo
+        video="demo-preflight-termux.mp4"
+        poster="demo-preflight-termux-poster.webp"
+        screenshot="shot-preflight-termux.webp"
+        width={720}
+        height={780}
+        screenshotWidth={886}
+        screenshotHeight={960}
+        title="Termux preflight recording"
+        whatYouSee="the preflight script reporting environment, tool availability and credential presence."
+        alt="Termux terminal after running bash scripts/preflight.sh: Environment Termux on aarch64; curl, git, node, npm and gh found; claude reported as not found (WARN, optional); ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both UNSET."
+        caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
+        commands={['bash scripts/preflight.sh']}
+        environment="Termux"
+      />
     </section>
     <section class="home-section capability-section" aria-labelledby="capabilities-title">
       <div class="section-heading" data-reveal>

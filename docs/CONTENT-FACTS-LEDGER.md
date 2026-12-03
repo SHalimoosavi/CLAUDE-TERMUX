@@ -284,3 +284,43 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 ### Owner-confirmation exclusions
 - Website repository `SHalimoosavi/CLAUDE-TERMUX` has no root `LICENSE` in the verified main tree. Do not create one. Add a plain recommendation to `docs/OWNER-CONFIRMATIONS.md` for the owner to decide whether to add a separate license for the website source; the software MIT license must not be presented as licensing the website repository automatically.
 - Any unsupported claims, additional upstream attribution or policy details are omitted and recorded for owner confirmation rather than inferred.
+
+## Phase 6 — maintainer-recorded media evidence
+
+**Website branch:** `phase-6-media`, based on website main after PR #17 (`b5f1f51140c015b9d164b0c439b01d978211b382`). The nine source media files were copied from the verified `add-media-1` tree by reusing the same Git blob objects. Source videos, posters and screenshots remain byte-identical. The build additionally generates 360px responsive WebP previews from the original poster and screenshot images; originals remain untouched.
+
+### Termux preflight — `demo-preflight-termux.mp4`
+- Pages: home (`/`) and installation (`/install/`), in the Termux section.
+- Source command: `bash scripts/preflight.sh` from the software repository root, executed in Termux.
+- Visible transcript: the same exact command in the Termux-labelled copy block.
+- Screenshot alt text: “Termux terminal after running bash scripts/preflight.sh: Environment Termux on aarch64; curl, git, node, npm and gh found; claude reported as not found (WARN, optional); ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both UNSET.”
+- Recorded result: both credential variables were UNSET on the maintainer's device at capture time. This is device configuration, not a universal default.
+- Limits: this local preflight does not prove native Claude Code in Termux, gateway success or inference. Native Claude Code in Termux remains UNVERIFIED.
+
+### Kali preflight — `demo-preflight-kali.mp4`
+- Pages: installation (`/install/`), in the Kali section, and verification (`/verify/`), beside the credential-presence explanation.
+- Source command: `bash scripts/preflight.sh` from the software repository root, executed in Kali.
+- Visible transcript: the same exact command in the Kali-labelled copy block.
+- Screenshot alt text: “Kali terminal after running bash scripts/preflight.sh: Environment Kali Linux on aarch64; curl, git, node, npm, claude and gh found; ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both SET, with values not displayed.”
+- Recorded result: both credential variables were SET on the maintainer's device at capture time. This is device configuration, not a universal default.
+- Limits: this local preflight does not prove gateway success or inference.
+
+### Kali credential presence — `demo-credentials-kali.mp4`
+- Pages: verification (`/verify/`) and troubleshooting article (`/troubleshooting/credential-set-unset-check/`).
+- Exact source: `skills/claude-code-termux/references/persistent-configuration.md`, section “Verify SET/UNSET only”, software source commit `9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc`.
+- Exact two-line transcript (the optional `stat` line in the reference is not part of this recording):
+  ```bash
+  if [ -n "${ANTHROPIC_BASE_URL:-}" ]; then printf 'ANTHROPIC_BASE_URL=SET\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\n'; fi
+  if [ -n "${ANTHROPIC_AUTH_TOKEN:-}" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\n'; fi
+  ```
+- Screenshot alt text: “Kali terminal running the two-line presence check and printing ANTHROPIC_BASE_URL=SET and ANTHROPIC_AUTH_TOKEN=SET without displaying the values.”
+- Recorded result: both variables were SET on the maintainer's device at capture time. SET confirms only non-empty presence; it does not validate credentials, gateway success or inference.
+
+### Shared media presentation and evidence limits
+- The reusable `src/components/MediaDemo.astro` component provides native HTML video controls, `muted`, `loop`, `playsinline`, `preload="none"`, base-path-aware MP4 URLs, intrinsic video dimensions, and one build-generated 290px WebP derivative from each screenshot original. The same URL is used for the video poster and linked lazy-loaded screenshot, avoiding separate poster and screenshot downloads. The link opens the unchanged original screenshot; visible alt text, exact command transcript and standard maintainer caption remain.
+- Standard caption on all clips: “Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices.”
+- The videos are genuine maintainer-provided Android recordings and were not re-encoded or altered. The nine imported source files remain byte-identical. The build generates only three 290px WebP derivatives from the screenshot originals; each derivative is reused as both the corresponding video poster and lazy screenshot preview. Original poster and screenshot files remain unchanged.
+- The recorded SET/UNSET states describe this device only. They are not universal behavior.
+- These clips do not establish native Claude Code in Termux, a successful gateway request, provider availability, or successful model inference. Keep all existing UNTESTED, UNVERIFIED and NOT ESTABLISHED labels and the Anthropic non-affiliation notice.
+- No VideoObject schema, third-party script, CDN embed, title/description/canonical change, or workflow change was made.
+- Source-file and generated-preview sizes and intrinsic dimensions are listed in `docs/MEDIA-ASSETS.md`.

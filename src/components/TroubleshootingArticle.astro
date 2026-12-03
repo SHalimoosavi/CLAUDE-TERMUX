@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyCode from './CopyCode.astro';
+import MediaDemo from './MediaDemo.astro';
 import { sitePath } from '../config/site.mjs';
 import { troubleshootingArticles, type TroubleshootingArticle } from '../lib/troubleshooting';
 const { article } = Astro.props as { article: TroubleshootingArticle };
@@ -29,6 +30,28 @@ const issueUrl = 'https://github.com/SHalimoosavi/Claude-Code-Termux/issues';
       <p class="source-note">Source: <a href={article.causeSource.url}>{article.causeSource.label}</a></p>
     </section>
 
+    {article.slug === 'credential-set-unset-check' && (
+      <section class="article-panel" aria-labelledby="credential-media-title">
+        <h2 id="credential-media-title">Recorded credential-presence example</h2>
+        <p>The recording shows the documented two-line SET/UNSET check in Kali. The values remain hidden; SET confirms presence only, not credential validity or successful inference.</p>
+        <MediaDemo
+          video="demo-credentials-kali.mp4"
+          poster="demo-credentials-kali-poster.webp"
+          screenshot="shot-credentials-kali.webp"
+          width={720}
+          height={342}
+          screenshotWidth={886}
+          screenshotHeight={420}
+          title="Kali credential presence check"
+          whatYouSee="the two-line check printing SET or UNSET for each variable without displaying the values."
+          alt="Kali terminal running the two-line presence check and printing ANTHROPIC_BASE_URL=SET and ANTHROPIC_AUTH_TOKEN=SET without displaying the values."
+          caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
+          commands={["if [ -n \"${ANTHROPIC_BASE_URL:-}\" ]; then printf 'ANTHROPIC_BASE_URL=SET\\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\\n'; fi","if [ -n \"${ANTHROPIC_AUTH_TOKEN:-}\" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\\n'; fi"]}
+          environment="Kali"
+        />
+      </section>
+    )}
+    
     <section class="article-panel" aria-labelledby="fix-title">
       <h2 id="fix-title">Safe fix</h2>
       <ol class="fix-steps">

@@ -57,7 +57,7 @@ const verifiedDate='3 December 2026';
       whatYouSee="the preflight script reporting the Kali environment, available tools and SET/UNSET credential presence."
       alt="Kali terminal after running bash scripts/preflight.sh: Environment Kali Linux on aarch64; curl, git, node, npm, claude and gh found; ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN both SET, with values not displayed."
       caption="Recorded by the maintainer on an Android phone. Trimmed and cropped; terminal output unaltered. Output can differ on other devices."
-      commands={['bash scripts/preflight.sh']}
+      commands={["if [ -n \"${ANTHROPIC_BASE_URL:-}\" ]; then printf 'ANTHROPIC_BASE_URL=SET\\n'; else printf 'ANTHROPIC_BASE_URL=UNSET\\n'; fi","if [ -n \"${ANTHROPIC_AUTH_TOKEN:-}\" ]; then printf 'ANTHROPIC_AUTH_TOKEN=SET\\n'; else printf 'ANTHROPIC_AUTH_TOKEN=UNSET\\n'; fi"]}
       environment="Kali"
     />
     <MediaDemo

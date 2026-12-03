@@ -24,9 +24,9 @@ const {
 } = Astro.props as Props;
 const commandId = 'media-' + video.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const videoUrl = sitePath('/media/' + video);
-const posterUrl = sitePath('/media/' + poster.replace(/\\.webp$/i, '-360.webp'));
+const posterUrl = sitePath('/media/' + poster.replace(/\.webp$/i, '-360.webp'));
 const screenshotUrl = sitePath('/media/' + screenshot);
-const screenshotPreviewUrl = sitePath('/media/' + screenshot.replace(/\\.webp$/i, '-360.webp'));
+const screenshotPreviewUrl = sitePath('/media/' + screenshot.replace(/\.webp$/i, '-360.webp'));
 const screenshotPreviewWidth = 360;
 const screenshotPreviewHeight = Math.round(360 * screenshotHeight / screenshotWidth);
 ---

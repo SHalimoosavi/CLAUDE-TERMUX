@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
+const verifiedCommit = '9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
+const verifiedDate = '3 December 2026';
+const sourceBase = 'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/';
+const licenseText = `MIT License
+
+Copyright (c) 2026 Syed Ali Hasan Moosavi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+---
+<BaseLayout pageKey="license">
+  <article class="license-page">
+    <p class="direct-answer">The MIT License reproduced below is copied from the LICENSE file in the Claude Code Termux software repository, including its copyright line. It describes the license attached to that software repository's materials. Separate upstream projects named in the repository are not bundled by this project.</p>
+    <p class="eyebrow">License · Software repository terms</p>
+    <h1>MIT License</h1>
+    <p class="lede">Source: <a href={sourceBase + 'LICENSE'}>software repository LICENSE</a> at the verified commit.</p>
+    <pre class="license-text"><code>{licenseText}</code></pre>
+
+    <section class="attribution" aria-labelledby="upstream-title">
+      <h2 id="upstream-title">Attribution and upstream projects</h2>
+      <ul>
+        <li><strong>Claude Code</strong> — a separate Anthropic product, installed independently and not bundled here. <a href="https://code.claude.com/docs/en/setup">Upstream setup documentation</a>.</li>
+        <li><strong>FreeLLMAPI</strong> — a separate third-party npm project, installed independently and not bundled here. <a href="https://github.com/tashfeenahmed/freellmapi">Upstream repository</a>.</li>
+        <li><strong>Termux</strong> — a separate Android terminal app, installed independently and not bundled here. <a href="https://github.com/termux/termux-app#installation">Official installation guidance</a>.</li>
+        <li><strong>Kali NetHunter Rootless</strong> — an optional separate Linux userspace installed independently and not bundled here. <a href="https://www.kali.org/docs/nethunter/nethunter-rootless/">Official Rootless guide</a>.</li>
+      </ul>
+      <p>These links identify separate upstream projects. This attribution does not claim that those projects are included in this repository or endorsed by their maintainers.</p>
+    </section>
+
+    <p class="notice">CLAUDE CODE TERMUX is an independent community project. It is not affiliated with, endorsed by, or supported by Anthropic.</p>
+    <nav class="page-links" aria-label="Related pages">
+      <a href={sitePath('/docs/')}>Documentation index</a>
+      <a href={sitePath('/contribute/')}>Contribute</a>
+      <a href={sitePath('/security/')}>Security guidance</a>
+    </nav>
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href={sourceBase + 'LICENSE'}>LICENSE</a>,
+      <a href={sourceBase + 'README.md'}>README.md</a>,
+      <a href={sourceBase + 'docs/installation.md'}>docs/installation.md</a>,
+      <a href={sourceBase + 'skills/claude-code-termux/references/claude-code-setup.md'}>claude-code-setup.md</a>,
+      <a href={sourceBase + 'skills/claude-code-termux/references/freellmapi-setup.md'}>freellmapi-setup.md</a>,
+      <a href={sourceBase + 'skills/claude-code-termux/references/termux-installation.md'}>termux-installation.md</a>,
+      <a href={sourceBase + 'skills/claude-code-termux/references/linux-environment.md'}>linux-environment.md</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .license-page { max-width: 70rem; margin: 0 auto; }
+  .license-page h1 { margin: .35rem 0 1rem; font-size: clamp(2.25rem,5vw,3.7rem); line-height: 1.05; letter-spacing: -.045em; }
+  .lede { color: var(--muted); }
+  .license-text { max-width: 100%; overflow-x: auto; padding: clamp(1rem,3vw,1.6rem); border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+  .license-text code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .attribution { margin: 2.5rem 0; }
+  .attribution h2 { font-size: 1.45rem; }
+  .attribution ul { display: grid; gap: .8rem; padding-left: 1.35rem; }
+  .attribution li { line-height: 1.7; overflow-wrap: anywhere; }
+  .notice { margin: 2rem 0; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); font-weight: 700; }
+  .source-list { line-height: 1.9; overflow-wrap: anywhere; }
+  .verification-stamp { margin-top: 2rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+</style>

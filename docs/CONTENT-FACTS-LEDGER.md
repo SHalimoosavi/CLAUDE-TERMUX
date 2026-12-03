@@ -16,7 +16,7 @@ Claims must be traceable to the software repository or explicitly labelled owner
 - Commit timestamp: 1 December 2026, 15:32:24 UTC (GitHub commit timestamp).
 - Re-read in full or targeted source sections before page authoring: `docs/installation.md`, `docs/verification.md`, `docs/architecture.md`, `docs/validation-results.md`, `docs/device-validation.md`, `docs/security.md`, `docs/faq.md`, `README.md`, `scripts/preflight.sh`, `scripts/verify-installation.sh`, `scripts/diagnose.sh`, `scripts/lib/gateway.sh`, and skill references `termux-installation.md`, `linux-environment.md`, `claude-code-setup.md`, `freellmapi-setup.md`, `provider-configuration.md`, `persistent-configuration.md`, `github-cli-setup.md`, `troubleshooting.md`.
 - `docs/device-validation.md` is a test protocol/template; it is not evidence that the maintainer ran device tests.
-- Last-verified labels on Phase 3 pages refer to this exact source commit and commit date, not the website build date.
+- At the original Phase 3 publication, its last-verified labels referred to this source snapshot and commit date, not the website build date. Those displayed source-verification stamps were refreshed in Phase 5B to the current verified software main commit `9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc` (3 December 2026).
 
 
 ## PR #20 security, privacy and provenance facts
@@ -247,3 +247,40 @@ Publish articles 1–6 only. Their symptoms, interpretation, safe checks and nex
 - Security source history: docs/security.md last changed 1 December 2026; SECURITY.md last changed 28 November 2026; CLAUDE.md last changed 30 November 2026. Use 2026-12-01 for security article dateModified because docs/security.md is the latest security source.
 - Skill source history: skills/claude-code-termux/SKILL.md last changed 30 November 2026. Use 2026-11-30 for skill article dateModified.
 - No website page may claim an independently audited or certified security posture.
+
+
+## Phase 5B source baseline and four-page content ledger
+- Software repository: https://github.com/SHalimoosavi/Claude-Code-Termux
+- Verified source branch: `main`; exact commit: `9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc`.
+- Git commit timestamp: 3 December 2026, 01:05:42 UTC. All source links for Phase 5B use this immutable commit SHA.
+- Diff from prior source baseline `2729797d9da26c5dd1d2e11b4dfdd0b520433de8`: one commit, README.md only (12 additions, 0 deletions). No other software source changed.
+
+### /docs/ — documentation index
+- Claims: lists every currently published website route from the SEO registry; includes the troubleshooting hub and all 12 published troubleshooting articles; lists source documents that exist in the software repository tree. Grouping is editorial: Get started, Verify and trust, Fix problems, Security, Contribute, About the builder.
+- Site-page links and titles must be derived from `publishedPages` / `seoPages` in `src/lib/seo.ts`; do not hand-maintain the website-page list.
+- Source-document links must point to GitHub blob URLs pinned to `9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc`. Source items include README.md, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md, LICENSE, docs/installation.md, docs/architecture.md, docs/verification.md, docs/device-validation.md, docs/validation-results.md, docs/faq.md, docs/security.md, docs/contribution-guide.md, and the published skill entry/reference documents. Only include paths verified in the source tree.
+- Exact source: `README.md` sections “Contents”, “Quick start”, “Verify your setup”, “Security and privacy”, “Troubleshooting”, “FAQ and project status”, “License”; `docs/installation.md`; `docs/verification.md`; `docs/architecture.md`; `docs/device-validation.md`; `docs/validation-results.md`; `docs/faq.md`; `docs/security.md`; `CONTRIBUTING.md`; `docs/contribution-guide.md`; `SECURITY.md`; `CHANGELOG.md`; `LICENSE`; `skills/claude-code-termux/SKILL.md` and its references. Site page list source: `src/lib/seo.ts`.
+
+### /contribute/ — contribution instructions
+- Claims: welcome contributions are documentation corrections, validation evidence, reproducible bug reports and focused diagnostic/verification script improvements. Bug reports should include environment, relevant versions, reproducible steps, redacted output/exit status, expected and actual results. Never include credentials or unreviewed environment dumps; use SET/UNSET only. Vulnerabilities go through SECURITY.md, not public issues.
+- Commands: copy the exact two local check blocks (one labelled [TERMUX], one [KALI LINUX]) from `docs/contribution-guide.md` “Local checks”. Explain Bash syntax, ShellCheck, Python compilation, local mock regression suite and SVG lint exactly as the source states. Preserve ShellCheck NOT RUN condition. Do not claim checks were run on this website task.
+- Coding rules: evidence over assumption; consent before live gateway requests; no provider/model recommendations or capacity promises; credential presence only; no interactive-shell exit; no fabricated evidence; docs links, script read-only defaults, helpers, fixtures, status semantics, SVG policy, redaction and UNTESTED/UNVERIFIED evidence requirements.
+- PR process: follow `CONTRIBUTING.md` “Pull request checklist” and `docs/contribution-guide.md` “Review expectations”; keep changes focused, explain problem/reason, CI green, no secrets, label command contexts, back claims with evidence, inspect diff and links. Do not invent a branch naming, commit format or approval policy.
+- License: source CONTRIBUTING.md and docs/contribution-guide.md identify MIT licensing via `LICENSE`; the exact license is on /license/.
+- AI disclosure: copy the exact README statement: “This project was developed with AI assistance from GPT and Claude. The owner reviewed the changes, merged them and tested the documented workflows on one device.” Keep its validation context and UNTESTED/UNVERIFIED wording.
+- Exact source: `CONTRIBUTING.md` sections “What is welcome”, “Report a bug”, “Pull request checklist”; `docs/contribution-guide.md` sections “Project principles”, “Repository layout”, “Local checks”, “Adding documentation”, “Adding or changing scripts”, “Adding or changing SVG assets”, “Submitting evidence from a new device”, “Review expectations”, “Removing UNVERIFIED / UNTESTED labels”, “Security reports”; `README.md` section “How this project was made”; `LICENSE`.
+
+### /changelog/ — source changelog
+- Render the full `CHANGELOG.md` structure as readable HTML, preserving headings, Unreleased status and bullets; include a pinned source-file link.
+- Release statement: the source changelog says there are no published releases yet and assigns no version numbers or release dates. GitHub Releases must also be checked; if empty, state exactly “No GitHub releases have been published yet”. Do not invent version numbers, release dates or a website change note.
+- Exact source: `CHANGELOG.md`, all sections; GitHub Releases endpoint for the software repository.
+
+### /license/ — software license and attribution
+- Reproduce the complete `LICENSE` text exactly, including “Copyright (c) 2026 Syed Ali Hasan Moosavi”. Do not edit punctuation or wording.
+- Attribution entries limited to projects explicitly named in software repository documentation: Claude Code (separate; not bundled; upstream setup URL from README), FreeLLMAPI (separate third-party npm project; not bundled; upstream repo named in references), Termux (separate app/project; not bundled; official install URL used by repo), Kali NetHunter Rootless (optional separate project; not bundled; official guide URL used by repo). Do not imply endorsement, bundling or license compatibility beyond the MIT file's text.
+- Repeat exact Anthropic non-affiliation notice from README.
+- Exact source: `LICENSE`; `README.md` sections “What this project is”, “Quick start”, “Security and privacy”; `docs/installation.md`; `skills/claude-code-termux/references/claude-code-setup.md`; `skills/claude-code-termux/references/freellmapi-setup.md`; `skills/claude-code-termux/references/termux-installation.md`; `skills/claude-code-termux/references/linux-environment.md`.
+
+### Owner-confirmation exclusions
+- Website repository `SHalimoosavi/CLAUDE-TERMUX` has no root `LICENSE` in the verified main tree. Do not create one. Add a plain recommendation to `docs/OWNER-CONFIRMATIONS.md` for the owner to decide whether to add a separate license for the website source; the software MIT license must not be presented as licensing the website repository automatically.
+- Any unsupported claims, additional upstream attribution or policy details are omitted and recorded for owner confirmation rather than inferred.

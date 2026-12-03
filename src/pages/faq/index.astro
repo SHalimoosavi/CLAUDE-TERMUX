@@ -10,8 +10,8 @@ const groups = [
   { id: 'skill-and-support', title: 'Skill and support', items: questions.slice(12, 15) }
 ];
 const anchor = (question: string) => 'faq-' + question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const verifiedCommit = '2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
-const verifiedDate = '1 December 2026';
+const verifiedCommit = '9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
+const verifiedDate = '3 December 2026';
 ---
 <BaseLayout pageKey="faq">
   <article class="reference-page">
@@ -44,17 +44,18 @@ const verifiedDate = '1 December 2026';
       <a href={sitePath('/verify/')}>Verification guide</a>
       <a href={sitePath('/security/')}>Security guidance</a>
       <a href={sitePath('/troubleshooting/')}>Troubleshooting hub</a>
+      <a href={sitePath('/docs/')}>Documentation index</a>
     </nav>
     <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
     <p class="source-list"><strong>Documented in:</strong>
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/README.md">README.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/faq.md">docs/faq.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/architecture.md">docs/architecture.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/installation.md">docs/installation.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md">docs/verification.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/skills/claude-code-termux/references/persistent-configuration.md">persistent-configuration.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/CONTRIBUTING.md">CONTRIBUTING.md</a>,
-      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/SECURITY.md">SECURITY.md</a>.
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/README.md">README.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/faq.md">docs/faq.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/architecture.md">docs/architecture.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/installation.md">docs/installation.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/verification.md">docs/verification.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/skills/claude-code-termux/references/persistent-configuration.md">persistent-configuration.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/CONTRIBUTING.md">CONTRIBUTING.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/SECURITY.md">SECURITY.md</a>.
     </p>
 
   </article>

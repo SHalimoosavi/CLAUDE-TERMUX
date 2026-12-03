@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../config/site.mjs';
+import { seoPages, docsPageGroups, docsSourceGroups } from '../../lib/seo';
+const sourceBase = 'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/';
+const verifiedCommit = '9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
+const verifiedDate = '3 December 2026';
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '');
+---
+<BaseLayout pageKey="docs">
+  <article class="catalog-page">
+    <p class="direct-answer">This documentation index brings together every published page on the CLAUDE CODE TERMUX website and the Markdown and license documents in its software repository. Browse setup, verification, troubleshooting, security and contribution material, then open the exact source file pinned to the reviewed software commit.</p>
+    <p class="eyebrow">Documentation · Published pages and source files</p>
+    <h1>Documentation</h1>
+    <p class="lede">Website pages are generated from the published SEO registry. Repository links point to the reviewed software commit, not a moving branch.</p>
+
+    {docsPageGroups.map(group => (
+      <section class="catalog-group" aria-labelledby={'site-' + slugify(group.title)}>
+        <h2 id={'site-' + slugify(group.title)}>{group.title}</h2>
+        <ul>
+          {group.keys.filter(key => seoPages[key]?.status === 'published').map(key => {
+            const page = seoPages[key];
+            return <li><a href={sitePath(page.canonicalPath)}>{page.title}</a><span>{page.description}</span></li>;
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <h2 class="source-heading">Software repository source documents</h2>
+    <p class="lede">These source documents are maintained in the software repository. Each link opens the file at the verified commit.</p>
+    {docsSourceGroups.map(group => (
+      <section class="catalog-group source-group" aria-labelledby={'source-' + slugify(group.title)}>
+        <h3 id={'source-' + slugify(group.title)}>{group.title}</h3>
+        <ul>
+          {group.items.map(item => <li><a href={sourceBase + item.path}>{item.path}</a><span>{item.description}</span></li>)}
+        </ul>
+      </section>
+    ))}
+
+    <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href={sourceBase + 'README.md'}>README.md</a>,
+      <a href={sourceBase + 'CONTRIBUTING.md'}>CONTRIBUTING.md</a>,
+      <a href={sourceBase + 'CHANGELOG.md'}>CHANGELOG.md</a>,
+      <a href={sourceBase + 'LICENSE'}>LICENSE</a>,
+      <a href="https://github.com/SHalimoosavi/CLAUDE-TERMUX/blob/phase-5b-docs-contribute-reference/src/lib/seo.ts">website SEO registry</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .catalog-page { max-width: 72rem; margin: 0 auto; }
+  .catalog-page h1 { margin: .35rem 0 1rem; font-size: clamp(2.3rem,5vw,3.8rem); line-height: 1.05; letter-spacing: -.045em; }
+  .lede { max-width: 75ch; color: var(--muted); }
+  .catalog-group { margin: 2rem 0; }
+  .catalog-group h2,.source-heading { margin: 0 0 .8rem; font-size: 1.4rem; }
+  .catalog-group h3 { margin: 0 0 .7rem; font-size: 1.15rem; }
+  .catalog-group ul { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+  .catalog-group li { display: grid; gap: .2rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); min-width: 0; }
+  .catalog-group li a { font-weight: 750; overflow-wrap: anywhere; }
+  .catalog-group li span { color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+  .source-heading { margin-top: 3rem; }
+  .source-list { line-height: 1.9; overflow-wrap: anywhere; }
+  .verification-stamp { margin-top: 2rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+</style>

@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CopyCode from '../../components/CopyCode.astro';
 import {sitePath} from '../../config/site.mjs';
-const verifiedCommit='2729797d9da26c5dd1d2e11b4dfdd0b520433de8';
-const verifiedDate='1 December 2026';
+const verifiedCommit='9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc';
+const verifiedDate='3 December 2026';
 ---
 <BaseLayout pageKey="verify">
   <p class="direct-answer">Run the project checks from the repository root in the Termux or Kali environment you want to inspect. Preflight reports environment and command availability; installation verification adds read-only gateway checks; diagnostics summarizes versions and status. These scripts never print credential values, and a route-only HTTP 400 is not proof of inference.</p>
@@ -97,6 +97,6 @@ const verifiedDate='1 December 2026';
     <a href={sitePath('/developer/')}>Developer profile</a>
   </nav>
     <p class="verification-stamp">Last verified against software repo commit <code>{verifiedCommit}</code> on {verifiedDate}.</p>
-  <p class="source-list"><strong>Documented in:</strong> <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/verification.md">docs/verification.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/preflight.sh">scripts/preflight.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/verify-installation.sh">scripts/verify-installation.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/diagnose.sh">scripts/diagnose.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/scripts/lib/gateway.sh">scripts/lib/gateway.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/docs/security.md">docs/security.md</a>.</p>
+  <p class="source-list"><strong>Documented in:</strong> <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/verification.md">docs/verification.md</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/scripts/preflight.sh">scripts/preflight.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/scripts/verify-installation.sh">scripts/verify-installation.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/scripts/diagnose.sh">scripts/diagnose.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/scripts/lib/gateway.sh">scripts/lib/gateway.sh</a>, <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/security.md">docs/security.md</a>.</p>
 
 </BaseLayout>

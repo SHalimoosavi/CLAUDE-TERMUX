@@ -68,14 +68,24 @@ import { troubleshootingArticles, troubleshootingGroups } from '../../lib/troubl
         <a href={sitePath('/install/')}>Install guide</a>
         <a href={sitePath('/verify/')}>Verify setup</a>
         <a href={sitePath('/architecture/')}>Architecture</a>
+        <a href={sitePath('/docs/')}>Documentation index</a>
         <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/issues">Software repository issues</a>
       </nav>
     </section>
+    <p class="verification-stamp">Last verified against software repo commit <code>9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc</code> on 3 December 2026.</p>
+    <p class="source-list"><strong>Documented in:</strong>
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/README.md">README.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/installation.md">docs/installation.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/docs/verification.md">docs/verification.md</a>,
+      <a href="https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/skills/claude-code-termux/references/troubleshooting.md">troubleshooting.md</a>.
+    </p>
   </div>
 </BaseLayout>
 
 <style>
   .troubleshooting-hub { max-width:64rem; margin:0 auto; }
+  .verification-stamp { margin-top:2rem; color:var(--muted); font-size:.88rem; overflow-wrap:anywhere; }
+  .source-list { line-height:1.9; overflow-wrap:anywhere; }
   .troubleshooting-hub h1 { max-width:18ch; margin:.35rem 0 1rem; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.05; letter-spacing:-.05em; }
   .hub-howto,.diagnostics-callout,.hub-bottom,.most-common { margin:1.5rem 0; padding:clamp(1.1rem,2.8vw,1.7rem); border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
   .hub-howto h2,.diagnostics-callout h2,.hub-bottom h2,.most-common h2 { margin:0 0 .7rem; font-size:1.25rem; }

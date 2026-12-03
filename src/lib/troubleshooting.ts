@@ -10,7 +10,7 @@ export interface TroubleshootingArticle {
   documentedIn:{label:string;url:string}[];
   limits:string; statusBadges?:string[];
 }
-const source=(path:string,section:string)=>({label:path+' — '+section,url:'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/2729797d9da26c5dd1d2e11b4dfdd0b520433de8/'+path});
+const source=(path:string,section:string)=>({label:path+' — '+section,url:'https://github.com/SHalimoosavi/Claude-Code-Termux/blob/9a4822ad889d6e1e1d768d3c724dad2bdc9fd1dc/'+path});
 const t='skills/claude-code-termux/references/troubleshooting.md';
 const termux='skills/claude-code-termux/references/termux-installation.md';
 const kali='skills/claude-code-termux/references/linux-environment.md';

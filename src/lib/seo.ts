@@ -43,7 +43,8 @@ features:make('Features | CLAUDE CODE TERMUX','Review the toolkit capabilities d
 
 const docsPageGroupDefinitions:{title:string;keys:PageKey[]}[]=[
 {title:'Get started',keys:['home','install','architecture']},
-{title:'Verify and trust',keys:['verify','validation','faq','security','skill']},
+{title:'Verify and trust',keys:['verify','validation','faq','skill']},
+{title:'Security',keys:['security']},
 {title:'Fix problems',keys:['troubleshooting','command-not-found','nodejs-lts-conflict','tmp-permission-denied','etc-os-release-missing','nethunter-command-not-found','ss-permission-denied-kali','gateway-connection-refused','gateway-http-errors','gateway-timeout','github-cli-auth','model-available-inference-fails','credential-set-unset-check']},
 {title:'Contribute',keys:['docs','contribute','changelog','license']},
 {title:'About the builder',keys:['developer','showcase']}

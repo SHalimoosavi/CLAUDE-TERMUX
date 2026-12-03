@@ -30,7 +30,7 @@ try{
       if(result.overflow)errors.push('home '+width+'px '+scheme+': horizontal overflow '+result.scrollWidth+'px at '+result.innerWidth+'px');
     }
   }
-  const copyPages=['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/skill/','/contribute/'];
+  const copyPages=['/','/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/skill/','/contribute/'];
   for(const route of copyPages){
     await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);
     await page.evaluateOnNewDocument(()=>{let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{copied=value;window.__copiedText=copied;},readText:async()=>copied}});});
@@ -50,7 +50,7 @@ try{
   }
   const noJs=await browser.newPage();
   await noJs.setJavaScriptEnabled(false);
-  for(const route of ['/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/skill/','/contribute/']) {
+  for(const route of ['/','/install/','/verify/','/troubleshooting/command-not-found/','/troubleshooting/nodejs-lts-conflict/','/troubleshooting/tmp-permission-denied/','/troubleshooting/etc-os-release-missing/','/troubleshooting/nethunter-command-not-found/','/troubleshooting/ss-permission-denied-kali/','/troubleshooting/gateway-connection-refused/','/troubleshooting/gateway-http-errors/','/troubleshooting/gateway-timeout/','/troubleshooting/github-cli-auth/','/troubleshooting/model-available-inference-fails/','/troubleshooting/credential-set-unset-check/','/skill/','/contribute/']) {
     await noJs.goto(origin+base+route,{waitUntil:'load',timeout:15000});
     const fallback=await noJs.evaluate(()=>({blocks:document.querySelectorAll('.command-sample pre code').length,visibleButtons:[...document.querySelectorAll('[data-copy-button]')].filter(x=>!x.hidden).length}));
     if(fallback.blocks===0)errors.push(route+' no-JS fallback: command text missing');

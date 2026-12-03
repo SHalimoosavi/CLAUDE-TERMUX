@@ -17,11 +17,11 @@ architecture:{...make('Architecture | CLAUDE CODE TERMUX','Understand the Androi
 validation:{...make('Validation Results | CLAUDE CODE TERMUX','Review owner-reported Termux and Kali device observations, baseline, PASS/WARN results, unresolved failures and tests not yet established.',['Termux validation','Kali validation','device test results','owner-reported evidence','gateway regression','unresolved tests'],'/validation/',['TechArticle','BreadcrumbList','FAQPage'],bc('Validation','/validation/')),status:'published'},
 skill:{...make('Claude Code Termux Skill: Scope and Use','Learn how to install and invoke the repository skill, review its limited A/B evidence and understand why it provides guidance rather than enforcement.',['Claude Code skill','claude-code-termux','Agent Skills','Termux guidance','skill A/B test','Kali NetHunter proot'],'/skill/',['TechArticle','BreadcrumbList'],bc('Skill','/skill/')),status:'published'},
 security:{...make('Security and Privacy Guidance for Termux','Understand credential handling, provider data routing, third-party dependencies, Claude Code deny-rule limits and checks this project does not perform.',['Termux security','API credentials','provider privacy','FreeLLMAPI dependencies','Claude Code deny rules','safe diagnostics'],'/security/',['TechArticle','BreadcrumbList'],bc('Security','/security/')),status:'published'},
-docs:make('Documentation | CLAUDE CODE TERMUX','Browse the published technical documentation for setup, architecture, verification, security and troubleshooting in the Android workflow.',['Claude Code Termux docs','technical documentation','Android workflow','Termux guides','verification references'],'/docs/',['CollectionPage','BreadcrumbList'],bc('Documentation','/docs/')),
+docs:{...make('Documentation | Claude Code Termux','Browse every published site guide and the software repository source documents, grouped by setup, verification, troubleshooting, security and contribution.',['Claude Code Termux documentation','technical documentation','Termux guides','Kali references','source documents','troubleshooting articles'],'/docs/',['CollectionPage','BreadcrumbList','ItemList'],bc('Docs','/docs/')),status:'published'},
 faq:{...make('FAQ: Claude Code on Android and Termux',"Get clear answers about Termux setup, optional Kali, the separate gateway, credentials, verification and this community project's limits.",['Claude Code Termux FAQ','Android Termux','Kali NetHunter Rootless','FreeLLMAPI gateway','credential safety','Claude Code compatibility'],'/faq/',['FAQPage','WebPage','BreadcrumbList'],bc('FAQ','/faq/')),status:'published'},
-contribute:make('Contribute | CLAUDE CODE TERMUX','Learn how to report reproducible issues, propose focused changes and contribute evidence-backed documentation to the open-source toolkit.',['contribute','open source','GitHub issues','pull requests','reproducible reports'],'/contribute/',['TechArticle','BreadcrumbList'],bc('Contribute','/contribute/')),
-changelog:make('Changelog | CLAUDE CODE TERMUX','Review documented project changes and repository history without implying an unpublished release, version or deployment milestone.',['changelog','project history','repository changes','Claude Code Termux','open source'],'/changelog/',['TechArticle','BreadcrumbList'],bc('Changelog','/changelog/')),
-license:make('License | CLAUDE CODE TERMUX','Read the software repository license and attribution terms that apply to the CLAUDE CODE TERMUX source and its included materials.',['MIT license','open-source license','software attribution','Claude Code Termux','license terms'],'/license/',['TechArticle','BreadcrumbList'],bc('License','/license/')),
+contribute:{...make('Contribute to Claude Code Termux','Report reproducible issues, run the documented local checks and propose focused changes while following the project security and evidence rules.',['contribute','open source','GitHub issues','pull requests','local checks','evidence-based changes'],'/contribute/',['TechArticle','BreadcrumbList'],bc('Contribute','/contribute/')),status:'published'},
+changelog:{...make('Changelog | Claude Code Termux','Read the software repository unreleased change history and check its GitHub release status without assuming versions or release dates.',['changelog','project history','unreleased changes','repository history','GitHub releases','Claude Code Termux'],'/changelog/',['CollectionPage','BreadcrumbList'],bc('Changelog','/changelog/')),status:'published'},
+license:{...make('MIT License | Claude Code Termux','Read the software repository exact MIT License and identify the separate upstream projects named in its documentation, with source links.',['MIT license','open-source license','software attribution','Claude Code Termux','upstream projects','license text'],'/license/',['WebPage','BreadcrumbList'],bc('License','/license/')),status:'published'},
 about:make('About | CLAUDE CODE TERMUX','Understand the purpose, scope, boundaries and independent-project status of the CLAUDE CODE TERMUX Android developer toolkit.',['about CLAUDE CODE TERMUX','Android toolkit','independent project','Termux','project scope'],'/about/',['TechArticle','BreadcrumbList'],bc('About','/about/')),
 features:make('Features | CLAUDE CODE TERMUX','Review the toolkit capabilities documented in the source repository, including setup references, checks, diagnostics and a reusable skill.',['Termux toolkit features','preflight scripts','diagnostics','Claude Code skill','Android workflow'],'/features/',['TechArticle','BreadcrumbList'],bc('Features','/features/')),
 
@@ -40,5 +40,48 @@ features:make('Features | CLAUDE CODE TERMUX','Review the toolkit capabilities d
 
 
 };
+
+export const docsPageGroups:{title:string;keys:PageKey[]}[]=[
+{title:'Get started',keys:['home','install','architecture']},
+{title:'Verify and trust',keys:['verify','validation','faq','security','skill']},
+{title:'Fix problems',keys:['troubleshooting','command-not-found','nodejs-lts-conflict','tmp-permission-denied','etc-os-release-missing','nethunter-command-not-found','ss-permission-denied-kali','gateway-connection-refused','gateway-http-errors','gateway-timeout','github-cli-auth','model-available-inference-fails','credential-set-unset-check']},
+{title:'Contribute',keys:['docs','contribute','changelog','license']},
+{title:'About the builder',keys:['developer','showcase']}
+];
+export const docsSourceGroups:{title:string;items:{path:string;description:string}[]}[]=[
+{title:'Get started',items:[
+{path:'README.md',description:'Project overview, quick start, workflow boundaries and links to the detailed references.'},
+{path:'docs/installation.md',description:'Termux-first installation overview and optional Kali NetHunter Rootless setup.'},
+{path:'skills/claude-code-termux/references/termux-installation.md',description:'Termux app source, package selection, base tools and filesystem notes.'},
+{path:'skills/claude-code-termux/references/linux-environment.md',description:'Linux and Kali environment distinctions and launcher guidance.'},
+{path:'skills/claude-code-termux/references/claude-code-setup.md',description:'Separate Claude Code setup and platform-status guidance.'},
+{path:'skills/claude-code-termux/references/freellmapi-setup.md',description:'Separate FreeLLMAPI setup, provenance and gateway configuration.'},
+{path:'skills/claude-code-termux/references/persistent-configuration.md',description:'Persistent configuration and presence-only credential handling.'},
+{path:'skills/claude-code-termux/SKILL.md',description:'Claude Code skill entry point, scope and invocation guidance.'}
+]},
+{title:'Verify and trust',items:[
+{path:'docs/verification.md',description:'Read-only checks, gateway status mapping and local regression-test scope.'},
+{path:'docs/architecture.md',description:'Component responsibilities, environment boundaries and trust boundaries.'},
+{path:'docs/device-validation.md',description:'Owner-run Termux and Kali validation protocol and evidence template.'},
+{path:'docs/validation-results.md',description:'Owner-provided device observations and explicitly untested items.'},
+{path:'skills/claude-code-termux/references/provider-configuration.md',description:'Provider-neutral configuration guidance and credential boundaries.'}
+]},
+{title:'Fix problems',items:[
+{path:'skills/claude-code-termux/references/troubleshooting.md',description:'Repository troubleshooting reference for documented setup and gateway errors.'},
+{path:'scripts/fixtures/README.md',description:'Documentation for synthetic regression fixtures.'}
+]},
+{title:'Security',items:[
+{path:'SECURITY.md',description:'Private vulnerability reporting and repository security policy.'},
+{path:'docs/security.md',description:'Credential, network exposure and diagnostic security guidance.'},
+{path:'CLAUDE.md',description:'Repository-level Claude Code instructions and their documented limits.'},
+{path:'skills/claude-code-termux/references/github-cli-setup.md',description:'GitHub CLI setup, authentication and safe access troubleshooting.'}
+]},
+{title:'Contribute',items:[
+{path:'CONTRIBUTING.md',description:'Contributor entry point, issue-report requirements and pull request checklist.'},
+{path:'docs/contribution-guide.md',description:'Project principles, local checks, coding rules, assets and review expectations.'},
+{path:'CHANGELOG.md',description:'Unreleased change history and merged pull request notes.'},
+{path:'LICENSE',description:'The software repository MIT License text.'}
+]}
+];
 export const publishedPages=(Object.entries(seoPages) as [PageKey,SeoEntry][]).filter(([,p])=>p.status==='published');
 export const canonicalUrl=(p:string)=>new URL(basePath+(p==='/'?'/':p),siteUrl).toString();

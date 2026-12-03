@@ -16,9 +16,9 @@
 - [x] CI gates cover metadata, internal links, JSON-LD, HTML, Pa11y and mobile Lighthouse.
 
 ## Pending
-- [ ] Pages must already be enabled in Settings > Pages before configure-pages runs with default GITHUB_TOKEN. Phase 2 removes the unsupported enablement input.
-- [ ] Report Lighthouse, Pa11y, HTML and audit results from the actual PR workflow; no scores are pre-claimed.
-- [ ] ShellCheck exact command and severity remain owner confirmation pending.
+- [x] GitHub Pages is enabled: the post-merge main deployment after PR #16 completed successfully in Actions run #47004101174.
+- [x] Phase 5B HTML, browser, Pa11y and Lighthouse results were reported from actual PR workflow run #47011982716, including intermediate failures and the three mobile Lighthouse reports per new route.
+- [x] The public contribution page copies the Termux and Kali command blocks exactly from `docs/contribution-guide.md`; the documented `--severity=style` option is retained, and a missing local ShellCheck is reported as NOT RUN.
 
 ## Limitations
 Google and Bing ignore the keywords meta tag. No ranking, answer-engine visibility, GEO outcome or AI citation is guaranteed. Original evidence-based content is the substantive advantage. Planned pages remain unpublished until their phase.

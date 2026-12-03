@@ -31,7 +31,7 @@ const videoPosterSources=[
 await mkdir('public/media',{recursive:true});
 for(const filename of videoPosterSources){
   const source=`docs/media/videos/${filename}`;
-  const output=`public/media/${filename.replace(/-poster\\.webp$/,'-poster-360.webp')}`;
+  const output=`public/media/${filename.replace('.webp','-360.webp')}`;
   const result=await sharp(source)
     .resize({width:360,withoutEnlargement:true})
     .webp({quality:68,effort:6,smartSubsample:true})
